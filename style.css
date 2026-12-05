@@ -970,3 +970,343 @@ footer { padding: 2rem 5vw; border-top: 1px solid var(--border); color: var(--mu
 [data-theme="dark"] .hh-pipeline-box {
     background: rgba(255, 214, 10, 0.08);
 }
+
+/* Code-Drawn Blueprint Dot Grid Background */
+.hh-blueprint-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background-image: radial-gradient(rgba(255, 214, 10, 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.65), transparent 78%);
+    -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.65), transparent 78%);
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+}
+
+[data-theme="dark"] .hh-blueprint-grid {
+    background-image: radial-gradient(rgba(255, 214, 10, 0.16) 1px, transparent 1px);
+    opacity: 0.6;
+}
+
+.hangihikaye-card:hover .hh-blueprint-grid {
+    opacity: 0.9;
+}
+
+.hangihikaye-card > *:not(.hh-bg-orbs):not(.hh-blueprint-grid):not(.card-bg-emojis) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Broadcast Schedule Pill */
+.hh-schedule-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 59, 48, 0.12);
+    border: 1px solid rgba(255, 59, 48, 0.38);
+    color: #dc2626;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+[data-theme="dark"] .hh-schedule-badge {
+    background: rgba(255, 59, 48, 0.16);
+    border-color: rgba(255, 59, 48, 0.48);
+    color: #ff8a80;
+}
+
+/* On-Card 8-Step Autonomous Pipeline Strip */
+.hh-card-pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 214, 10, 0.28);
+    background: rgba(15, 23, 42, 0.03);
+}
+
+[data-theme="dark"] .hh-card-pipeline {
+    background: rgba(10, 12, 20, 0.62);
+    border-color: rgba(255, 214, 10, 0.24);
+}
+
+.hh-pipe-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: hhNodePulse 8s infinite;
+    animation-delay: calc(var(--i, 0) * 1s);
+}
+
+.hh-pipe-arrow {
+    color: #d97706;
+    font-size: 0.78rem;
+    font-weight: 800;
+    opacity: 0.7;
+}
+
+[data-theme="dark"] .hh-pipe-arrow {
+    color: #ffd60a;
+}
+
+@keyframes hhNodePulse {
+    0%, 100% {
+        border-color: var(--border);
+        box-shadow: none;
+    }
+    8%, 16% {
+        border-color: rgba(255, 214, 10, 0.85);
+        box-shadow: 0 0 12px rgba(255, 214, 10, 0.3);
+    }
+}
+
+/* On-Card Key Spec Strip */
+.hh-card-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1rem;
+}
+
+.hh-metric-item {
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.hh-metric-item strong {
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hh-metric-item span {
+    color: var(--muted);
+    font-size: 0.71rem;
+    font-weight: 600;
+}
+
+/* Modal Tailored Editorial & Engineering Components */
+.hh-modal-zero-stock {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border-left: 3px solid #ffd60a;
+    background: rgba(255, 214, 10, 0.08);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.hh-modal-zero-stock i {
+    color: #eab308;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.hh-modal-section-title {
+    margin-top: 1.4rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.hh-modal-section-title i {
+    color: #ff3b30;
+    font-size: 1.15rem;
+}
+
+.hh-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.65rem;
+}
+
+.hh-step-card {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    line-height: 1.55;
+    font-size: 0.85rem;
+}
+
+.hh-step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.hh-step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #ff3b30, #f59e0b);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.hh-step-head strong {
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.hh-step-card ul {
+    margin-top: 0.35rem;
+    padding-left: 1.15rem;
+}
+
+.hh-step-card li {
+    margin-top: 0.2rem;
+}
+
+/* Season 1 Spotlight Card */
+.hh-season-spotlight {
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 214, 10, 0.38);
+    background: linear-gradient(135deg, rgba(255, 214, 10, 0.09), rgba(255, 59, 48, 0.08));
+}
+
+[data-theme="dark"] .hh-season-spotlight {
+    background: linear-gradient(135deg, rgba(255, 214, 10, 0.11), rgba(255, 59, 48, 0.1));
+}
+
+.hh-season-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d97706;
+    margin-bottom: 0.35rem;
+}
+
+[data-theme="dark"] .hh-season-kicker {
+    color: #ffd60a;
+}
+
+.hh-season-spotlight h4 {
+    color: var(--text);
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+}
+
+.hh-season-spotlight p {
+    color: var(--text);
+    opacity: 0.9;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Modern Tables inside Modal */
+.hh-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 0.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.hh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    text-align: left;
+}
+
+.hh-table th,
+.hh-table td {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.45;
+}
+
+.hh-table tr:last-child td {
+    border-bottom: none;
+}
+
+.hh-table th {
+    background: var(--surface-soft);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.hh-table td strong {
+    color: var(--text);
+}
+
+/* Transparency Note */
+.hh-transparency-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    background: var(--surface-soft);
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.hh-transparency-note i {
+    color: var(--primary);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+@media (max-width: 768px) {
+    .hh-card-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hh-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
