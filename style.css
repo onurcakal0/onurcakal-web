@@ -676,3 +676,297 @@ footer { padding: 2rem 5vw; border-top: 1px solid var(--border); color: var(--mu
 .card-direct-btn:hover i {
     transform: translate(2px, -2px);
 }
+
+/* =========================================================
+   Hangi Hikaye · AI Video Automation Custom Card & Animations
+   ========================================================= */
+.hangihikaye-card {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    grid-column: 1 / -1;
+    border-color: rgba(255, 214, 10, 0.35);
+    background: linear-gradient(145deg, rgba(255, 214, 10, 0.05), var(--surface) 45%, rgba(255, 59, 48, 0.05));
+}
+
+[data-theme="dark"] .hangihikaye-card {
+    background: linear-gradient(145deg, rgba(22, 23, 32, 0.94), rgba(14, 15, 22, 0.97));
+    border-color: rgba(255, 214, 10, 0.32);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), 0 0 32px rgba(255, 214, 10, 0.06);
+}
+
+.hangihikaye-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffd60a, #ff3b30, #ffd60a, transparent);
+    background-size: 200% 100%;
+    animation: hhShimmerLine 4s linear infinite;
+    z-index: 3;
+}
+
+@keyframes hhShimmerLine {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+.hangihikaye-card:hover {
+    border-color: rgba(255, 214, 10, 0.72);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14), 0 0 28px rgba(255, 214, 10, 0.14);
+}
+
+[data-theme="dark"] .hangihikaye-card:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(255, 214, 10, 0.18);
+}
+
+/* Ambient Animated Background Orbs */
+.hh-bg-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.hh-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.22;
+    transition: opacity 0.45s ease;
+}
+
+[data-theme="dark"] .hh-orb {
+    opacity: 0.32;
+}
+
+.hangihikaye-card:hover .hh-orb {
+    opacity: 0.48;
+}
+
+.hh-orb-1 {
+    width: 260px;
+    height: 260px;
+    top: -80px;
+    right: -40px;
+    background: radial-gradient(circle, rgba(255, 214, 10, 0.65), transparent 70%);
+    animation: hhDriftA 9s ease-in-out infinite alternate;
+}
+
+.hh-orb-2 {
+    width: 240px;
+    height: 240px;
+    bottom: -90px;
+    left: -50px;
+    background: radial-gradient(circle, rgba(255, 59, 48, 0.55), transparent 70%);
+    animation: hhDriftB 11s ease-in-out infinite alternate;
+}
+
+@keyframes hhDriftA {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-28px, 24px) scale(1.15); }
+}
+
+@keyframes hhDriftB {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(32px, -22px) scale(1.12); }
+}
+
+/* Scrolling Emoji Backdrop */
+.hangihikaye-card .card-bg-emojis {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 200%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 5.5rem;
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .hangihikaye-card .card-bg-emojis {
+    color: rgba(255, 255, 255, 0.06);
+}
+
+.hangihikaye-card:hover .card-bg-emojis {
+    opacity: 0.16;
+    animation: scrollEmojis 18s linear infinite;
+}
+
+.hangihikaye-card > *:not(.hh-bg-orbs):not(.card-bg-emojis) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Spinning Orbit Logo Ring */
+.hh-logo-orbit {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.hh-logo-orbit::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ffd60a, #ff3b30, transparent 48%, #ffd60a);
+    animation: hhSpinRing 5s linear infinite;
+}
+
+.hh-logo-orbit img {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #111216;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s ease;
+}
+
+.hangihikaye-card:hover .hh-logo-orbit img {
+    transform: scale(1.07);
+}
+
+@keyframes hhSpinRing {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* AI Automation Pill Badge */
+.hh-engine-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 214, 10, 0.16);
+    border: 1px solid rgba(255, 214, 10, 0.5);
+    color: #b45309;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .hh-engine-badge {
+    background: rgba(255, 214, 10, 0.14);
+    border-color: rgba(255, 214, 10, 0.45);
+    color: #ffd60a;
+}
+
+/* Branded Social & Repo Buttons Bar (Card & Modal) */
+.hh-social-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+}
+
+.hh-social-bar-modal {
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.hh-social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text) !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.hh-social-btn i {
+    font-size: 1.05rem;
+    transition: transform 0.25s ease;
+}
+
+.hh-social-btn:hover {
+    transform: translateY(-2px);
+    color: #ffffff !important;
+}
+
+.hh-social-btn:hover i {
+    transform: scale(1.15);
+}
+
+.hh-btn-yt i { color: #ff3b30; }
+.hh-btn-yt:hover {
+    background: linear-gradient(135deg, #ff3b30, #cc1818);
+    border-color: #ff3b30;
+    box-shadow: 0 6px 18px rgba(255, 59, 48, 0.4);
+}
+.hh-btn-yt:hover i { color: #ffffff; }
+
+.hh-btn-ig i { color: #e1306c; }
+.hh-btn-ig:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    border-color: #dd2a7b;
+    box-shadow: 0 6px 18px rgba(221, 42, 123, 0.4);
+}
+.hh-btn-ig:hover i { color: #ffffff; }
+
+.hh-btn-tt i { color: #00b8c4; }
+[data-theme="dark"] .hh-btn-tt i { color: #25f4ee; }
+.hh-btn-tt:hover {
+    background: linear-gradient(135deg, #111216, #252730);
+    border-color: #25f4ee;
+    box-shadow: 0 6px 18px rgba(37, 244, 238, 0.32), 0 0 10px rgba(254, 44, 85, 0.3);
+}
+.hh-btn-tt:hover i { color: #25f4ee; }
+
+.hh-btn-gh i { color: var(--text); }
+.hh-btn-gh:hover {
+    background: linear-gradient(135deg, #18181b, #27272a);
+    border-color: #ffd60a;
+    box-shadow: 0 6px 18px rgba(255, 214, 10, 0.25);
+}
+.hh-btn-gh:hover i { color: #ffd60a; }
+
+.hh-live-btn {
+    background: linear-gradient(135deg, #ff3b30 0%, #f59e0b 50%, #ffd60a 100%);
+    background-size: 200% auto;
+    color: #111216 !important;
+    box-shadow: 0 6px 22px rgba(255, 59, 48, 0.35), 0 0 18px rgba(255, 214, 10, 0.3);
+}
+
+.hh-live-btn:hover {
+    color: #111216 !important;
+    box-shadow: 0 10px 30px rgba(255, 59, 48, 0.5), 0 0 26px rgba(255, 214, 10, 0.55);
+}
+
+.hh-pipeline-box {
+    margin: 0.9rem 0;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 214, 10, 0.32);
+    background: rgba(255, 214, 10, 0.06);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+[data-theme="dark"] .hh-pipeline-box {
+    background: rgba(255, 214, 10, 0.08);
+}
