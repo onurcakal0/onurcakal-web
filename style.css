@@ -1310,3 +1310,439 @@ footer { padding: 2rem 5vw; border-top: 1px solid var(--border); color: var(--mu
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   Komplike Futbol · Stadium Neon Video Automation Card
+   ========================================================= */
+.komplike-card {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    grid-column: 1 / -1;
+    border-color: rgba(34, 197, 94, 0.35);
+    background: linear-gradient(145deg, rgba(34, 197, 94, 0.06), var(--surface) 48%, rgba(16, 185, 129, 0.05));
+}
+
+[data-theme="dark"] .komplike-card {
+    background: linear-gradient(145deg, rgba(13, 24, 18, 0.94), rgba(10, 15, 14, 0.97));
+    border-color: rgba(34, 197, 94, 0.34);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 32px rgba(34, 197, 94, 0.07);
+}
+
+.komplike-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #22c55e, #86efac, #10b981, transparent);
+    background-size: 200% 100%;
+    animation: hhShimmerLine 4s linear infinite;
+    z-index: 3;
+}
+
+.komplike-card:hover {
+    border-color: rgba(34, 197, 94, 0.78);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14), 0 0 28px rgba(34, 197, 94, 0.16);
+}
+
+[data-theme="dark"] .komplike-card:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58), 0 0 34px rgba(34, 197, 94, 0.22);
+}
+
+/* Tactical Pitch Grid Backdrop */
+.kf-pitch-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background-image:
+        linear-gradient(rgba(34, 197, 94, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 197, 94, 0.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.65), transparent 76%);
+    -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.65), transparent 76%);
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+}
+
+[data-theme="dark"] .kf-pitch-grid {
+    background-image:
+        linear-gradient(rgba(34, 197, 94, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 197, 94, 0.11) 1px, transparent 1px);
+    opacity: 0.58;
+}
+
+.komplike-card:hover .kf-pitch-grid {
+    opacity: 0.9;
+}
+
+/* Stadium Floodlight Ambient Orbs */
+.kf-orb-1 {
+    width: 270px;
+    height: 270px;
+    top: -85px;
+    right: -45px;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.65), transparent 70%);
+    animation: hhDriftA 9s ease-in-out infinite alternate;
+}
+
+.kf-orb-2 {
+    width: 240px;
+    height: 240px;
+    bottom: -95px;
+    left: -50px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.52), transparent 70%);
+    animation: hhDriftB 11s ease-in-out infinite alternate;
+}
+
+.komplike-card:hover .hh-orb {
+    opacity: 0.48;
+}
+
+.komplike-card .card-bg-emojis {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 200%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 5.5rem;
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .komplike-card .card-bg-emojis {
+    color: rgba(255, 255, 255, 0.06);
+}
+
+.komplike-card:hover .card-bg-emojis {
+    opacity: 0.16;
+    animation: scrollEmojis 18s linear infinite reverse;
+}
+
+.komplike-card > *:not(.hh-bg-orbs):not(.kf-pitch-grid):not(.card-bg-emojis) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Spinning Neon-Green Logo Orbit */
+.kf-logo-orbit {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.kf-logo-orbit::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #22c55e, #86efac, transparent 48%, #10b981);
+    animation: hhSpinRing 5s linear infinite;
+}
+
+.kf-logo-orbit img {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #000000;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    transition: transform 0.35s ease;
+}
+
+.komplike-card:hover .kf-logo-orbit img {
+    transform: scale(1.07);
+}
+
+/* Komplike Badges */
+.kf-engine-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #15803d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+[data-theme="dark"] .kf-engine-badge {
+    background: rgba(34, 197, 94, 0.16);
+    border-color: rgba(34, 197, 94, 0.5);
+    color: #4ade80;
+}
+
+.kf-league-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+[data-theme="dark"] .kf-league-badge {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(59, 130, 246, 0.45);
+    color: #60a5fa;
+}
+
+/* Komplike Green Pipeline Strip */
+.kf-card-pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: rgba(15, 23, 42, 0.03);
+}
+
+[data-theme="dark"] .kf-card-pipeline {
+    background: rgba(8, 16, 12, 0.65);
+    border-color: rgba(34, 197, 94, 0.28);
+}
+
+.kf-pipe-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: kfNodePulse 6s infinite;
+    animation-delay: calc(var(--i, 0) * 1s);
+}
+
+.kf-pipe-arrow {
+    color: #16a34a;
+    font-size: 0.78rem;
+    font-weight: 800;
+    opacity: 0.75;
+}
+
+[data-theme="dark"] .kf-pipe-arrow {
+    color: #4ade80;
+}
+
+@keyframes kfNodePulse {
+    0%, 100% {
+        border-color: var(--border);
+        box-shadow: none;
+    }
+    10%, 20% {
+        border-color: rgba(34, 197, 94, 0.9);
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+    }
+}
+
+/* Info Button Variant */
+.kf-btn-info i { color: #16a34a; }
+[data-theme="dark"] .kf-btn-info i { color: #4ade80; }
+.kf-btn-info:hover {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border-color: #22c55e;
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+}
+.kf-btn-info:hover i { color: #ffffff; }
+
+/* Komplike Modal Components */
+.kf-modal-header-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(16, 185, 129, 0.04));
+}
+
+.kf-modal-banner-quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border-left: 3px solid #22c55e;
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.kf-modal-banner-quote i {
+    color: #22c55e;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.kf-modal-section-title {
+    margin-top: 1.35rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.kf-modal-section-title i {
+    color: #22c55e;
+    font-size: 1.15rem;
+}
+
+.kf-format-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+.kf-format-card {
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: var(--surface-soft);
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.kf-format-card h5 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 0.45rem;
+}
+
+.kf-format-card h5 i {
+    color: #22c55e;
+    font-size: 1.1rem;
+}
+
+.kf-format-card ul {
+    padding-left: 1.15rem;
+}
+
+.kf-format-card li {
+    margin-top: 0.25rem;
+}
+
+.kf-league-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+}
+
+.kf-league-pills span {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #15803d;
+}
+
+[data-theme="dark"] .kf-league-pills span {
+    color: #86efac;
+}
+
+.kf-step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.kf-team-spotlight {
+    margin-top: 1.25rem;
+    padding: 1.05rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(34, 197, 94, 0.38);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.09), rgba(16, 185, 129, 0.05));
+}
+
+.kf-team-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #16a34a;
+    margin-bottom: 0.45rem;
+}
+
+[data-theme="dark"] .kf-team-kicker {
+    color: #4ade80;
+}
+
+.kf-team-spotlight ul {
+    padding-left: 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text);
+}
+
+.kf-live-btn {
+    background: linear-gradient(135deg, #15803d 0%, #22c55e 50%, #00e599 100%);
+    background-size: 200% auto;
+    color: #ffffff !important;
+    box-shadow: 0 6px 22px rgba(34, 197, 94, 0.38), 0 0 18px rgba(0, 229, 153, 0.25);
+}
+
+.kf-live-btn:hover {
+    color: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.55), 0 0 26px rgba(0, 229, 153, 0.48);
+}
+
+@media (max-width: 768px) {
+    .kf-format-grid {
+        grid-template-columns: 1fr;
+    }
+}
