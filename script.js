@@ -49,8 +49,34 @@ const translations = {
         tag_web: "Web Site tasarımları",
         tag_mobile: "Mobil Uygulama Geliştirme",
         tag_saas: "SaaS Projeleri",
-        badge_featured: "Öne Çıkan",
-        proj1_desc: "Yeni nesil bilgi yarışması ve eğlence platformu. Farklı kategorilerde oyunlar, liderlik tablosu ve rekabetçi testler içeren modern bir ekosistem.",
+        badge_featured: "Öne Çıkan Proje",
+        badge_flagship: "Amiral Gemisi Platform",
+        proj1_subtitle: "Türkiye'nin Etkileşimli Bilgi Yarışması, Turnuva ve Oyun Ekosistemi",
+        proj1_desc: "15'ten fazla oyun modu, 100+ etkileşimli test, canlı yayıncı odaları, 5 kademeli haftalık ligler ve HE-Coin ekonomisiyle sıradan bir quiz sitesinden çok daha fazlası. Kim HE-Coin'er Olmak İster?'den 81 il interaktif haritasına, O mu Bu mu? turnuvalarından Boss Arenası'na kadar yüksek eşzamanlılıkta çalışan tam kapsamlı bir eğlence platformu.",
+        he_shot_1: "Ana Sayfa & Hikâyeler",
+        he_shot_2: "Kim HE-Coin'er Olmak İster?",
+        he_shot_3: "81 İl İnteraktif Harita",
+        he_m1_val: "15+ Oyun Modu",
+        he_m1_lbl: "Milyoner · O mu Bu mu · Harita · Wordle",
+        he_m2_val: "100+ Test & Özel Oyun",
+        he_m2_lbl: "81 İl · 172 LoL · 26 Valorant · Parolla",
+        he_m3_val: "Canlı Yayıncı Odaları",
+        he_m3_lbl: "Oda Koduyla Anlık Seyirci Oylaması",
+        he_m4_val: "Lig & HE-Coin Ekonomisi",
+        he_m4_lbl: "Bronz → Elmas · Mağaza · Boss Arenası",
+        he_mode_1: "💰 Milyoner",
+        he_mode_2: "⚔️ O mu, Bu mu?",
+        he_mode_3: "🎲 Kör Sıralama",
+        he_mode_4: "🗺️ 81 İl & Dünya Haritası",
+        he_mode_5: "👹 Boss Arenası",
+        he_mode_6: "🧩 Dörtlü Gruplar & Wordle",
+        he_mode_7: "🎙️ Sesli Quiz & Passaparola",
+        he_mode_8: "📡 Canlı Yayıncı Modu",
+        he_btn_milyoner: "Milyoner Oyna",
+        he_btn_map: "81 İl Haritası",
+        he_btn_lig: "Haftalık Lig",
+        he_btn_stories: "Hikâyeler",
+        he_btn_data: "Türkiye Verileri",
         tag_game: "Oyun",
         proj2_subtitle: "Muhammet Taha Altun ile birlikte",
         proj2_desc: "Binlerce anlık isteği (RPS) kaldırabilen, AI entegreli ve çoklu kiracı (multi-tenancy) mimarisine sahip B2B/B2C yeni nesil eğitim (SaaS) ekosistemi.",
@@ -147,8 +173,34 @@ const translations = {
         tag_web: "Web Site Designs",
         tag_mobile: "Mobile App Development",
         tag_saas: "SaaS Projects",
-        badge_featured: "Featured",
-        proj1_desc: "Next generation quiz and entertainment platform. A modern ecosystem featuring games in different categories, leaderboards, and competitive tests.",
+        badge_featured: "Featured Project",
+        badge_flagship: "Flagship Platform",
+        proj1_subtitle: "Turkey's Interactive Quiz, Tournament & Gaming Ecosystem",
+        proj1_desc: "Far more than a standard quiz site — featuring 15+ game modes, 100+ interactive quizzes, real-time streamer rooms, 5-tier weekly leagues, and the HE-Coin economy. From Who Wants to Be a HE-Coiner? and an interactive 81-province SVG map to bracket tournaments and Boss Arena, engineered for high-concurrency live play.",
+        he_shot_1: "Homepage & Stories",
+        he_shot_2: "Who Wants to Be a HE-Coiner?",
+        he_shot_3: "81-Province Interactive Map",
+        he_m1_val: "15+ Game Modes",
+        he_m1_lbl: "Millionaire · Brackets · Maps · Wordle",
+        he_m2_val: "100+ Quizzes & Mini-Games",
+        he_m2_lbl: "81 Cities · 172 LoL · 26 Valorant · Parolla",
+        he_m3_val: "Live Streamer Rooms",
+        he_m3_lbl: "Real-Time Audience Voting by Room Code",
+        he_m4_val: "Leagues & HE-Coin Economy",
+        he_m4_lbl: "Bronze → Diamond · Store · Boss Arena",
+        he_mode_1: "💰 Millionaire",
+        he_mode_2: "⚔️ This or That?",
+        he_mode_3: "🎲 Blind Ranking",
+        he_mode_4: "🗺️ 81-City & World Maps",
+        he_mode_5: "👹 Boss Arena",
+        he_mode_6: "🧩 Connections & Wordle",
+        he_mode_7: "🎙️ Audio Quiz & Passaparola",
+        he_mode_8: "📡 Live Streamer Mode",
+        he_btn_milyoner: "Play Millionaire",
+        he_btn_map: "Turkey Map Game",
+        he_btn_lig: "Weekly League",
+        he_btn_stories: "Stories",
+        he_btn_data: "Turkey Data Hub",
         tag_game: "Game",
         proj2_subtitle: "Co-founded with Muhammet Taha Altun",
         proj2_desc: "A massive B2B/B2C next generation education (SaaS) ecosystem capable of handling thousands of requests (RPS) with AI integration and multi-tenancy architecture.",
@@ -330,6 +382,20 @@ document.querySelectorAll(".open-modal-btn").forEach((button) => {
 
 nextButton.addEventListener("click", () => { currentSlide = (currentSlide + 1) % totalSlides; updateSlider(); });
 previousButton.addEventListener("click", () => { currentSlide = (currentSlide - 1 + totalSlides) % totalSlides; updateSlider(); });
+
+document.querySelectorAll(".he-preview-shot").forEach((shot) => {
+    shot.addEventListener("click", () => {
+        const card = shot.closest(".project-card");
+        const openBtn = card?.querySelector(".open-modal-btn");
+        if (!openBtn) return;
+        openBtn.click();
+        const targetSlide = Number(shot.dataset.slide || 0);
+        if (!Number.isNaN(targetSlide) && targetSlide >= 0 && targetSlide < totalSlides) {
+            currentSlide = targetSlide;
+            updateSlider();
+        }
+    });
+});
 closeModalButton.addEventListener("click", closeModal);
 modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
 document.addEventListener("keydown", (event) => {
