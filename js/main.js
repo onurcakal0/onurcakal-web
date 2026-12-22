@@ -1,0 +1,326 @@
+import { createCity } from "./city.js";
+import { PROJECTS, startScene } from "./projects.js";
+import { createTerminal } from "./terminal.js";
+import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* optional */ } } };
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- language ---------- */
+const EN = {
+  skip: "Skip to content", navLabel: "Main menu", navProjects: "Projects", navSkills: "Skills", navApproach: "Approach", navContact: "Contact",
+  cityLabel: "Pixel Istanbul at night. Each building is a week, each lit window is a commit.", photoLabel: "Onur on the Marmara shore at sunset",
+  heroTitle: "Hi, I'm Onur.", heroText: "I'm a software engineering student building my own products, from architecture to interface to launch.", heroCta: "See projects", legend: "Every lit window is a commit.",
+  aboutTitle: "I think about the product as well as the code.", aboutText: "I treat a project as a business that will grow, not as a task. I founded HangiEasy and co-founded OLTVIA. In both I design the architecture, the brand and the revenue model together.",
+  factSchool: "School", factSchoolV: "Doğuş University, Software Engineering", fact42: "Piscine", factPlace: "City", factPlaceV: "Istanbul",
+  statement: "I don't only write code. I find the need, build the architecture, draw the interface and ship it after midnight.",
+  projectsTitle: "Projects", ghTitle: "My commit history, live", filterLabel: "Filter by repository", calLabel: "Commit calendar for the last 53 weeks", less: "Less", more: "More",
+  hoursTitle: "By hour", logTitle: "Latest commits", tableTitle: "View as a table", skillsTitle: "What I use, and where I used it", wayTitle: "How I approach a project",
+  eduTitle: "Education", edu1: "Doğuş University, Software Engineering", edu1s: "Bachelor's, in progress", edu2: "42 Istanbul, Piscine", edu2s: "Intensive program, 2026", edu3: "C and C++ Programming", edu3s: "Udemy, advanced", edu4: "HTML, CSS and JavaScript", edu4s: "Udemy, advanced",
+  termOut: "Terminal output", termIn: "Type a command", contactTitle: "Have an idea? Let's talk.", footSource: "Source code of this site",
+};
+const TR = {};
+$$("[data-i18n]").forEach((n) => { TR[n.dataset.i18n] = n.textContent; });
+$$("[data-i18n-label]").forEach((n) => { TR[n.dataset.i18nLabel] = n.getAttribute("aria-label"); });
+let lang = new URLSearchParams(location.search).get("lang") || store.get("lang") || "tr";
+if (lang !== "en") lang = "tr";
+const t = (tr, en) => (lang === "tr" ? tr : en);
+const pick = (v) => (Array.isArray(v) ? v[lang === "tr" ? 0 : 1] : v);
+const dateText = (key, opts = { day: "numeric", month: "long" }) => new Intl.DateTimeFormat(lang, { ...opts, timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
+
+/* ---------- content ---------- */
+const SKILLS = [
+  [["Arayüz", "Interface"], ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind", "GSAP", "WebGL"], ["oltvia", "gate"]],
+  [["Backend", "Backend"], ["Python", "Flask", "FastAPI", "SQLAlchemy", "Pydantic"], ["hangieasy", "oltvia"]],
+  [["Veri", "Data"], ["PostgreSQL", "SQLite", "Redis", "Alembic", "Supabase"], ["oltvia", "hangieasy"]],
+  [["Gerçek zamanlı", "Real time"], ["WebSocket", "Socket.IO", "Web Push"], ["hangieasy"]],
+  [["Güvenlik", "Security"], ["JWT", ["rol bazlı yetki", "role-based access"], ["satır düzeyi güvenlik", "row-level security"], ["hız sınırı", "rate limiting"], "CSRF"], ["oltvia", "hangieasy"]],
+  [["Video ve yapay zekâ", "Video and AI"], ["Remotion", "ElevenLabs", "Claude", "Gemini", "Zod"], ["hangihikaye", "komplike"]],
+  [["Yayın", "Delivery"], ["Docker", "GitHub Actions", "Render", "Cloudflare R2"], ["oltvia", "hangieasy", "hangihikaye"]],
+  [["Temel", "Foundations"], ["C", "C++", "Raylib", "Git"], [], ["C++ matris aracı", "C++ matrix tool", "https://github.com/onurcakal0/cpp-matris-sekil-bastirma"]],
+];
+const WAY = [
+  [["İhtiyaç", "Need"], ["İhtiyacı netleştiririm", "I pin down the need"], ["Pazarın neye ihtiyacı olduğunu ve projenin nasıl değer üreteceğini yazarım.", "I write down what the market needs and how the project will create value."]],
+  [["Mimari", "Design"], ["Mimariyi seçerim", "I choose the architecture"], ["Ölçeğe uygun araçları belirler, veritabanı ve güvenliği en baştan kurarım.", "I pick tools that fit the scale and set up the database and security from the start."]],
+  [["Kimlik", "Brand"], ["Markayı çizerim", "I shape the brand"], ["Logo, arayüz ve marka tescili de işin parçası.", "The logo, the interface and trademark filing are part of the job."]],
+  [["Üretim", "Build"], ["Geliştirir ve otomatikleştiririm", "I build and automate"], ["Tekrarlayan her işi betiğe çeviririm. Video hatlarım böyle doğdu.", "I turn every repeated task into a script. That is how my video pipelines began."]],
+  [["Test", "Test"], ["Uç durumlarda denerim", "I test the edge cases"], ["42 İstanbul havuzundan kalan alışkanlık: kırılana kadar dener, sonra düzeltirim.", "A habit from the 42 Istanbul piscine: I push until it breaks, then fix it."]],
+];
+
+let data = null, repoFilter = null;
+
+/* ---------- headings that rise word by word ---------- */
+const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+function split(node) {
+  const words = node.textContent.trim().split(/\s+/);
+  node.replaceChildren(...words.flatMap((w, i) => { const s = el("span", { textContent: w }); s.style.setProperty("--i", i); const o = el("span", { className: "w" }, s); return i ? [" ", o] : [o]; }));
+}
+const watch = (r = document) => $$("[data-split], [data-in]", r).forEach((n) => { if (!n.classList.contains("in")) seen.observe(n); });
+
+/* ---------- projects ---------- */
+const langBar = (repo) => {
+  const list = data ? languages(data, repo) : [];
+  if (!list.length) return "";
+  const bar = el("div", { className: "langs" }), track = el("div", { className: "langs__bar" });
+  track.setAttribute("aria-hidden", "true");
+  list.forEach((l, i) => { const s = el("i"); s.style.flexGrow = l.share; s.style.opacity = [1, 0.55, 0.32, 0.2, 0.14][i] || 0.1; track.append(s); });
+  bar.append(track, el("p", { textContent: list.slice(0, 3).map((l) => `${l.name} ${lang === "tr" ? "%" : ""}${Math.round(l.share * 100)}${lang === "tr" ? "" : "%"}`).join(", ") }));
+  return bar;
+};
+const outLink = (label, href, cls = "") => el("a", { textContent: label, href, target: "_blank", rel: "noopener noreferrer", className: cls });
+
+function renderProjects() {
+  const counts = data ? Object.fromEntries(perRepo(data)) : {};
+  const scrollIn = $$(".proj").map((n) => n.classList.contains("in"));
+  $("#project-list").replaceChildren(...PROJECTS.map((p, i) => {
+    const more = el("button", { type: "button", className: "btn btn--line", textContent: t("Nasıl çalışıyor", "How it works") });
+    more.setAttribute("aria-label", `${p.name}: ${more.textContent}`);
+    more.onclick = () => openProject(p.id);
+    const acts = el("div", { className: "proj__acts" }, more);
+    if (p.url) acts.append(outLink(t("Aç", "Visit"), p.url, "btn btn--quiet"));
+    const visual = p.image ? el("img", { src: p.image, alt: t(`${p.name} ekran görüntüsü`, `${p.name} screenshot`), loading: "lazy", decoding: "async" }) : el("canvas");
+    if (p.scene) { visual.setAttribute("aria-hidden", "true"); startScene(visual, p.scene); }
+    const shot = el("button", { type: "button", className: "proj__shot", tabIndex: -1 }, visual);
+    shot.setAttribute("aria-hidden", "true"); shot.style.background = p.tone; shot.onclick = () => openProject(p.id);
+    const meta = [pick(p.state), counts[p.repo] ? `${counts[p.repo]} commit${lang === "en" && counts[p.repo] !== 1 ? "s" : ""}` : ""].filter(Boolean).join(", ");
+    const node = el("article", { className: `proj${scrollIn[i] ? " in" : ""}`, id: `p-${p.id}` },
+      el("div", { className: "proj__text" }, el("h3", { textContent: p.name }), el("p", { className: "proj__line", textContent: pick(p.line) }), el("p", { className: "proj__meta", textContent: `${pick(p.role)}. ${meta}` }), el("p", { className: "proj__stack", textContent: p.stack.join(", ") }), p.hideLanguages ? "" : langBar(p.repo), acts), shot);
+    node.dataset.in = "";
+    return node;
+  }));
+  watch($("#project-list"));
+}
+
+const sheet = $("#sheet");
+function openProject(id) {
+  const p = PROJECTS.find((v) => v.id === id);
+  if (!p) return;
+  const close = el("button", { type: "button", className: "btn btn--line sheet__close", textContent: t("Kapat", "Close") });
+  close.onclick = () => sheet.close();
+  const flow = el("ol", { className: "flow" }, ...p.flow.map((f) => el("li", { textContent: pick(f) })));
+  const notes = el("dl", { className: "notes" }, ...p.notes.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
+  const links = el("div", { className: "sheet__links" }, ...p.links.map(([a, href]) => outLink(pick(a), href, "btn btn--line")));
+  $("#sheet-body").replaceChildren(close, el("h2", { id: "sheet-title", textContent: p.name }), el("p", { className: "sheet__about", textContent: pick(p.about) }), el("h3", { textContent: t("Akış", "Flow") }), flow, el("h3", { textContent: t("Mühendislik notları", "Engineering notes") }), notes);
+  if (p.gallery) $("#sheet-body").append(el("div", { className: "gallery" }, ...p.gallery.map((src, i) => el("img", { src, loading: "lazy", alt: t(`${p.name} ekranı ${i + 1}`, `${p.name} screen ${i + 1}`) }))));
+  $("#sheet-body").append(links);
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+  root.classList.add("locked");
+}
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener("close", () => root.classList.remove("locked"));
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(text, x, y) {
+  tip.textContent = text; tip.hidden = false;
+  const w = tip.offsetWidth;
+  tip.style.transform = `translate(${Math.round(clamp(x - w / 2, 8, innerWidth - w - 8))}px, ${Math.round(Math.max(8, y - tip.offsetHeight - 10))}px)`;
+}
+const hideTip = () => { tip.hidden = true; };
+addEventListener("scroll", hideTip, { passive: true });
+const nCommits = (n) => (lang === "tr" ? `${n} commit` : `${n} commit${n === 1 ? "" : "s"}`);
+
+/* ---------- github section ---------- */
+function renderGithub() {
+  const status = $("#gh-status");
+  if (!data) { status.textContent = t("Commit verisi yüklenemedi. Güncel geçmiş GitHub profilimde.", "Commit data could not be loaded. My GitHub profile has the current history."); return; }
+  const when = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(data.checkedAt || data.generatedAt));
+  status.textContent = data.live ? t(`GitHub'dan alındı: ${when}`, `Fetched from GitHub: ${when}`) : t(`Kayıtlı veri: ${when}`, `Saved data: ${when}`);
+  status.classList.toggle("is-live", data.live);
+
+  const repos = perRepo(data);
+  $("#gh-filter").replaceChildren(...[[null, data.commits.length], ...repos].map(([name, n]) => {
+    const b = el("button", { type: "button" }, name || t("Tümü", "All"), el("span", { textContent: n }));
+    b.setAttribute("aria-pressed", String(repoFilter === name));
+    b.onclick = () => { repoFilter = name; renderGithub(); $$("#gh-filter button").find((x) => x.getAttribute("aria-pressed") === "true").focus({ preventScroll: true }); };
+    return b;
+  }));
+
+  const weeks = calendar(data, repoFilter), days = weeks.flatMap((w) => w.days), total = days.reduce((s, d) => s + d.count, 0);
+  const active = days.filter((d) => d.count).length, best = days.reduce((a, b) => (b.count > a.count ? b : a));
+  let run = 0, streak = 0;
+  days.forEach((d) => { run = d.count ? run + 1 : 0; streak = Math.max(streak, run); });
+  const stat = (v, l) => el("div", {}, el("strong", { textContent: v }), el("span", { textContent: l }));
+  $("#gh-sum").replaceChildren(stat(total, t("katkı, son 53 hafta", "contributions, last 53 weeks")), stat(active, t("aktif gün", "active days")), stat(streak, t("gün, en uzun seri", "days, longest streak")), stat(best.count, best.count ? t(`en yoğun gün, ${dateText(best.date)}`, `busiest day, ${dateText(best.date)}`) : t("en yoğun gün", "busiest day")));
+
+  const level = (n) => (!n ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 12 ? 3 : 4);
+  const cal = $("#cal"), frag = document.createDocumentFragment();
+  let month = "";
+  weeks.forEach((w, i) => {
+    const m = w.days[0].date.slice(0, 7);
+    if (m !== month && i < 51) { if (month || w.days[0].date.slice(8) < "15") { const s = el("span", { className: "cal__m", textContent: dateText(w.days[0].date, { month: "short" }) }); s.style.gridColumn = `${i + 1} / span 4`; frag.append(s); } month = m; }
+    w.days.forEach((d, r) => { const c = el("i"); c.dataset.l = level(d.count); c.dataset.d = d.date; c.dataset.n = d.count; c.style.gridArea = `${r + 2} / ${i + 1}`; c.style.setProperty("--d", `${i * 9 + r * 14}ms`); frag.append(c); });
+  });
+  cal.replaceChildren(frag);
+
+  const h = hours(data, repoFilter), max = Math.max(...h, 1), all = h.reduce((a, b) => a + b, 0), night = [22, 23, 0, 1, 2, 3].reduce((s, i) => s + h[i], 0);
+  const share = Math.round((night / Math.max(all, 1)) * 100);
+  $("#hours-note").textContent = t(`Gece payı %${share} (22:00 ile 04:00 arası).`, `${share}% of commits landed between 22:00 and 04:00.`);
+  $("#hours").replaceChildren(...h.map((n, i) => { const b = el("div", { tabIndex: 0 }); b.setAttribute("role", "img"); b.setAttribute("aria-label", `${String(i).padStart(2, "0")}:00, ${nCommits(n)}`); const bar = el("i"); bar.style.height = `${(n / max) * 100}%`; b.append(bar); if (i % 6 === 0) b.append(el("span", { textContent: `${String(i).padStart(2, "0")}:00` })); return b; }));
+
+  $("#log").replaceChildren(...data.commits.filter((c) => !repoFilter || c.repo === repoFilter).slice(0, 6).map((c) => el("li", {}, el("span", { className: "log__msg", textContent: c.message }), el("span", { className: "log__meta", textContent: `${c.repo}, ${dateText(dayKey(c.date))}` }))));
+
+  const months = {};
+  days.forEach((d) => { const k = d.date.slice(0, 7); months[k] = (months[k] || 0) + d.count; });
+  const table = el("table"), head = el("tr", {}, el("th", { textContent: t("Ay", "Month") }), el("th", { textContent: t("Katkı", "Contributions") }));
+  table.append(el("thead", {}, head), el("tbody", {}, ...Object.entries(months).map(([k, n]) => el("tr", {}, el("td", { textContent: dateText(`${k}-01`, { month: "long", year: "numeric" }) }), el("td", { textContent: n })))));
+  $("#table").replaceChildren(table);
+}
+$("#cal").addEventListener("pointerover", (e) => { const c = e.target.closest("i"); if (!c) return hideTip(); const b = c.getBoundingClientRect(); showTip(`${dateText(c.dataset.d, { day: "numeric", month: "long", year: "numeric" })}: ${c.dataset.n} ${t("katkı", +c.dataset.n === 1 ? "contribution" : "contributions")}`, b.left + b.width / 2, b.top); });
+$("#cal").addEventListener("pointerleave", hideTip);
+const hourTip = (e) => { const b = e.target.closest("#hours > div"); if (!b) return hideTip(); const r = b.getBoundingClientRect(); showTip(b.getAttribute("aria-label"), r.left + r.width / 2, r.top); };
+$("#hours").addEventListener("pointerover", hourTip); $("#hours").addEventListener("focusin", hourTip);
+$("#hours").addEventListener("pointerleave", hideTip); $("#hours").addEventListener("focusout", hideTip);
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add("in"); o.disconnect(); } }, { threshold: 0.3 }).observe($("#cal"));
+
+/* ---------- skills and approach ---------- */
+function renderLists() {
+  $("#skill-list").replaceChildren(...SKILLS.map(([name, tools, used, extra]) => {
+    const where = el("div", { className: "skill__where" }, ...used.map((id) => { const b = el("button", { type: "button", textContent: PROJECTS.find((p) => p.id === id).name }); b.onclick = () => openProject(id); return b; }));
+    if (extra) where.append(outLink(t(extra[0], extra[1]), extra[2]));
+    return el("div", { className: "skill" }, el("h3", { textContent: pick(name) }), el("p", { textContent: tools.map(pick).join(", ") }), where);
+  }));
+  $("#way-steps").replaceChildren(...WAY.map(([, title, text]) => el("li", {}, el("h3", { textContent: pick(title) }), el("p", { textContent: pick(text) }))));
+  setWord(0, true);
+}
+let word = -1;
+function setWord(i, force) { if (i === word && !force) return; word = i; const s = el("span", { textContent: pick(WAY[i][0]) }); $("#way-word").replaceChildren(s); $$("#way-steps li").forEach((n, k) => n.classList.toggle("on", k === i)); }
+
+/* ---------- hero ---------- */
+const city = createCity($("#city")), hero = $(".hero"), stage = $("#stage"), photo = $("#photo"), pctx = photo.getContext("2d");
+const portrait = new Image(), small = document.createElement("canvas");
+portrait.src = "profile.jpg";
+let photoKey = "";
+function sizePhoto() { const b = photo.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); photo.width = Math.round(photo.clientWidth * d) || 1; photo.height = Math.round(photo.clientHeight * d) || 1; photoKey = ""; return b; }
+const noise = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+// Cells open outward from the centre with a ragged edge while the picture itself sharpens.
+function drawPhoto(open, sharp) {
+  if (!portrait.complete || !portrait.naturalWidth) return;
+  const key = `${open.toFixed(3)}|${sharp.toFixed(2)}`;
+  if (key === photoKey) return;
+  photoKey = key;
+  const W = photo.width, H = photo.height, iw = portrait.naturalWidth, ih = portrait.naturalHeight;
+  pctx.clearRect(0, 0, W, H);
+  if (open <= 0) return;
+  const zoom = 1.6, sw = Math.min(iw, (ih * W) / H) / zoom, sh = (sw * H) / W, sx = clamp(iw * 0.55 - sw / 2, 0, iw - sw), sy = clamp(ih * 0.57 - sh / 2, 0, ih - sh);
+  const across = [14, 22, 34, 52, 80, 130, 220][Math.min(6, Math.floor(sharp * 7))];
+  let src = portrait, crop = [sx, sy, sw, sh];
+  if (sharp < 1) {
+    small.width = across; small.height = Math.round((across * H) / W);
+    small.getContext("2d").drawImage(portrait, sx, sy, sw, sh, 0, 0, small.width, small.height);
+    src = small; crop = [0, 0, small.width, small.height];
+  }
+  pctx.imageSmoothingEnabled = sharp >= 1;
+  if (open < 1) {
+    const cols = 16, cell = W / cols, rows = Math.ceil(H / cell);
+    pctx.save(); pctx.beginPath();
+    const edge = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const d = Math.hypot((x + 0.5) / cols - 0.5, (y + 0.5) / rows - 0.5) / 0.71, at = d * 0.7 + noise(x, y) * 0.3;
+      if (at < open) { pctx.rect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell) + 1, Math.ceil(cell) + 1); if (at > open - 0.06) edge.push([x, y]); }
+    }
+    pctx.clip(); pctx.drawImage(src, ...crop, 0, 0, W, H); pctx.restore();
+    pctx.fillStyle = "#ffb547";
+    edge.forEach(([x, y]) => pctx.fillRect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell), Math.ceil(cell)));
+  } else pctx.drawImage(src, ...crop, 0, 0, W, H);
+}
+
+/* ---------- frame loop: every scroll effect reads one smoothed value ---------- */
+let eased = 0, lastDraw = 0, lastFrame = 0, statementWords = [];
+function splitStatement() { const n = $("#statement"); statementWords = n.textContent.trim().split(/\s+/).map((w) => el("span", { textContent: w })); n.replaceChildren(...statementWords.flatMap((s, i) => (i ? [" ", s] : [s]))); }
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const vh = innerHeight, box = hero.getBoundingClientRect(), target = clamp(-box.top / Math.max(1, box.height - vh));
+  eased += (target - eased) * (still ? 1 : 1 - 0.86 ** (Math.min(100, now - lastFrame) / 16.7));
+  lastFrame = now;
+  if (Math.abs(target - eased) < 0.0005) eased = target;
+  if (box.bottom > 0) {
+    const p = eased, out = ease(0.04, 0.26, p), text = ease(0.56, 0.72, p);
+    stage.style.setProperty("--out", out.toFixed(3));
+    stage.style.setProperty("--in", text.toFixed(3));
+    stage.classList.toggle("is-about", p > 0.5);
+    drawPhoto(ease(0.44, 0.72, p) * 1.02, ease(0.56, 0.86, p));
+    if (now - lastDraw > (still ? 400 : 40)) { lastDraw = now; city.setProgress(p); city.draw(still ? 4000 : now); }
+  }
+  root.classList.toggle("past-hero", box.bottom < 70);
+
+  const sb = $("#statement").getBoundingClientRect(), sp = clamp((vh * 0.88 - sb.top) / (vh * 0.5 + sb.height));
+  statementWords.forEach((s, i) => s.classList.toggle("on", still || i / statementWords.length < sp * 1.05));
+
+  const steps = $$("#way-steps li"), mid = vh * 0.5;
+  let current = 0;
+  steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) current = i; });
+  if (steps.length) setWord(current);
+}
+
+const legend = $("#legend-text");
+function renderLegend() {
+  if (!data) return;
+  const shown = city.visibleWeeks(), n = shown.reduce((s, w) => s + w.count, 0);
+  legend.textContent = t(`Her bina bir hafta, her ışıklı pencere bir commit. Son ${shown.length} haftada ${n}.`, `Each building is a week, each lit window is a commit. ${n} in the last ${shown.length} weeks.`);
+}
+stage.addEventListener("pointermove", (e) => {
+  if (eased > 0.08 || e.target.closest("a, button")) return;
+  const hit = city.hit(e.clientX, e.clientY);
+  if (hit && hit.start) showTip(t(`${dateText(hit.start)} haftası: ${nCommits(hit.count)}`, `Week of ${dateText(hit.start)}: ${nCommits(hit.count)}`), hit.left, hit.top); else hideTip();
+});
+stage.addEventListener("pointerleave", hideTip);
+
+/* ---------- theme, language, menu ---------- */
+function setTheme(next, save) {
+  root.dataset.theme = next;
+  $('meta[name="theme-color"]').content = next === "dark" ? "#0b151c" : "#e8eff0";
+  $("#theme").setAttribute("aria-label", next === "dark" ? t("Gündüze geç", "Switch to day") : t("Geceye geç", "Switch to night"));
+  city.setTheme(next);
+  if (save) store.set("theme", next);
+}
+const toggleTheme = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+function setLang(next) {
+  lang = next; root.lang = lang; store.set("lang", lang);
+  const dict = lang === "tr" ? TR : EN;
+  $$("[data-i18n]").forEach((n) => { if (dict[n.dataset.i18n]) n.textContent = dict[n.dataset.i18n]; });
+  $$("[data-i18n-label]").forEach((n) => { if (dict[n.dataset.i18nLabel]) n.setAttribute("aria-label", dict[n.dataset.i18nLabel]); });
+  $("#lang").textContent = lang === "tr" ? "EN" : "TR";
+  $("#lang").setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
+  document.title = t("Mustafa Onur Çakal | Yazılım Geliştirici ve Kurucu", "Mustafa Onur Çakal | Software Developer and Founder");
+  $$("[data-split]").forEach(split);
+  splitStatement(); renderProjects(); renderGithub(); renderLists(); renderLegend(); setTheme(root.dataset.theme);
+}
+$("#theme").onclick = toggleTheme;
+$("#lang").onclick = () => setLang(lang === "tr" ? "en" : "tr");
+const menu = (open) => { root.classList.toggle("menu-open", open); $("#burger").setAttribute("aria-expanded", String(open)); };
+$("#burger").onclick = () => menu(!root.classList.contains("menu-open"));
+$("#menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
+
+/* ---------- boot ---------- */
+const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject });
+$("#year").textContent = new Date().getFullYear();
+setLang(lang); city.snapTheme(); watch();
+if (still) city.finishLights();
+new ResizeObserver(() => { city.resize(); city.draw(still ? 4000 : performance.now()); sizePhoto(); renderLegend(); }).observe(stage);
+sizePhoto();
+city.draw(0);
+requestAnimationFrame(frame);
+requestAnimationFrame(() => root.classList.add("ready"));
+
+function refresh(relight) { city.setWeeks(calendar({ ...data, graph: {} }), relight); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
+try {
+  data = await loadSnapshot();
+  refresh(true);
+  terminal.run("whoami");
+  const live = await goLive(data);
+  if (live !== data) { data = live; refresh(false); }
+} catch (err) {
+  console.warn("GitHub data unavailable", err);
+  renderGithub();
+}
