@@ -131,7 +131,7 @@ const nCommits = (n) => (lang === "tr" ? `${n} commit` : `${n} commit${n === 1 ?
 function renderGithub() {
   const status = $("#gh-status");
   if (!data) { status.textContent = t("Commit verisi yüklenemedi. Güncel geçmiş GitHub profilimde.", "Commit data could not be loaded. My GitHub profile has the current history."); return; }
-  const when = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(data.checkedAt || data.generatedAt));
+  const when = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(data.live ? data.checkedAt : data.generatedAt));
   status.textContent = data.live ? t(`GitHub'dan alındı: ${when}`, `Fetched from GitHub: ${when}`) : t(`Kayıtlı veri: ${when}`, `Saved data: ${when}`);
   status.classList.toggle("is-live", data.live);
 
