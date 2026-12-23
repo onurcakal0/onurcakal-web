@@ -27,29 +27,11 @@ export const PROJECTS = [
     links: [["hangieasy.com", "https://www.hangieasy.com"], [["Milyoner oyna", "Play Millionaire"], "https://www.hangieasy.com/kim-he-coiner-olmak-ister"], [["81 il haritası", "81-province map"], "https://www.hangieasy.com/guess-turkey"], [["Haftalık lig", "Weekly league"], "https://www.hangieasy.com/lig"], [["Türkiye verileri", "Turkey data"], "https://www.hangieasy.com/turkiye-ne-kadar-biliyor"], ["GitHub", "https://github.com/onurcakal0/hangieasy-game"]],
   },
   {
-    id: "oltvia", repo: "oltvia-new-proje", name: "OLTVIA", logo: "assets/logo-oltvia.webp", state: ["Geliştiriliyor", "In development"],
+    // Kept short on purpose: product and technical details are not public yet.
+    id: "oltvia", name: "OLTVIA", logo: "assets/logo-oltvia.webp", state: ["Geliştiriliyor", "In development"],
     role: ["Muhammet Taha Altun ile kurucu ortak", "Co-founder with Muhammet Taha Altun"],
-    lead: ["Okulların verisini birbirinden ayıran, yapay zekâ destekli eğitim SaaS'ı.", "An AI-assisted education SaaS that keeps every school's data separate."],
-    about: ["Öğrenci, öğretmen, veli ve okul idaresi aynı sistemde kendi ekranını görür. Hedef, öğrenciye cevabı söylemek yerine soru soran Sokratik bir asistan ve seviyeye göre değişen bir zorluk motoru.", "Students, teachers, parents and school staff each get their own view of one system. The goal is a Socratic assistant that asks instead of answering, with a difficulty engine that adapts to the student."],
-    facts: [["5", ["kullanıcı rolü", "user roles"]], ["9", ["backend modülü", "backend modules"]], ["4", ["veritabanı migration'ı", "database migrations"]], ["B2B/B2C", ["okul ve bireysel", "schools and individuals"]]],
-    pointsTitle: ["Kim ne yapıyor", "Who it serves"],
-    points: [
-      [["Öğrenci", "Student"], ["Ders programını ve sınav sonuçlarını görür, mesajlaşır.", "Sees the timetable and exam results, and sends messages."]],
-      [["Öğretmen", "Teacher"], ["Kendi modülünde çalışır, yalnızca yetkili olduğu veriye erişir.", "Works in a dedicated module and reaches only permitted data."]],
-      [["Veli", "Parent"], ["Çocuğunun durumunu ayrı bir veli ekranından takip eder.", "Follows their child's progress on a separate parent view."]],
-      [["Okul idaresi", "School staff"], ["Yalnızca kendi okulunu yönetir, başka okulu göremez.", "Manages only their own school and cannot see another."]],
-    ],
-    stepsTitle: ["Mühendislik", "Engineering"],
-    steps: [
-      [["Kiracı izolasyonu", "Tenant isolation"], ["Okullar yalnızca kodda değil, PostgreSQL satır düzeyi güvenlikle de ayrılır.", "Schools are separated in code and by PostgreSQL row-level security."]],
-      [["Yetkilendirme", "Authorization"], ["JWT ile oturum, rol bazlı erişim kontrolü.", "JWT sessions with role-based access control."]],
-      [["Testler", "Tests"], ["İzolasyon, rol yetkileri ve alan şifreleme ayrı ayrı test edilir.", "Isolation, role permissions and field encryption each have tests."]],
-      [["Asenkron backend", "Async backend"], ["FastAPI ve asyncpg, veritabanını beklerken diğer istekleri durdurmaz.", "FastAPI with asyncpg keeps serving requests while the database works."]],
-      [["Sürümlü şema", "Versioned schema"], ["Tablo değişiklikleri Alembic migration'larıyla ilerler.", "Table changes move forward through Alembic migrations."]],
-      [["Monorepo", "Monorepo"], ["Backend ve web tek depoda. PostgreSQL ve Redis, Docker Compose ile kalkar.", "Backend and web share one repository. PostgreSQL and Redis start with Docker Compose."]],
-    ],
-    spec: [["Backend", "FastAPI, Pydantic, SQLAlchemy"], [["Veritabanı", "Database"], "PostgreSQL, Alembic"], [["Önbellek", "Cache"], "Redis"], ["Web", "Next.js, TypeScript, Tailwind"], [["Mobil", "Mobile"], ["React Native (Expo), planlanıyor", "React Native (Expo), planned"]], [["Güvenlik", "Security"], "JWT, bcrypt, RLS, RBAC"], [["Altyapı", "Infrastructure"], "Docker Compose"]],
-    links: [["GitHub", "https://github.com/onurcakal0/oltvia-new-proje"]],
+    lead: ["Yapay zekâ destekli yeni nesil eğitim platformu.", "A next-generation education platform with AI."],
+    about: ["En çok güvendiğim girişimim. Ayrıntılar şimdilik bizde.", "The startup I believe in most. The details stay with us for now."],
   },
   {
     id: "gate", repo: "gateacademy", hideLanguages: true, // the public repo is an older build than the live site

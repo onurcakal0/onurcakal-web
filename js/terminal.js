@@ -22,7 +22,7 @@ export function createTerminal(root, ctx) {
   }
   const pad = (s, n) => String(s).padEnd(n, " ");
   const find = (name) => PROJECTS.find((p) => p.id === (name || "").toLowerCase());
-  const missing = (cmd) => print(t(`Proje adı gerekli. Örnek: ${cmd} oltvia`, `A project name is needed. Example: ${cmd} oltvia`), "err");
+  const missing = (cmd) => print(t(`Proje adı gerekli. Örnek: ${cmd} hangieasy`, `A project name is needed. Example: ${cmd} hangieasy`), "err");
 
   const commands = {
     help: () => [
@@ -31,17 +31,17 @@ export function createTerminal(root, ctx) {
       ["contact", t("iletişim", "contact links")], ["theme", t("gece / gündüz", "night / day")], ["lang", t("switch to English", "Türkçeye geç")], ["clear", t("ekranı temizle", "clear the screen")],
     ].forEach(([a, b]) => print(`${pad(a, 15)}${b}`)),
     whoami: () => print(t("Mustafa Onur Çakal. Doğuş Üniversitesi Yazılım Mühendisliği öğrencisi, HangiEasy'nin kurucusu, OLTVIA'nın kurucu ortağı. İstanbul.", "Mustafa Onur Çakal. Software Engineering student at Doğuş University, founder of HangiEasy, co-founder of OLTVIA. Istanbul.")),
-    ls: () => PROJECTS.forEach((p) => print(`${pad(p.id, 15)}${p.spec[0][1].length === 2 && Array.isArray(p.spec[0][1]) ? t(...p.spec[0][1]) : p.spec[0][1]}`)),
+    ls: () => PROJECTS.forEach((p) => print(`${pad(p.id, 15)}${p.spec ? [p.spec[0][1]].flat()[ctx.lang() === "en" ? 1 : 0] || p.spec[0][1] : t(...p.state)}`)),
     cat: (name) => {
       const p = find(name);
       if (!p) return missing("cat");
-      print(p.name, "hi"); print(t(...p.about)); print(p.steps.map(([f]) => t(...f)).join(p.ordered ? " > " : ", "), "dim");
+      print(p.name, "hi"); print(t(...p.about)); if (p.steps) print(p.steps.map(([f]) => t(...f)).join(p.ordered ? " > " : ", "), "dim");
     },
     open: (name) => { const p = find(name); if (!p) return missing("open"); ctx.openProject(p.id); },
     git: (sub) => {
       const data = ctx.data();
       if (!data) return print(t("Commit verisi yüklenemedi.", "Commit data could not be loaded."), "err");
-      if (sub === "log") return data.commits.slice(0, 8).forEach((c) => print(`${c.sha}  ${c.date.slice(0, 10)}  ${c.message}`));
+      if (sub === "log") return data.commits.filter((c) => c.message).slice(0, 8).forEach((c) => print(`${c.sha}  ${c.date.slice(0, 10)}  ${c.message}`));
       if (sub === "stats") {
         print(`${data.commits.length} commit, ${perRepo(data).length} repo`, "hi");
         const top = perRepo(data), max = top[0][1];

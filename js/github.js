@@ -3,7 +3,8 @@ const USER = "onurcakal0";
 const API = "https://api.github.com";
 const GRAPH = `https://github-contributions-api.jogruber.de/v4/${USER}?y=last`;
 const NOT_ME = /^(taha|claude|github-actions\[bot\])$/i;
-const CACHE_KEY = "gh-live-v1", CACHE_MS = 10 * 60 * 1000;
+const QUIET = new Set(["oltvia-new-proje"]); // counted, but messages are never shown
+const CACHE_KEY = "gh-live-v2", CACHE_MS = 10 * 60 * 1000;
 const DAY = 86400000, ISTANBUL = 3 * 3600000;
 
 export const local = (iso) => new Date(Date.parse(iso) + ISTANBUL); // read with getUTC*
@@ -38,7 +39,7 @@ async function newCommits(since) {
   const lists = await Promise.all(repos.slice(0, 6).map(async (r) =>
     (await json(`${API}/repos/${USER}/${r.name}/commits?per_page=100&since=${since}`))
       .filter((c) => !NOT_ME.test(c.commit.author.name))
-      .map((c) => ({ date: c.commit.author.date, repo: r.name, sha: c.sha.slice(0, 7), message: c.commit.message.split("\n")[0].slice(0, 110) }))
+      .map((c) => ({ date: c.commit.author.date, repo: r.name, sha: c.sha.slice(0, 7), message: QUIET.has(r.name) ? "" : c.commit.message.split("\n")[0].slice(0, 110) }))
   ));
   return lists.flat();
 }

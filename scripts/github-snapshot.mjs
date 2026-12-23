@@ -4,6 +4,7 @@ import { writeFile } from "node:fs/promises";
 
 const USER = "onurcakal0";
 const NOT_ME = /^(taha|claude|github-actions\[bot\])$/i;
+const QUIET = new Set(["oltvia-new-proje"]); // counted, but messages and languages are left out
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-snapshot" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
@@ -25,14 +26,14 @@ async function allCommits(repo) {
 const generatedAt = new Date().toISOString();
 const list = (await get(`/users/${USER}/repos?per_page=100&sort=pushed`)).filter((r) => !r.fork);
 const repos = await Promise.all(
-  list.map(async (r) => ({ name: r.name, languages: await get(`/repos/${USER}/${r.name}/languages`) }))
+  list.map(async (r) => ({ name: r.name, languages: QUIET.has(r.name) ? {} : await get(`/repos/${USER}/${r.name}/languages`) }))
 );
 const commits = (
   await Promise.all(
     list.map(async (r, i) =>
       (await allCommits(r.name))
         .filter((c) => !NOT_ME.test(c.commit.author.name))
-        .map((c) => [c.commit.author.date, i, c.sha.slice(0, 7), c.commit.message.split("\n")[0].slice(0, 110)])
+        .map((c) => [c.commit.author.date, i, c.sha.slice(0, 7), QUIET.has(r.name) ? "" : c.commit.message.split("\n")[0].slice(0, 110)])
     )
   )
 )
