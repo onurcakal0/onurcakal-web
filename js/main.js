@@ -1,5 +1,5 @@
 import { createCity } from "./city.js";
-import { PROJECTS, startScene } from "./projects.js";
+import { PROJECTS } from "./projects.js";
 import { createTerminal } from "./terminal.js";
 import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js";
 
@@ -75,46 +75,38 @@ const langBar = (repo) => {
 };
 const outLink = (label, href, cls = "") => el("a", { textContent: label, href, target: "_blank", rel: "noopener noreferrer", className: cls });
 
+const block = (title, items, ordered) => {
+  const list = el(ordered ? "ol" : "ul", { className: `cells${ordered ? " cells--steps" : ""}` }, ...items.map(([a, b]) => el("li", {}, el("h5", { textContent: pick(a) }), el("p", { textContent: pick(b) }))));
+  return el("section", { className: "proj__block" }, el("h4", { textContent: pick(title) }), list);
+};
 function renderProjects() {
   const counts = data ? Object.fromEntries(perRepo(data)) : {};
-  const scrollIn = $$(".proj").map((n) => n.classList.contains("in"));
+  const old = $$(".proj").map((n) => [n.classList.contains("in"), $("details", n).open]);
   $("#project-list").replaceChildren(...PROJECTS.map((p, i) => {
-    const more = el("button", { type: "button", className: "btn btn--line", textContent: t("Nasıl çalışıyor", "How it works") });
-    more.setAttribute("aria-label", `${p.name}: ${more.textContent}`);
-    more.onclick = () => openProject(p.id);
-    const acts = el("div", { className: "proj__acts" }, more);
-    if (p.url) acts.append(outLink(t("Aç", "Visit"), p.url, "btn btn--quiet"));
-    const visual = p.image ? el("img", { src: p.image, alt: t(`${p.name} ekran görüntüsü`, `${p.name} screenshot`), loading: "lazy", decoding: "async" }) : el("canvas");
-    if (p.scene) { visual.setAttribute("aria-hidden", "true"); startScene(visual, p.scene); }
-    const shot = el("button", { type: "button", className: "proj__shot", tabIndex: -1 }, visual);
-    shot.setAttribute("aria-hidden", "true"); shot.style.background = p.tone; shot.onclick = () => openProject(p.id);
-    const meta = [pick(p.state), counts[p.repo] ? `${counts[p.repo]} commit${lang === "en" && counts[p.repo] !== 1 ? "s" : ""}` : ""].filter(Boolean).join(", ");
-    const node = el("article", { className: `proj${scrollIn[i] ? " in" : ""}`, id: `p-${p.id}` },
-      el("div", { className: "proj__text" }, el("h3", { textContent: p.name }), el("p", { className: "proj__line", textContent: pick(p.line) }), el("p", { className: "proj__meta", textContent: `${pick(p.role)}. ${meta}` }), el("p", { className: "proj__stack", textContent: p.stack.join(", ") }), p.hideLanguages ? "" : langBar(p.repo), acts), shot);
+    const n = counts[p.repo];
+    const side = el("div", { className: "proj__side" },
+      el("img", { className: "proj__logo", src: p.logo, alt: `${p.name} logo`, width: 560, height: 560, loading: "lazy", decoding: "async" }),
+      el("div", {}, el("h3", { textContent: p.name }), el("p", { className: "proj__meta", textContent: pick(p.role) }), el("p", { className: "proj__meta", textContent: [pick(p.state), n ? nCommits(n) : ""].filter(Boolean).join(", ") })),
+      el("div", { className: "proj__acts" }, ...p.links.map(([a, href], k) => outLink(pick(a), href, k ? "proj__link" : "btn btn--line"))));
+    const facts = el("dl", { className: "facts" }, ...p.facts.map(([v, l]) => el("div", {}, el("dt", { textContent: pick(l) }), el("dd", { textContent: v }))));
+    const blocks = [block(p.pointsTitle, p.points), block(p.stepsTitle, p.steps, p.ordered)];
+    const main = el("div", { className: "proj__main" }, el("p", { className: "proj__lead", textContent: pick(p.lead) }), el("p", { className: "proj__about", textContent: pick(p.about) }), facts, ...(p.ordered ? blocks.reverse() : blocks));
+    if (p.shots) main.append(el("div", { className: `shots${p.shots.length === 1 ? " shots--one" : ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
+    const spec = el("dl", { className: "spec" }, ...p.spec.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
+    const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, p.hideLanguages ? "" : langBar(p.repo));
+    main.append(more);
+    const node = el("article", { className: `proj${old[i]?.[0] ? " in" : ""}`, id: `p-${p.id}` }, side, main);
     node.dataset.in = "";
     return node;
   }));
   watch($("#project-list"));
 }
-
-const sheet = $("#sheet");
 function openProject(id) {
-  const p = PROJECTS.find((v) => v.id === id);
-  if (!p) return;
-  const close = el("button", { type: "button", className: "btn btn--line sheet__close", textContent: t("Kapat", "Close") });
-  close.onclick = () => sheet.close();
-  const flow = el("ol", { className: "flow" }, ...p.flow.map((f) => el("li", { textContent: pick(f) })));
-  const notes = el("dl", { className: "notes" }, ...p.notes.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
-  const links = el("div", { className: "sheet__links" }, ...p.links.map(([a, href]) => outLink(pick(a), href, "btn btn--line")));
-  $("#sheet-body").replaceChildren(close, el("h2", { id: "sheet-title", textContent: p.name }), el("p", { className: "sheet__about", textContent: pick(p.about) }), el("h3", { textContent: t("Akış", "Flow") }), flow, el("h3", { textContent: t("Mühendislik notları", "Engineering notes") }), notes);
-  if (p.gallery) $("#sheet-body").append(el("div", { className: "gallery" }, ...p.gallery.map((src, i) => el("img", { src, loading: "lazy", alt: t(`${p.name} ekranı ${i + 1}`, `${p.name} screen ${i + 1}`) }))));
-  $("#sheet-body").append(links);
-  if (!sheet.open) sheet.showModal();
-  sheet.scrollTop = 0;
-  root.classList.add("locked");
+  const node = $(`#p-${id}`);
+  if (!node) return;
+  $("details", node).open = true;
+  node.scrollIntoView({ behavior: still ? "auto" : "smooth" });
 }
-sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
-sheet.addEventListener("close", () => root.classList.remove("locked"));
 
 /* ---------- tooltip ---------- */
 const tip = $("#tip");

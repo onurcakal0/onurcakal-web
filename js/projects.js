@@ -1,143 +1,130 @@
-// Project content. Each text field is [Turkish, English].
+// Project content. Text is [Turkish, English]; a plain string is the same in both.
 export const PROJECTS = [
   {
-    id: "hangieasy", repo: "hangieasy-game", name: "HangiEasy", url: "https://www.hangieasy.com", state: ["Yayında", "Live"],
+    id: "hangieasy", repo: "hangieasy-game", name: "HangiEasy", logo: "assets/logo-hangieasy.webp", state: ["Yayında", "Live"],
     role: ["Kurucu ve geliştirici", "Founder and developer"],
-    line: ["Bilgi yarışması, turnuva ve canlı oda oyunlarını tek platformda toplayan site.", "One platform for quizzes, tournaments and live room games."],
-    stack: ["Python", "Flask", "Socket.IO", "PostgreSQL", "Stripe"],
-    image: "assets/he_hero.jpg", tone: "#1a1230",
-    flow: [["Tarayıcı", "Browser"], ["Flask", "Flask"], ["Socket.IO odaları", "Socket.IO rooms"], ["PostgreSQL", "PostgreSQL"]],
-    about: ["15'ten fazla oyun modu, 100'den fazla test, haftalık ligler ve site içi para birimi var. Yayıncılar oda açar, izleyiciler telefondan aynı anda oy verir.", "It has 15+ game modes, 100+ quizzes, weekly leagues and an in-site currency. Streamers open a room and viewers vote together from their phones."],
-    notes: [
-      [["Tek şema, 15+ mod", "One schema, 15+ modes"], ["Turnuva, kör sıralama, sesli quiz ve harita modları aynı veri modeli üzerinde çalışır.", "Brackets, blind ranking, audio quizzes and maps all run on the same data model."]],
-      [["Canlı odalar", "Live rooms"], ["Oda koduyla katılım ve eşzamanlı oylama WebSocket üzerinden akar.", "Joining by room code and simultaneous voting run over WebSockets."]],
+    lead: ["Bilgi yarışması, turnuva ve canlı oda oyunlarını tek platformda toplayan site.", "One platform for quizzes, tournaments and live room games."],
+    about: ["Kim HE-Coin'er Olmak İster?'den 81 il haritasına, O mu Bu mu? turnuvalarından Boss Arenası'na kadar uzanan bir oyun ekosistemi. Kullanıcı testini kendisi hazırlar, arkadaşlarıyla oda açar, haftalık ligde yarışır.", "A game ecosystem that runs from Who Wants to Be a HE-Coiner? to an 81-province map, This or That? brackets and a Boss Arena. Players make their own quizzes, open rooms with friends and compete in a weekly league."],
+    facts: [["15+", ["oyun modu", "game modes"]], ["100+", ["test ve özel oyun", "quizzes and mini-games"]], ["81", ["il, canlı SVG harita", "provinces on a live SVG map"]], ["TR/EN", ["iki dil", "two languages"]]],
+    pointsTitle: ["Oyunlar", "Games"],
+    points: [
+      [["Milyoner", "Millionaire"], ["15 soru, 3 joker, 2 güvenlik barajı, 30 saniyelik geri sayım ve çekilme seçeneği.", "15 questions, 3 lifelines, 2 safe levels, a 30-second countdown and the option to walk away."]],
+      [["Turnuva ve sıralama", "Brackets and ranking"], ["O mu Bu mu?'da 48 adaya kadar eleme ve anlık oy yüzdeleri. Kör Sıralama ve Piksel Avcısı.", "Up to 48 contenders in This or That? with live vote shares. Blind Ranking and Pixel Hunter."]],
+      [["Harita ve günlük bulmaca", "Maps and daily puzzles"], ["81 il ve dünya haritası, Wordle, Passaparola, Dörtlü Gruplar, Kariyer Yolu.", "81 provinces and the world map, Wordle, Passaparola, Connections, Career Path."]],
+      [["Lig ve ekonomi", "League and economy"], ["Bronzdan Elmasa haftalık lig, HE-Coin mağazası, unvanlar, Boss Arenası.", "A weekly league from Bronze to Diamond, the HE-Coin store, titles and the Boss Arena."]],
+    ],
+    stepsTitle: ["Mühendislik", "Engineering"],
+    steps: [
+      [["Tek şema, çok oyun", "One schema, many games"], ["15'ten fazla mekanik aynı veri modeli üzerinde çalışır.", "More than 15 mechanics run on the same data model."]],
+      [["Canlı yayıncı odaları", "Live streamer rooms"], ["Oda koduyla girilir, oylar Socket.IO üzerinden eşzamanlı akar.", "Viewers join by room code and votes flow live over Socket.IO."]],
       [["Kötüye kullanım koruması", "Abuse protection"], ["Hız sınırı, CSRF koruması ve günlük 250 XP tavanı.", "Rate limiting, CSRF protection and a daily cap of 250 XP."]],
       [["Zamanlanmış işler", "Scheduled jobs"], ["Dağıtım, günlük bildirim ve haftalık e-posta GitHub Actions ile çalışır.", "Deploys, daily notifications and the weekly email run on GitHub Actions."]],
+      [["Gömülebilir testler", "Embeddable quizzes"], ["Testler başka sitelere iframe ile eklenir.", "Quizzes can be added to other sites with an iframe."]],
+      [["Açık veri merkezi", "Public data hub"], ["Test sonuçları anonim istatistiğe dönüşür: Türkiye Ne Kadar Biliyor?", "Results become anonymous statistics: How Much Does Turkey Know?"]],
     ],
-    gallery: ["assets/he_milyoner.jpg", "assets/he_turkey_map.jpg", "assets/he_omubumu.jpg", "assets/he_korsiralama.jpg"],
-    links: [["hangieasy.com", "https://www.hangieasy.com"], [["81 il haritası", "81-province map"], "https://www.hangieasy.com/guess-turkey"], ["GitHub", "https://github.com/onurcakal0/hangieasy-game"]],
+    shots: ["assets/he_hero.jpg", "assets/he_milyoner.jpg", "assets/he_turkey_map.jpg", "assets/he_omubumu.jpg"],
+    spec: [["Backend", "Python, Flask, SQLAlchemy"], [["Veritabanı", "Database"], "PostgreSQL, Supabase"], [["Gerçek zamanlı", "Real time"], "Flask-SocketIO, gevent"], [["Bildirim", "Notifications"], ["Web Push, e-posta", "Web Push, email"]], [["Ödeme", "Payments"], "Stripe"], [["Güvenlik", "Security"], "Flask-WTF, Flask-Limiter"], [["Arayüz", "Interface"], "HTML, CSS, JavaScript, SVG"]],
+    links: [["hangieasy.com", "https://www.hangieasy.com"], [["Milyoner oyna", "Play Millionaire"], "https://www.hangieasy.com/kim-he-coiner-olmak-ister"], [["81 il haritası", "81-province map"], "https://www.hangieasy.com/guess-turkey"], [["Haftalık lig", "Weekly league"], "https://www.hangieasy.com/lig"], [["Türkiye verileri", "Turkey data"], "https://www.hangieasy.com/turkiye-ne-kadar-biliyor"], ["GitHub", "https://github.com/onurcakal0/hangieasy-game"]],
   },
   {
-    id: "oltvia", repo: "oltvia-new-proje", name: "OLTVIA", state: ["Geliştiriliyor", "In development"],
+    id: "oltvia", repo: "oltvia-new-proje", name: "OLTVIA", logo: "assets/logo-oltvia.webp", state: ["Geliştiriliyor", "In development"],
     role: ["Muhammet Taha Altun ile kurucu ortak", "Co-founder with Muhammet Taha Altun"],
-    line: ["Okulların verisini birbirinden ayıran, yapay zekâ destekli eğitim SaaS'ı.", "An AI-assisted education SaaS that keeps every school's data separate."],
-    stack: ["FastAPI", "PostgreSQL", "Redis", "Next.js", "Docker"],
-    scene: "tenants", tone: "#0b1c2c",
-    flow: [["Next.js", "Next.js"], ["JWT ve rol kontrolü", "JWT and role check"], ["FastAPI modülleri", "FastAPI modules"], ["PostgreSQL, satır güvenliği", "PostgreSQL, row security"]],
-    about: ["Öğrenci, öğretmen, veli ve okul idaresi aynı sistemde kendi ekranını görür. Bir okul, başka bir okulun tek satırına bile erişemez.", "Students, teachers, parents and school staff each get their own view of one system. No school can read a single row of another's."],
-    notes: [
-      [["Kiracı izolasyonu", "Tenant isolation"], ["Ayrım yalnızca kodda değil: PostgreSQL satır düzeyi güvenlik kurallarıyla da korunur.", "Separation is not only in code: PostgreSQL row-level security rules back it up."]],
-      [["Testler", "Tests"], ["Kiracı izolasyonu, rol yetkileri ve alan şifreleme için ayrı testler var.", "Tenant isolation, role permissions and field encryption each have their own tests."]],
-      [["Asenkron backend", "Async backend"], ["FastAPI ve asyncpg; şema değişiklikleri Alembic ile sürümlenir.", "FastAPI with asyncpg; schema changes are versioned with Alembic."]],
-      [["Monorepo", "Monorepo"], ["Backend ve web tek depoda, Docker Compose ile ayağa kalkar.", "Backend and web share one repository and start with Docker Compose."]],
+    lead: ["Okulların verisini birbirinden ayıran, yapay zekâ destekli eğitim SaaS'ı.", "An AI-assisted education SaaS that keeps every school's data separate."],
+    about: ["Öğrenci, öğretmen, veli ve okul idaresi aynı sistemde kendi ekranını görür. Hedef, öğrenciye cevabı söylemek yerine soru soran Sokratik bir asistan ve seviyeye göre değişen bir zorluk motoru.", "Students, teachers, parents and school staff each get their own view of one system. The goal is a Socratic assistant that asks instead of answering, with a difficulty engine that adapts to the student."],
+    facts: [["5", ["kullanıcı rolü", "user roles"]], ["9", ["backend modülü", "backend modules"]], ["4", ["veritabanı migration'ı", "database migrations"]], ["B2B/B2C", ["okul ve bireysel", "schools and individuals"]]],
+    pointsTitle: ["Kim ne yapıyor", "Who it serves"],
+    points: [
+      [["Öğrenci", "Student"], ["Ders programını ve sınav sonuçlarını görür, mesajlaşır.", "Sees the timetable and exam results, and sends messages."]],
+      [["Öğretmen", "Teacher"], ["Kendi modülünde çalışır, yalnızca yetkili olduğu veriye erişir.", "Works in a dedicated module and reaches only permitted data."]],
+      [["Veli", "Parent"], ["Çocuğunun durumunu ayrı bir veli ekranından takip eder.", "Follows their child's progress on a separate parent view."]],
+      [["Okul idaresi", "School staff"], ["Yalnızca kendi okulunu yönetir, başka okulu göremez.", "Manages only their own school and cannot see another."]],
     ],
+    stepsTitle: ["Mühendislik", "Engineering"],
+    steps: [
+      [["Kiracı izolasyonu", "Tenant isolation"], ["Okullar yalnızca kodda değil, PostgreSQL satır düzeyi güvenlikle de ayrılır.", "Schools are separated in code and by PostgreSQL row-level security."]],
+      [["Yetkilendirme", "Authorization"], ["JWT ile oturum, rol bazlı erişim kontrolü.", "JWT sessions with role-based access control."]],
+      [["Testler", "Tests"], ["İzolasyon, rol yetkileri ve alan şifreleme ayrı ayrı test edilir.", "Isolation, role permissions and field encryption each have tests."]],
+      [["Asenkron backend", "Async backend"], ["FastAPI ve asyncpg, veritabanını beklerken diğer istekleri durdurmaz.", "FastAPI with asyncpg keeps serving requests while the database works."]],
+      [["Sürümlü şema", "Versioned schema"], ["Tablo değişiklikleri Alembic migration'larıyla ilerler.", "Table changes move forward through Alembic migrations."]],
+      [["Monorepo", "Monorepo"], ["Backend ve web tek depoda. PostgreSQL ve Redis, Docker Compose ile kalkar.", "Backend and web share one repository. PostgreSQL and Redis start with Docker Compose."]],
+    ],
+    spec: [["Backend", "FastAPI, Pydantic, SQLAlchemy"], [["Veritabanı", "Database"], "PostgreSQL, Alembic"], [["Önbellek", "Cache"], "Redis"], ["Web", "Next.js, TypeScript, Tailwind"], [["Mobil", "Mobile"], ["React Native (Expo), planlanıyor", "React Native (Expo), planned"]], [["Güvenlik", "Security"], "JWT, bcrypt, RLS, RBAC"], [["Altyapı", "Infrastructure"], "Docker Compose"]],
     links: [["GitHub", "https://github.com/onurcakal0/oltvia-new-proje"]],
   },
   {
     id: "gate", repo: "gateacademy", hideLanguages: true, // the public repo is an older build than the live site
-    name: "Gate Academy", url: "https://gateacademy.study", state: ["Yayında", "Live"],
+    name: "Gate Academy", logo: "assets/logo-gate.svg", state: ["Yayında", "Live"],
     role: ["Ülvi Quluzadə için geliştirdim", "Built for Ülvi Quluzadə"],
-    line: ["Bakü'deki tasarım akademisi için kaydırdıkça ilerleyen bir tanıtım sitesi.", "A scroll-driven site for a design academy in Baku."],
-    stack: ["JavaScript", "GSAP", "WebGL", "HTML", "CSS"],
-    image: "assets/gateacademy_2026.webp", tone: "#0c1c4a",
-    flow: [["Kaydırma", "Scroll"], ["GSAP zaman çizelgesi", "GSAP timeline"], ["WebGL gökyüzü", "WebGL sky"], ["Kayıt formu", "Sign-up form"]],
-    about: ["Grafik, motion ve UI/UX programlarını anlatır, ziyaretçiyi deneme dersine kaydeder.", "It presents the graphic, motion and UI/UX programs and signs visitors up for a trial lesson."],
-    notes: [
-      [["Kaydırma hikâyesi", "Scroll story"], ["Açılış sahnesi kaydırmaya bağlı tek bir zaman çizelgesinde ilerler.", "The opening scene advances on a single timeline tied to scroll."]],
-      [["Geç yükleme", "Lazy start"], ["WebGL gökyüzü ancak bölüm yaklaşınca kurulur; ilk açılış yavaşlamaz.", "The WebGL sky is built only as its section approaches, so first load stays fast."]],
+    lead: ["Bakü'deki tasarım akademisi için kaydırdıkça ilerleyen bir tanıtım sitesi.", "A scroll-driven site for a design academy in Baku."],
+    about: ["Akademi grafik, motion ve UI/UX tasarımı yapay zekâ araçlarıyla birlikte öğretiyor. Site programları anlatır, öğrenci işlerini sergiler ve ziyaretçiyi ücretsiz deneme dersine kaydeder.", "The academy teaches graphic, motion and UI/UX design together with AI tools. The site presents the programs, shows student work and signs visitors up for a free trial lesson."],
+    facts: [["3", ["eğitim programı", "programs"]], ["4", ["aylık eğitim yolu", "month learning path"]], ["WebGL", ["hareketli gökyüzü", "animated sky"]], ["GSAP", ["kaydırma hikâyesi", "scroll story"]]],
+    pointsTitle: ["Sitede ne var", "What the site covers"],
+    points: [
+      [["Programlar", "Programs"], ["Grafik Tasarım, Motion Tasarım ve UI/UX Tasarım; ders sayısı ve süresiyle.", "Graphic, Motion and UI/UX Design, with lesson counts and duration."]],
+      [["Öğrenci işleri", "Student work"], ["Bitirme projeleri gerçek marka çalışmaları olarak sergilenir.", "Final projects are shown as real brand cases."]],
+      [["Mentorlar", "Mentors"], ["Sektörde çalışan eğitmenler, deneyimleriyle birlikte.", "Teachers who work in the industry, with their experience."]],
+      [["Kayıt", "Sign-up"], ["Deneme dersi ve program başvuru formları.", "Forms for the trial lesson and program applications."]],
     ],
+    stepsTitle: ["Mühendislik", "Engineering"],
+    steps: [
+      [["Kaydırma hikâyesi", "Scroll story"], ["Açılış sahnesi kaydırmaya bağlı tek bir zaman çizelgesinde ilerler.", "The opening scene advances on one timeline tied to scroll."]],
+      [["Geç yükleme", "Lazy start"], ["WebGL gökyüzü ancak bölüm yaklaşınca kurulur.", "The WebGL sky is built only as its section approaches."]],
+      [["İmleç etkileşimi", "Pointer response"], ["Sahne katmanları ve figürün gözleri imleci takip eder.", "Scene layers and the figure's eyes follow the pointer."]],
+    ],
+    shots: ["assets/gateacademy_2026.webp"],
+    spec: [[["Animasyon", "Animation"], "GSAP, ScrollTrigger, Lenis"], [["Grafik", "Graphics"], "WebGL, Canvas"], [["Arayüz", "Interface"], "HTML, CSS, JavaScript"]],
     links: [["gateacademy.study", "https://gateacademy.study"]],
   },
   {
-    id: "hangihikaye", repo: "aivideootomasyonu", name: "Hangi Hikaye", url: "https://www.youtube.com/@HangiHikaye0", state: ["Yayında", "Live"],
+    id: "hangihikaye", repo: "aivideootomasyonu", name: "Hangi Hikaye", logo: "assets/logo-hangihikaye.webp", state: ["Yayında", "Live"],
     role: ["Tek başıma geliştirdim", "Solo project"],
-    line: ["Kendi dizisini yazan, seslendiren ve yayınlayan video otomasyonu.", "A video pipeline that writes, voices and publishes its own series."],
-    stack: ["TypeScript", "Remotion", "React", "Zod", "ElevenLabs"],
-    image: "assets/hangihikaye-thumb.png", tone: "#101014",
-    flow: [["Araştırma", "Research"], ["Sezon planı", "Season plan"], ["Senaryo", "Script"], ["Ses", "Voice"], ["Video", "Video"], ["Yayın", "Publish"]],
-    about: ["Günde iki kez, 12:00 ve 20:00'de yeni bölüm üretir. Stok görüntü yok: karakterleri, mekânları ve efektleri kod çizer.", "It produces a new episode twice a day, at 12:00 and 20:00. There is no stock footage: code draws the characters, places and effects."],
-    notes: [
-      [["Kendini düzelten senaryo", "Self-correcting script"], ["Kurallara uymayan senaryo modele geri gider, en fazla üç deneme yapılır.", "A script that breaks the rules goes back to the model, for at most three attempts."]],
-      [["Ses ile kurgu", "Edited by voice"], ["Altyazı ve sahne süreleri üretilen sesten hesaplanır.", "Subtitle and scene timings are computed from the generated audio."]],
-      [["Tekrar güvenliği", "Safe to rerun"], ["Aynı yayın saati iki kez işlenmez, yarıda kalan yayın hazır videodan sürer.", "A slot is never processed twice, and an interrupted publish resumes from the finished video."]],
+    lead: ["Kendi dizisini yazan, seslendiren ve yayınlayan video otomasyonu.", "A video pipeline that writes, voices and publishes its own series."],
+    about: ["Türkçe dikey animasyon dizileri üretir. Günde iki kez, 12:00 ve 20:00'de yeni bölüm için bütün zinciri kendisi çalıştırır. Stok görüntü yok: karakterleri, mekânları ve efektleri kod çizer.", "It produces vertical animated series in Turkish. Twice a day, at 12:00 and 20:00, it runs the whole chain for a new episode. There is no stock footage: code draws the characters, places and effects."],
+    facts: [["14", ["bölüm, bir sezon", "episodes per season"]], ["2", ["bölüm, her gün", "episodes a day"]], ["17", ["kodla çizilen mekân", "code-drawn places"]], ["5", ["görsel tema", "visual themes"]]],
+    stepsTitle: ["Sekiz adımlık zincir", "The eight-step chain"], ordered: true,
+    steps: [
+      [["Araştırma", "Research"], ["Son 90 günün öne çıkan kısa hikâyelerini inceler, işlenmiş konuları eler.", "Studies the last 90 days of popular short stories and skips used topics."]],
+      [["Sezon planı", "Season plan"], ["Diziyi, karakterleri ve 14 bölümün kancasını, kırılmasını, kapanışını tasarlar.", "Designs the series, the cast and each of 14 episodes' hook, twist and ending."]],
+      [["Senaryo", "Script"], ["Önceki bölümleri hatırlar. Kural ihlali bulunursa en fazla 3 kez kendini düzeltir.", "Remembers earlier episodes. If a rule is broken it corrects itself, up to 3 times."]],
+      [["Seslendirme", "Voice"], ["Her karakterin kendi sesi var. Değişmeyen replik yeniden üretilmez.", "Each character has a voice. Unchanged lines are not generated again."]],
+      [["Kapak", "Cover"], ["En dramatik sahneden manşetli kapak hazırlar.", "Makes a headline cover from the most dramatic scene."]],
+      [["Video", "Video"], ["Remotion 1080×1920 videoyu üretir, altyazı ve sahneler sese göre ayarlanır.", "Remotion renders 1080×1920 video, with subtitles and scenes timed to the voice."]],
+      [["Yayın", "Publish"], ["YouTube, Instagram ve TikTok'a gönderir. Yüklenmiş platforma tekrar atmaz.", "Sends to YouTube, Instagram and TikTok, and never uploads twice."]],
+      [["Hafıza", "Memory"], ["Bölümü arşivler, sezon bitince yenisini planlar.", "Archives the episode and plans a new season when one ends."]],
     ],
+    pointsTitle: ["Hangi platformda ne otomatik", "What is automatic, by platform"],
+    points: [
+      ["YouTube Shorts", ["Video, başlık, açıklama, etiket ve ilk yorum otomatik. Kapak elle.", "Video, title, description, tags and first comment are automatic. Cover is manual."]],
+      ["Instagram Reels", ["Video, açıklama ve kapak otomatik. İlk yorum elle.", "Video, caption and cover are automatic. First comment is manual."]],
+      ["TikTok", ["Video gelen kutusuna düşer. Açıklama ve paylaşım onayı elle.", "Video lands in the inbox. Caption and approval are manual."]],
+      [["İlk sezon: Yedi Dakika Geri", "First season: Yedi Dakika Geri"], ["Saat kulesi kırk yıldır yedi dakika geri kalan bir kasabanın hikâyesi.", "A town whose clock tower has run seven minutes late for forty years."]],
+    ],
+    spec: [[["Dil", "Language"], "TypeScript"], [["Video motoru", "Video engine"], "Remotion, React"], [["Senaryo", "Script"], ["Claude, alternatif olarak Gemini", "Claude, with Gemini as an alternative"]], [["Ses", "Voice"], "ElevenLabs"], [["Doğrulama", "Validation"], "Zod"], [["Yayın", "Publishing"], "YouTube Data API, Instagram Graph API, TikTok Content Posting API"], [["Geçici depolama", "Temporary storage"], "Cloudflare R2"], [["Zamanlama", "Scheduling"], "macOS launchd"]],
     links: [["YouTube", "https://www.youtube.com/@HangiHikaye0"], ["Instagram", "https://www.instagram.com/hangihikaye"], ["TikTok", "https://www.tiktok.com/@hangihikaye6"], ["GitHub", "https://github.com/onurcakal0/aivideootomasyonu"]],
   },
   {
-    id: "komplike", repo: "komplikefutbolaifactory", name: "Komplike Futbol", url: "https://www.hangieasy.com/komplike-futbol", state: ["Yayında", "Live"],
+    id: "komplike", repo: "komplikefutbolaifactory", name: "Komplike Futbol", logo: "assets/logo-komplike.webp", state: ["Yayında", "Live"],
     role: ["Üretim hattını geliştirdim", "Built the production pipeline"],
-    line: ["Maç verisini forma girersin, seslendirilmiş dikey video çıkar.", "Enter the match data in a form and get a voiced vertical video."],
-    stack: ["TypeScript", "Remotion", "Flask", "ElevenLabs"],
-    scene: "pitch", tone: "#0c2a1c",
-    flow: [["Web paneli", "Web panel"], ["İş kuyruğu", "Job queue"], ["Şablon metin", "Template script"], ["Ses", "Voice"], ["1080×1920 video", "1080×1920 video"]],
-    about: ["Ekip üyesi maçı girer; servis metni yazar, seslendirir, videoyu ve kapağı üretir. Dört lig için ayrı tema var.", "A team member enters the match; the service writes the script, voices it and renders the video and cover. Four leagues have their own theme."],
-    notes: [
-      [["Uydurma rakam yok", "No invented numbers"], ["Metin yalnızca girilen veriden, şablonla kurulur.", "The script is built from templates using only the entered data."]],
-      [["Arka plan işçisi", "Background worker"], ["Üretim bilgisayarı kuyruktaki yeni işi kendisi alır.", "The render machine picks up new jobs from the queue by itself."]],
-      [["Rol bazlı panel", "Role-based panel"], ["Ekip üyeleri ve tahminciler ayrı yetkilerle girer.", "Team members and tipsters sign in with separate permissions."]],
+    lead: ["Maç verisini forma girersin, seslendirilmiş dikey video çıkar.", "Enter the match data in a form and get a voiced vertical video."],
+    about: ["Ekip üyesi web formunu doldurur. Sistem metni yazar, seslendirir, videoyu ve kapağı üretir. Metin yalnızca girilen veriden kurulur, hiçbir rakam uydurulmaz.", "A team member fills in the web form. The system writes the script, voices it and renders the video and cover. The script uses only the entered data, so no number is invented."],
+    facts: [["4", ["lig teması", "league themes"]], ["2", ["video formatı", "video formats"]], ["6", ["adımlı üretim hattı", "step pipeline"]], ["1080×1920", ["dikey video", "vertical video"]]],
+    stepsTitle: ["Altı adımlık üretim hattı", "The six-step pipeline"], ordered: true,
+    steps: [
+      [["Web paneli", "Web panel"], ["Yetkili üye maç analizini veya haftalık tahminini girer.", "An authorized member enters a match analysis or weekly picks."]],
+      [["İş alımı", "Job pickup"], ["Üretim bilgisayarındaki servis kuyruktaki yeni işi kendisi alır.", "A service on the render machine picks up the new job itself."]],
+      [["Şablon metin", "Template script"], ["Seslendirme metni girilen veriden, hazır şablonla kurulur.", "The voiceover is built from templates using the entered data."]],
+      [["Ses ve senkron", "Voice and sync"], ["ElevenLabs okur, altyazı ve sahne geçişleri sese göre ayarlanır.", "ElevenLabs reads it, and subtitles and scene cuts follow the voice."]],
+      [["Video ve kapak", "Video and cover"], ["Remotion, lig temasına uygun videoyu ve kapağı üretir.", "Remotion renders the video and cover in the league's theme."]],
+      [["Ekip yayını", "Team release"], ["Video ekip kontrolünden geçip hesaplara yüklenir.", "The team checks the video and uploads it."]],
     ],
-    links: [[["Proje sayfası", "Project page"], "https://www.hangieasy.com/komplike-futbol"], ["GitHub", "https://github.com/onurcakal0/komplikefutbolaifactory"]],
+    pointsTitle: ["Ne üretiyor, kim kullanıyor", "What it makes, who uses it"],
+    points: [
+      [["Maç analizi", "Match analysis"], ["Skor, ilk 11'ler, dizilişler, hücum verileri ve maçın adamı.", "Score, line-ups, formations, attacking data and man of the match."]],
+      [["Haftalık tahmin", "Weekly picks"], ["Kuponlar yan yana. En yüksek oranlı maç neon çerçeveyle öne çıkar.", "Slips side by side. The highest-odds match stands out in a neon frame."]],
+      [["Dört lig", "Four leagues"], ["Süper Lig, Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi.", "Süper Lig, Champions League, Europa League, Conference League."]],
+      [["Ekip paneli", "Team panel"], ["Rol bazlı giriş, kupon takibi, videoların izlenme ve beğeni sayıları.", "Role-based sign-in, slip tracking, and view and like counts."]],
+    ],
+    spec: [[["Video motoru", "Video engine"], "Remotion, React"], [["Dil", "Language"], "TypeScript"], [["Panel ve backend", "Panel and backend"], "Python, Flask"], [["Doğrulama", "Validation"], "Zod"], [["Ses", "Voice"], "ElevenLabs"]],
+    links: [[["Proje sayfası", "Project page"], "https://www.hangieasy.com/komplike-futbol"], ["YouTube", "https://www.youtube.com/@KomplikeFutbol"], ["Instagram", "https://www.instagram.com/komplikefutbol"], ["TikTok", "https://www.tiktok.com/@komplikefutbol0"], ["GitHub", "https://github.com/onurcakal0/komplikefutbolaifactory"]],
   },
 ];
-
-// Small looping pixel scenes for the projects that have no public screen to show.
-export function startScene(canvas, kind) {
-  const W = 160, H = 100, c = canvas.getContext("2d");
-  canvas.width = W; canvas.height = H;
-  const box = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
-  const frame = (x, y, w, h, col) => { box(x, y, w, 1, col); box(x, y + h - 1, w, 1, col); box(x, y, 1, h, col); box(x + w - 1, y, 1, h, col); };
-
-  const scenes = {
-    // three schools, each talking only to its own rows
-    tenants(t) {
-      box(0, 0, W, H, "#0b1c2c");
-      ["#ffb547", "#e8649c", "#6fc3d6"].forEach((col, i) => {
-        const x = 16 + i * 46;
-        for (let r = 0; r < 7; r++) box(x + 17 - r * 2, 18 + r, r * 4 + 2, 1, col);
-        box(x + 2, 25, 32, 17, "#17324a");
-        for (let k = 0; k < 4; k++) box(x + 6 + k * 7, 29, 3, 4, (Math.floor(t * 2) + k + i) % 5 ? col : "#0b1c2c");
-        box(x + 15, 35, 6, 7, "#0b1c2c");
-        for (let y = 45; y < 66; y += 4) box(x + 17, y, 1, 2, "#2a4d6b");
-        const phase = (t * 0.55 + i * 0.31) % 1, down = phase < 0.5, p = down ? phase * 2 : 2 - phase * 2;
-        box(x + 16, 43 + p * 21, 3, 3, col);
-        frame(x + 2, 68, 32, 21, "#2a4d6b");
-        for (let r = 0; r < 4; r++) {
-          const active = !down && Math.floor(t * 0.55 + i * 0.31) % 4 === r;
-          box(x + 5, 71 + r * 4, 26, 2, active ? col : "#17324a");
-        }
-        if (i < 2) for (let y = 14; y < 92; y += 4) box(x + 40, y, 1, 2, "#35597a");
-      });
-    },
-    // a passing move that ends in the net
-    pitch(t) {
-      for (let i = 0; i < 8; i++) box(i * 20, 0, 20, H, i % 2 ? "#14502f" : "#175a35");
-      const line = "#8fc7a3";
-      frame(8, 8, 144, 84, line); box(80, 8, 1, 84, line);
-      frame(8, 28, 22, 44, line); frame(130, 28, 22, 44, line);
-      for (let a = 0; a < 44; a++) box(80 + Math.cos((a / 44) * 6.283) * 14, 50 + Math.sin((a / 44) * 6.283) * 14, 1, 1, line);
-      box(152, 41, 4, 18, "#dfe9e2");
-      const path = [[22, 50], [48, 26], [74, 60], [98, 32], [122, 56], [153, 48]];
-      const s = (t * 0.8) % (path.length + 0.6), k = Math.min(path.length - 2, Math.floor(s)), f = Math.min(1, s - k);
-      const e = 1 - (1 - f) ** 2, bx = path[k][0] + (path[k + 1][0] - path[k][0]) * e, by = path[k][1] + (path[k + 1][1] - path[k][1]) * e;
-      path.slice(0, 5).forEach(([x, y], i) => {
-        const sway = Math.sin(t * 2 + i) * 1.5;
-        box(x - 4, y - 3 + sway, 3, 3, "#f3c9a0"); box(x - 5, y + sway, 5, 5, "#ffb547"); box(x - 5, y + 5 + sway, 2, 3, "#0c2a1c"); box(x - 2, y + 5 + sway, 2, 3, "#0c2a1c");
-      });
-      [[62, 40], [88, 52], [112, 40], [146, 49]].forEach(([x, y], i) => {
-        const sway = Math.sin(t * 1.6 + i * 2) * 3;
-        box(x - 1, y - 3 + sway, 3, 3, "#f3c9a0"); box(x - 2, y + sway, 5, 5, "#e8649c"); box(x - 2, y + 5 + sway, 2, 3, "#0c2a1c"); box(x + 1, y + 5 + sway, 2, 3, "#0c2a1c");
-      });
-      box(bx, by, 3, 3, "#fff");
-    },
-  };
-
-  let visible = false, last = 0;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const loop = (now) => {
-    if (!visible) return;
-    if (now - last > 60) { last = now; scenes[kind](now / 1000); }
-    requestAnimationFrame(loop);
-  };
-  scenes[kind](1.4);
-  if (!still) new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(loop); }).observe(canvas);
-}

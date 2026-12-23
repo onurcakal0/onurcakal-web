@@ -27,15 +27,15 @@ export function createTerminal(root, ctx) {
   const commands = {
     help: () => [
       ["whoami", t("kısaca ben", "about me")], ["ls", t("projeler", "projects")], ["cat <proje>", t("proje özeti", "project summary")],
-      ["open <proje>", t("proje ayrıntısını aç", "open project details")], ["git log", t("son commit'ler", "latest commits")], ["git stats", t("commit özeti", "commit summary")],
+      ["open <proje>", t("projeye git", "go to the project")], ["git log", t("son commit'ler", "latest commits")], ["git stats", t("commit özeti", "commit summary")],
       ["contact", t("iletişim", "contact links")], ["theme", t("gece / gündüz", "night / day")], ["lang", t("switch to English", "Türkçeye geç")], ["clear", t("ekranı temizle", "clear the screen")],
     ].forEach(([a, b]) => print(`${pad(a, 15)}${b}`)),
     whoami: () => print(t("Mustafa Onur Çakal. Doğuş Üniversitesi Yazılım Mühendisliği öğrencisi, HangiEasy'nin kurucusu, OLTVIA'nın kurucu ortağı. İstanbul.", "Mustafa Onur Çakal. Software Engineering student at Doğuş University, founder of HangiEasy, co-founder of OLTVIA. Istanbul.")),
-    ls: () => PROJECTS.forEach((p) => print(`${pad(p.id, 15)}${p.stack.join(", ")}`)),
+    ls: () => PROJECTS.forEach((p) => print(`${pad(p.id, 15)}${p.spec[0][1].length === 2 && Array.isArray(p.spec[0][1]) ? t(...p.spec[0][1]) : p.spec[0][1]}`)),
     cat: (name) => {
       const p = find(name);
       if (!p) return missing("cat");
-      print(p.name, "hi"); print(t(...p.about)); print(p.flow.map((f) => t(...f)).join(" > "), "dim");
+      print(p.name, "hi"); print(t(...p.about)); print(p.steps.map(([f]) => t(...f)).join(p.ordered ? " > " : ", "), "dim");
     },
     open: (name) => { const p = find(name); if (!p) return missing("open"); ctx.openProject(p.id); },
     git: (sub) => {
