@@ -126,6 +126,7 @@ h1 { font: 600 clamp(4.2rem, 13.2vw, 13rem)/.8 var(--display); letter-spacing: -
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 40px; }
 .shots img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; }
 .shots--one { grid-template-columns: minmax(0, 420px); }
+.shots--three { grid-template-columns: repeat(3, 1fr); }
 .proj__spec { margin-top: 36px; }
 .proj__spec summary { cursor: pointer; font-weight: 600; font-size: 1.06rem; padding: 8px 0; width: fit-content; }
 .proj__spec summary:hover { color: var(--accent); }
@@ -282,7 +283,7 @@ h1 { font: 600 clamp(4.2rem, 13.2vw, 13rem)/.8 var(--display); letter-spacing: -
   .cells { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .shots { grid-template-columns: 1fr 1fr; }
-  .shots--one { grid-template-columns: 1fr; }
+  .shots--one, .shots--three { grid-template-columns: 1fr; }
   .spec div { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

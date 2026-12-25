@@ -44,6 +44,7 @@ const SKILLS = [
   [["Gerçek zamanlı", "Real time"], ["WebSocket", "Socket.IO", "Web Push"], ["hangieasy"]],
   [["Güvenlik", "Security"], [["hız sınırı", "rate limiting"], "CSRF"], ["hangieasy"]],
   [["Video ve yapay zekâ", "Video and AI"], ["Remotion", "ElevenLabs", "Claude", "Gemini", "Zod"], ["hangihikaye", "komplike"]],
+  [["Masaüstü ve 3B oyun", "Desktop and 3D games"], ["Swift", "SwiftUI", "SceneKit", "Three.js"], ["evkiraathanesi"]],
   [["Yayın", "Delivery"], ["GitHub Actions", "Render", "Cloudflare R2"], ["hangieasy", "hangihikaye"]],
   [["Ayrıca", "Also"], ["FastAPI", "Next.js", "Tailwind", "Redis", "Docker", "JWT"], []],
   [["Temel", "Foundations"], ["C", "C++", "Raylib", "Git"], [], ["C++ matris aracı", "C++ matrix tool", "https://github.com/onurcakal0/cpp-matris-sekil-bastirma"]],
@@ -98,7 +99,7 @@ function renderProjects() {
     const facts = el("dl", { className: "facts" }, ...p.facts.map(([v, l]) => el("div", {}, el("dt", { textContent: pick(l) }), el("dd", { textContent: v }))));
     const blocks = [block(p.pointsTitle, p.points), block(p.stepsTitle, p.steps, p.ordered)];
     main.append(facts, ...(p.ordered ? blocks.reverse() : blocks));
-    if (p.shots) main.append(el("div", { className: `shots${p.shots.length === 1 ? " shots--one" : ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
+    if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
     const spec = el("dl", { className: "spec" }, ...p.spec.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
     const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, p.hideLanguages ? "" : langBar(p.repo));
     main.append(more);
