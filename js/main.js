@@ -38,13 +38,13 @@ const dateText = (key, opts = { day: "numeric", month: "long" }) => new Intl.Dat
 
 /* ---------- content ---------- */
 const SKILLS = [
-  [["Arayüz", "Interface"], ["JavaScript", "TypeScript", "React", "GSAP", "WebGL"], ["gate", "hangihikaye"]],
+  [["Arayüz", "Interface"], ["JavaScript", "TypeScript", "React", "GSAP", "WebGL"], ["gate", "hangihikaye", "rich"]],
   [["Backend", "Backend"], ["Python", "Flask", "SQLAlchemy"], ["hangieasy", "komplike"]],
   [["Veri", "Data"], ["PostgreSQL", "SQLite", "Supabase"], ["hangieasy"]],
   [["Gerçek zamanlı", "Real time"], ["WebSocket", "Socket.IO", "Web Push"], ["hangieasy"]],
   [["Güvenlik", "Security"], [["hız sınırı", "rate limiting"], "CSRF"], ["hangieasy"]],
   [["Video ve yapay zekâ", "Video and AI"], ["Remotion", "ElevenLabs", "Claude", "Gemini", "Zod"], ["hangihikaye", "komplike"]],
-  [["Masaüstü ve 3B oyun", "Desktop and 3D games"], ["Swift", "SwiftUI", "SceneKit", "Three.js"], ["evkiraathanesi"]],
+  [["Masaüstü ve 3B oyun", "Desktop and 3D games"], ["Swift", "SwiftUI", "SceneKit", "Three.js"], ["evkiraathanesi", "rich"]],
   [["Yayın", "Delivery"], ["GitHub Actions", "Render", "Cloudflare R2"], ["hangieasy", "hangihikaye"]],
   [["Ayrıca", "Also"], ["FastAPI", "Next.js", "Tailwind", "Redis", "Docker", "JWT"], []],
   [["Temel", "Foundations"], ["C", "C++", "Raylib", "Git"], [], ["C++ matris aracı", "C++ matrix tool", "https://github.com/onurcakal0/cpp-matris-sekil-bastirma"]],
@@ -93,13 +93,14 @@ function renderProjects() {
       el("div", {}, el("h3", { textContent: p.name }), el("p", { className: "proj__meta", textContent: pick(p.role) }), el("p", { className: "proj__meta", textContent: [pick(p.state), n ? nCommits(n) : ""].filter(Boolean).join(", ") })),
       p.links ? el("div", { className: "proj__acts" }, ...p.links.map(([a, href], k) => outLink(pick(a), href, k ? "proj__link" : "btn btn--line"))) : "");
     const main = el("div", { className: "proj__main" }, el("p", { className: "proj__lead", textContent: pick(p.lead) }), el("p", { className: "proj__about", textContent: pick(p.about) }));
+    if (p.cover) main.append(el("img", { className: "proj__cover", src: p.cover, width: 1600, height: 900, loading: "lazy", decoding: "async", alt: t(`${p.name} kapak görseli`, `${p.name} cover`) }));
     const node = el("article", { className: `proj${old[i]?.[0] ? " in" : ""}`, id: `p-${p.id}` }, side, main);
     node.dataset.in = "";
     if (!p.facts) return node; // short entry
     const facts = el("dl", { className: "facts" }, ...p.facts.map(([v, l]) => el("div", {}, el("dt", { textContent: pick(l) }), el("dd", { textContent: v }))));
     const blocks = [block(p.pointsTitle, p.points), block(p.stepsTitle, p.steps, p.ordered)];
     main.append(facts, ...(p.ordered ? blocks.reverse() : blocks));
-    if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
+    if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}${p.tall ? " shots--tall" : ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
     const spec = el("dl", { className: "spec" }, ...p.spec.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
     const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, p.hideLanguages ? "" : langBar(p.repo));
     main.append(more);
