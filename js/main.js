@@ -1,5 +1,5 @@
 import { createCity } from "./city.js";
-import { PROJECTS } from "./projects.js";
+import { PROJECTS } from "./projects.js?v=20261226b";
 import { WORKS } from "./works.js";
 import { createTerminal } from "./terminal.js";
 import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js";

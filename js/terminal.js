@@ -1,4 +1,4 @@
-import { PROJECTS } from "./projects.js";
+import { PROJECTS } from "./projects.js?v=20261226b";
 import { perRepo, calendar } from "./github.js";
 
 // ctx: { lang(), data(), setLang(), toggleTheme(), openProject() }

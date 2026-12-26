@@ -158,6 +158,6 @@ export const PROJECTS = [
     ],
     shots: ["assets/rich_anasayfa.webp", "assets/rich_esitleme.webp", "assets/rich_sehir.webp", "assets/rich_temalar.webp"], tall: true,
     spec: [[["Arayüz", "Interface"], "React, TypeScript, Vite, Motion"], [["Durum yönetimi", "State"], "Zustand, Immer"], [["Uygulamalar", "Apps"], "Swift, WebKit"], [["Eşitleme", "Sync"], "Bonjour, TLS"], ["Platform", ["macOS 13.3 ve üstü, iOS", "macOS 13.3 or later, iOS"]]],
-    links: [[["Mac için indir", "Download for Mac"], "https://github.com/onurcakal0/rich-personal-tracking-app/releases/latest"], ["GitHub", "https://github.com/onurcakal0/rich-personal-tracking-app"]],
+    links: [[["Mac için indir", "Download for Mac"], "https://github.com/onurcakal0/rich-personal-tracking-app/raw/main/indir/Rich-mac.zip"], ["GitHub", "https://github.com/onurcakal0/rich-personal-tracking-app"]],
   },
 ];
