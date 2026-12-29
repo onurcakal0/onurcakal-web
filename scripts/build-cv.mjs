@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const EMAIL = "musonur2007@gmail.com";
 const LINKS = ["onurcakal.com", "github.com/onurcakal0", "linkedin.com/in/onurcakal"];
 const CV = {
   tr: {
@@ -63,7 +64,7 @@ h3 { font-size: 10.5pt; font-weight: 600; display: inline; }
 dl div { display: grid; grid-template-columns: 36mm 1fr; padding: 1.5pt 0; }
 dt { font-weight: 600; }
 </style>
-<h1>Mustafa Onur Çakal</h1><p class="role">${c.role}</p><p class="links">${[c.place, ...LINKS.map(link)].join(" &nbsp; ")}</p><p class="intro">${c.intro}</p>
+<h1>Mustafa Onur Çakal</h1><p class="role">${c.role}</p><p class="links">${[c.place, `<a href="mailto:${EMAIL}">${EMAIL}</a>`, ...LINKS.map(link)].join(" &nbsp; ")}</p><p class="intro">${c.intro}</p>
 <h2>${c.heads[0]}</h2>${c.projects.map(([n, role, url, text, tech]) => `<div class="p"><div class="top"><div><h3>${n}</h3> &nbsp;<span>${role}</span></div><span>${url ? link(url) : ""}</span></div><p>${text}</p>${tech ? `<p class="tech">${tech}</p>` : ""}</div>`).join("")}
 <h2>${c.heads[1]}</h2><dl>${c.skills.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
 <h2>${c.heads[2]}</h2><dl>${c.education.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></html>`;

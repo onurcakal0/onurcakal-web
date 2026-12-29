@@ -10,7 +10,10 @@ export const EN = {
   projectsTitle: "Projects", ghTitle: "My commit history, live", filterLabel: "Filter by repository", calLabel: "Commit calendar for the last 53 weeks", less: "Less", more: "More",
   hoursTitle: "By hour", logTitle: "Latest commits", tableTitle: "View as a table", skillsTitle: "What I use, and where I used it", wayTitle: "How I approach a project",
   eduTitle: "Education", edu1: "Doğuş University, Software Engineering", edu1s: "Bachelor's, in progress", edu2: "42 Istanbul, Piscine", edu2s: "Intensive program, 2026", edu3: "C and C++ Programming", edu3s: "Udemy, advanced", edu4: "HTML, CSS and JavaScript", edu4s: "Udemy, advanced",
-  termOut: "Terminal output", termIn: "Type a command", contactTitle: "Have an idea? Let's talk.", footSource: "Source code of this site", cvLink: "CV (PDF)", menuLabel: "Menu", fact42V: "42 Istanbul, 2026",
+  termOut: "Terminal output", termIn: "Type a command", contactTitle: "Have an idea? Let's talk.", footSource: "Source code of this site", cvLink: "CV (PDF)",
+  streetIntro: "Every shop is a project. Step into one.", dawnLabel: "Dawn over Istanbul as the ferry reaches its pier.",
+  labTitle: "Time travel through the city", labText: "Pull the slider left to take the city back 53 weeks. Each week adds a new building.", labWeek: "Week", labOwn: "See your own city", labUser: "Your GitHub username", labGo: "Build my city", labSave: "Download the picture", labBack: "Back to Onur's city",
+  labNote: "Only your public contributions are read, through github-contributions-api.jogruber.de.", menuLabel: "Menu", fact42V: "42 Istanbul, 2026",
   title: "Mustafa Onur Çakal | Software Developer and Founder", description: "Portfolio of Mustafa Onur Çakal: HangiEasy, OLTVIA, games and automation projects, with a live GitHub commit history.",
   ogDescription: "Every lit window is a commit. Software developer and founder, Istanbul.",
   // Read only by scripts/build-en.mjs, for visitors without JavaScript

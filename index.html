@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..700&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="/style.css?v=20261230">
+<link rel="stylesheet" href="/style.css?v=20261230c">
 <script>
 (function (d) {
   d.classList.add("js");
@@ -29,7 +29,7 @@
   d.dataset.theme = s || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 })(document.documentElement);
 </script>
-<script type="module" src="/js/main.js?v=20261230"></script>
+<script type="module" src="/js/main.js?v=20261230c"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mustafa Onur Çakal","url":"https://onurcakal.com","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"Istanbul"},"alumniOf":"Doğuş Üniversitesi","sameAs":["https://github.com/onurcakal0","https://linkedin.com/in/onurcakal","https://instagram.com/onurcakal9"]}
 </script>
@@ -84,6 +84,8 @@
 
   <section class="projects wrap" id="projeler">
     <h2 class="title" data-i18n="projectsTitle" data-split>Projeler</h2>
+    <p class="works__intro" data-i18n="streetIntro">Her dükkân bir proje. Birine gir.</p>
+    <div class="street" id="street"><div class="street__in"><canvas id="street-view" aria-hidden="true"></canvas><div class="street__signs" id="street-signs"></div></div></div>
     <div id="project-list"></div>
     <noscript><ul><li>HangiEasy: https://www.hangieasy.com</li><li>OLTVIA</li><li>Gate Academy: https://gateacademy.study</li><li>Hangi Hikaye</li><li>Komplike Futbol</li><li>Ev Kıraathanesi: https://www.hangieasy.com/kiraathane</li><li>Rich: https://github.com/onurcakal0/rich-personal-tracking-app</li></ul></noscript>
   </section>
@@ -109,9 +111,23 @@
         <div><h3 data-i18n="hoursTitle">Saatlere göre</h3><p class="gh__note" id="hours-note"></p><div class="hours" id="hours"></div></div>
         <div><h3 data-i18n="logTitle">Son commit'ler</h3><ol class="log" id="log"></ol></div>
       </div>
+      <div class="lab" id="lab">
+        <h3 data-i18n="labTitle">Şehirde zaman yolculuğu</h3>
+        <p class="gh__note" data-i18n="labText">Çubuğu sola çek, şehir 53 hafta öncesine dönsün. Her hafta yeni bir bina yükselir.</p>
+        <canvas role="img"></canvas>
+        <div class="lab__time"><button type="button" class="btn btn--main" data-play>Şehri kur</button><input type="range" min="0" max="52" value="52" aria-label="Hafta" data-i18n-label="labWeek"><output></output></div>
+        <form class="lab__own">
+          <label for="gh-user" data-i18n="labOwn">Kendi şehrini gör</label>
+          <div><input id="gh-user" data-user type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="GitHub kullanıcı adın"><button class="btn btn--ghost" data-i18n="labGo">Şehrimi kur</button><button type="button" class="btn btn--ghost" data-save data-i18n="labSave" hidden>Görseli indir</button><button type="button" class="btn btn--ghost" data-back data-i18n="labBack" hidden>Onur'un şehrine dön</button></div>
+          <p class="gh__note" data-i18n="labNote">Yalnızca herkese açık katkıların github-contributions-api.jogruber.de üzerinden okunur.</p>
+          <p class="lab__say" role="status"></p>
+        </form>
+      </div>
       <details class="gh__table"><summary data-i18n="tableTitle">Tablo olarak gör</summary><div id="table"></div></details>
     </div>
   </section>
+
+  <canvas class="scene scene--roofs" id="roofs" aria-hidden="true"></canvas>
 
   <section class="skills wrap" id="yetenekler">
     <h2 class="title" data-i18n="skillsTitle" data-split>Ne kullanıyorum, nerede kullandım</h2>
@@ -119,7 +135,7 @@
   </section>
 
   <section class="way wrap" id="calisma-yaklasimi">
-    <div class="way__side"><h2 class="title" data-i18n="wayTitle" data-split>Bir projeye nasıl yaklaşıyorum</h2><p class="way__word" id="way-word" aria-hidden="true"></p></div>
+    <div class="way__side"><h2 class="title" data-i18n="wayTitle" data-split>Bir projeye nasıl yaklaşıyorum</h2><canvas class="scene scene--ferry" id="ferry-line" aria-hidden="true"></canvas><p class="way__word" id="way-word" aria-hidden="true"></p></div>
     <ol class="way__steps" id="way-steps"></ol>
   </section>
 
@@ -143,12 +159,14 @@
   <section class="contact wrap" id="iletisim">
     <h2 class="title title--big" data-i18n="contactTitle" data-split>Bir fikrin varsa konuşalım.</h2>
     <div class="contact__links">
+      <a href="mailto:musonur2007@gmail.com">musonur2007@gmail.com</a>
       <a href="https://linkedin.com/in/onurcakal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/onurcakal0" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://instagram.com/onurcakal9" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a id="cv" href="/assets/cv-mustafa-onur-cakal-tr.pdf" target="_blank" data-i18n="cvLink">Özgeçmiş (PDF)</a>
     </div>
   </section>
+  <canvas class="scene scene--dawn" id="dawn" role="img" aria-label="İstanbul'da gün doğuyor, vapur iskeleye yanaşıyor." data-i18n-label="dawnLabel"></canvas>
 </main>
 
 <footer class="foot wrap"><span>© <span id="year">2026</span> Mustafa Onur Çakal</span><a href="https://github.com/onurcakal0/onurcakal-web" target="_blank" rel="noopener noreferrer" data-i18n="footSource">Bu sitenin kaynak kodu</a></footer>

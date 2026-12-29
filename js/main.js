@@ -1,8 +1,11 @@
-import { EN } from "./en.js";
-import { createCity } from "./city.js";
+import { EN } from "./en.js?v=20261230c";
+import { createCity } from "./city.js?v=20261230c";
+import { addScene, drawScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=20261230c";
+import { createLab } from "./lab.js?v=20261230c";
+import { moment } from "./moments.js?v=20261230c";
 import { PROJECTS } from "./projects.js?v=20261230";
 import { WORKS } from "./works.js?v=20261230";
-import { createTerminal } from "./terminal.js?v=20261230";
+import { createTerminal } from "./terminal.js?v=20261230c";
 import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=20261230";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -92,7 +95,7 @@ function renderProjects() {
     if (!p.facts) return node; // short entry
     const facts = el("dl", { className: "facts" }, ...p.facts.map(([v, l]) => el("div", {}, el("dt", { textContent: pick(l) }), el("dd", { textContent: v }))));
     const blocks = [block(p.pointsTitle, p.points), block(p.stepsTitle, p.steps, p.ordered)];
-    main.append(facts, ...(p.ordered ? blocks.reverse() : blocks));
+    main.append(facts, moment(p.id, lang), ...(p.ordered ? blocks.reverse() : blocks));
     if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}${p.tall ? " shots--tall" : ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
     const spec = el("dl", { className: "spec" }, ...p.spec.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
     const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, p.hideLanguages ? "" : langBar(p.repo));
@@ -193,8 +196,9 @@ function renderLists() {
   $("#way-steps").replaceChildren(...WAY.map(([, title, text]) => el("li", {}, el("h3", { textContent: pick(title) }), el("p", { textContent: pick(text) }))));
   setWord(0, true);
 }
+const ferryLine = createFerryLine($("#ferry-line"), WAY.length);
 let word = -1;
-function setWord(i, force) { if (i === word && !force) return; word = i; const s = el("span", { textContent: pick(WAY[i][0]) }); $("#way-word").replaceChildren(s); $$("#way-steps li").forEach((n, k) => n.classList.toggle("on", k === i)); }
+function setWord(i, force) { if (i === word && !force) return; word = i; ferryLine.setStop(i); const s = el("span", { textContent: pick(WAY[i][0]) }); $("#way-word").replaceChildren(s); $$("#way-steps li").forEach((n, k) => n.classList.toggle("on", k === i)); }
 
 /* ---------- hero ---------- */
 const city = createCity($("#city")), hero = $(".hero"), stage = $("#stage"), photo = $("#photo"), pctx = photo.getContext("2d");
@@ -255,6 +259,7 @@ function frame(now) {
     if (now - lastDraw > (still ? 400 : 40)) { lastDraw = now; city.setProgress(p); city.draw(still ? 4000 : now); }
   }
   root.classList.toggle("past-hero", box.bottom < 70);
+  setHour(); drawScenes(now, still);
 
   const sb = $("#statement").getBoundingClientRect(), sp = clamp((vh * 0.88 - sb.top) / (vh * 0.5 + sb.height));
   statementWords.forEach((s, i) => s.classList.toggle("on", still || i / statementWords.length < sp * 1.05));
@@ -278,12 +283,42 @@ stage.addEventListener("pointermove", (e) => {
 });
 stage.addEventListener("pointerleave", hideTip);
 
+stage.addEventListener("click", (e) => { if (eased < 0.08 && !e.target.closest("a, button") && city.onFerry(e.clientX, e.clientY)) horn(); });
+stage.addEventListener("pointermove", (e) => { stage.style.cursor = eased < 0.08 && city.onFerry(e.clientX, e.clientY) ? "pointer" : ""; });
+function horn() { city.blowHorn(); playHorn(); }
+
+/* ---------- the city goes on: street, rooftops, ferry line, dawn ---------- */
+const SHOP = { hangieasy: "#7a4fd0", oltvia: "#5d5a78", gate: "#3557e0", hangihikaye: "#c2415c", komplike: "#1f9d6b", evkiraathanesi: "#17764a", rich: "#d08a2c" };
+const streetView = $("#street-view"), signs = $("#street-signs");
+const street = createStreet(streetView, PROJECTS.map((p) => ({ id: p.id, open: !!p.facts, color: SHOP[p.id] || "#8a5a44" })));
+signs.append(...PROJECTS.map((p, i) => {
+  const b = el("button", { type: "button" }, el("span", { textContent: p.name }));
+  b.onclick = () => openProject(p.id);
+  b.onpointerenter = b.onfocus = () => street.setHover(i); b.onpointerleave = b.onblur = () => street.setHover(-1);
+  return b;
+}));
+streetView.addEventListener("layout", ({ detail: { px, W, H } }) => [...signs.children].forEach((b, i) => { const { x, w } = street.place(W, i); b.style.left = `${x * px}px`; b.style.width = `${w * px}px`; b.style.setProperty("--top", `${street.signTop(H) * px}px`); b.style.setProperty("--sign", `${10 * px}px`); }));
+addScene(streetView, street);
+addScene($("#roofs"), createRoofs($("#roofs")));
+addScene($("#ferry-line"), ferryLine);
+const narrow = matchMedia("(max-width: 900px)");
+ferryLine.setAuto(narrow.matches); narrow.addEventListener("change", () => ferryLine.setAuto(narrow.matches));
+const dawnView = $("#dawn"), dawn = createCity(dawnView, { mode: "dawn" });
+dawn.finishLights();
+addScene(dawnView, { resize: dawn.resize, moves: true, draw(now) { const b = dawnView.getBoundingClientRect(); dawn.setProgress(clamp((innerHeight - b.top) / Math.max(1, b.height * 1.02))); dawn.draw(now); } });
+const lab = createLab($("#lab"), { t, dateText, still, tip: showTip, hideTip });
+addScene($("#lab canvas"), lab.scene);
+
+// The page gets lighter as the night goes on.
+const HOURS = [["street", "#projeler"], ["late", "#islerim"], ["deep", "#yetenekler"], ["early", "#calisma-yaklasimi"], ["first", "#egitimlerim"], ["dawn", "#iletisim"]].map(([name, s]) => [name, $(s)]);
+function setHour() { let now = ""; HOURS.forEach(([name, n]) => { if (n.getBoundingClientRect().top < innerHeight * 0.6) now = name; }); if ((root.dataset.hour || "") !== now) root.dataset.hour = now; }
+
 /* ---------- theme, language, menu ---------- */
 function setTheme(next, save) {
   root.dataset.theme = next;
   $('meta[name="theme-color"]').content = next === "dark" ? "#0b151c" : "#e8eff0";
   $("#theme").setAttribute("aria-label", next === "dark" ? t("Gündüze geç", "Switch to day") : t("Geceye geç", "Switch to night"));
-  city.setTheme(next);
+  if (store.get("theme") || save) city.setTheme(next); else city.setClock(); // until someone picks, the sky follows the clock in Istanbul
   if (save) store.set("theme", next);
 }
 const toggleTheme = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
@@ -292,6 +327,7 @@ function setLang(next) {
   const dict = lang === "tr" ? TR : EN;
   $$("[data-i18n]").forEach((n) => { if (dict[n.dataset.i18n]) n.textContent = dict[n.dataset.i18n]; });
   $$("[data-i18n-label]").forEach((n) => { if (dict[n.dataset.i18nLabel]) n.setAttribute("aria-label", dict[n.dataset.i18nLabel]); });
+  $("#gh-user").placeholder = t("GitHub kullanıcı adın", EN.labUser);
   $("#lang").textContent = lang === "tr" ? "EN" : "TR";
   $("#lang").setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
   document.title = dict.title;
@@ -299,7 +335,7 @@ function setLang(next) {
   $("#cv").href = `/assets/cv-mustafa-onur-cakal-${lang}.pdf`;
   history.replaceState(history.state, "", (lang === "en" ? "/en/" : "/") + location.hash);
   $$("[data-split]").forEach(split);
-  splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); setTheme(root.dataset.theme);
+  splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); lab.refreshText(); setTheme(root.dataset.theme);
 }
 $("#theme").onclick = toggleTheme;
 $("#lang").onclick = () => setLang(lang === "tr" ? "en" : "tr");
@@ -309,7 +345,7 @@ $("#menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(fa
 addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
 
 /* ---------- boot ---------- */
-const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject });
+const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject, horn, celebrate: () => city.celebrate() });
 $("#year").textContent = new Date().getFullYear();
 setLang(lang); city.snapTheme(); watch();
 if (still) city.finishLights();
@@ -322,7 +358,7 @@ requestAnimationFrame(() => root.classList.add("ready"));
 const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
 if (linked) linked.scrollIntoView({ behavior: "instant" });
 
-function refresh(relight) { city.setWeeks(calendar({ ...data, graph: {} }), relight); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
+function refresh(relight) { const weeks = calendar({ ...data, graph: {} }); city.setWeeks(weeks, relight); dawn.setWeeks(weeks, false); lab.setWeeks(weeks); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
 try {
   data = await loadSnapshot();
   refresh(true);
