@@ -1,17 +1,19 @@
-import { EN } from "./en.js?v=20261230c";
-import { createCity } from "./city.js?v=20261230c";
-import { addScene, drawScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=20261230c";
-import { createLab } from "./lab.js?v=20261230c";
-import { moment } from "./moments.js?v=20261230c";
-import { PROJECTS } from "./projects.js?v=20261230";
+import { EN } from "./en.js?v=20261230d";
+import { createCity } from "./city.js?v=20261230d";
+import { addScene, drawScenes, refreshScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=20261230d";
+import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=20261230d";
+import { istanbulSky } from "./weather.js?v=20261230d";
+import { createLab } from "./lab.js?v=20261230d";
+import { moment } from "./moments.js?v=20261230d";
+import { PROJECTS } from "./projects.js?v=20261230d";
 import { WORKS } from "./works.js?v=20261230";
-import { createTerminal } from "./terminal.js?v=20261230c";
+import { createTerminal } from "./terminal.js?v=20261230d";
 import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=20261230";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let still = root.classList.contains("still"), brief = root.classList.contains("brief"); // both set in <head>
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* optional */ } } };
@@ -86,17 +88,17 @@ function renderProjects() {
     const n = counts[p.repo];
     const side = el("div", { className: "proj__side" },
       el("img", { className: "proj__logo", src: p.logo, alt: `${p.name} logo`, width: 560, height: 560, loading: "lazy", decoding: "async" }),
-      el("div", {}, el("h3", { textContent: p.name }), el("p", { className: "proj__meta", textContent: pick(p.role) }), el("p", { className: "proj__meta", textContent: [pick(p.state), n ? nCommits(n) : ""].filter(Boolean).join(", ") })),
+      el("div", {}, el("h3", { textContent: p.name, tabIndex: -1 }), el("p", { className: "proj__meta", textContent: pick(p.role) }), el("p", { className: "proj__meta", textContent: [pick(p.state), n ? nCommits(n) : ""].filter(Boolean).join(", ") })),
       p.links ? el("div", { className: "proj__acts" }, ...p.links.map(([a, href], k) => outLink(pick(a), href, k ? "proj__link" : "btn btn--line"))) : "");
     const main = el("div", { className: "proj__main" }, el("p", { className: "proj__lead", textContent: pick(p.lead) }), el("p", { className: "proj__about", textContent: pick(p.about) }));
-    if (p.cover) main.append(el("img", { className: "proj__cover", src: p.cover, width: 1600, height: 900, loading: "lazy", decoding: "async", alt: t(`${p.name} kapak görseli`, `${p.name} cover`) }));
-    const node = el("article", { className: `proj${old[i]?.[0] ? " in" : ""}`, id: `p-${p.id}` }, side, main);
+    if (p.cover) main.append(el("img", { className: "proj__cover", src: p.cover, width: 1600, height: 900, loading: "lazy", decoding: "async", alt: pick(p.coverAlt) }));
+    const node = el("article", { className: `proj proj--${p.id}${old[i]?.[0] ? " in" : ""}`, id: `p-${p.id}` }, side, main);
     node.dataset.in = "";
-    if (!p.facts) return node; // short entry
+    if (!p.facts) { main.append(el("p", { className: "shutter", textContent: t("Kepenk kapalı, içeride çalışıyoruz.", "The shutter is down. We are working inside.") })); return node; } // short entry
     const facts = el("dl", { className: "facts" }, ...p.facts.map(([v, l]) => el("div", {}, el("dt", { textContent: pick(l) }), el("dd", { textContent: v }))));
     const blocks = [block(p.pointsTitle, p.points), block(p.stepsTitle, p.steps, p.ordered)];
     main.append(facts, moment(p.id, lang), ...(p.ordered ? blocks.reverse() : blocks));
-    if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}${p.tall ? " shots--tall" : ""}` }, ...p.shots.map((src, k) => el("img", { src, loading: "lazy", decoding: "async", alt: t(`${p.name} ekranı ${k + 1}`, `${p.name} screen ${k + 1}`) }))));
+    if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}${p.tall ? " shots--tall" : ""}` }, ...p.shots.map(([src, alt]) => el("img", { src, loading: "lazy", decoding: "async", alt: pick(alt) }))));
     const spec = el("dl", { className: "spec" }, ...p.spec.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
     const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, p.hideLanguages ? "" : langBar(p.repo));
     main.append(more);
@@ -110,6 +112,21 @@ function openProject(id) {
   const more = $("details", node);
   if (more) more.open = true;
   node.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+}
+/** The shop door opens, its light fills the screen, and the project is on the other side. */
+async function enterShop(button, id) {
+  const land = () => { const node = $(`#p-${id}`); node.scrollIntoView({ behavior: "instant" }); $("h3", node).focus({ preventScroll: true }); };
+  if (still || !PROJECTS.find((p) => p.id === id).facts) return land();
+  const b = button.getBoundingClientRect(), door = el("div", { className: "door" }, el("i"), el("i")), w = Math.min(70, b.width * 0.4), h = b.height * 0.3;
+  door.setAttribute("aria-hidden", "true");
+  door.style.background = `color-mix(in srgb, ${SHOP[id]} 30%, #ffd98a)`;
+  document.body.append(door);
+  const from = { left: `${b.left + (b.width - w) / 2}px`, top: `${b.bottom - h - 30}px`, width: `${w}px`, height: `${h}px` }, to = { left: "0px", top: "0px", width: `${innerWidth}px`, height: `${innerHeight}px` };
+  try {
+    await door.animate([from, to], { duration: 520, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).finished;
+    land();
+    await door.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 90, fill: "forwards" }).finished;
+  } finally { door.remove(); }
 }
 
 /* ---------- works ---------- */
@@ -246,7 +263,7 @@ function splitStatement() { const n = $("#statement"); statementWords = n.textCo
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) return;
-  const vh = innerHeight, box = hero.getBoundingClientRect(), target = clamp(-box.top / Math.max(1, box.height - vh));
+  const vh = innerHeight, box = hero.getBoundingClientRect(), target = brief ? 0 : clamp(-box.top / Math.max(1, box.height - vh));
   eased += (target - eased) * (still ? 1 : 1 - 0.86 ** (Math.min(100, now - lastFrame) / 16.7));
   lastFrame = now;
   if (Math.abs(target - eased) < 0.0005) eased = target;
@@ -258,8 +275,7 @@ function frame(now) {
     drawPhoto(ease(0.44, 0.72, p) * 1.02, ease(0.56, 0.86, p));
     if (now - lastDraw > (still ? 400 : 40)) { lastDraw = now; city.setProgress(p); city.draw(still ? 4000 : now); }
   }
-  root.classList.toggle("past-hero", box.bottom < 70);
-  setHour(); drawScenes(now, still);
+  pageState(); drawScenes(now, still);
 
   const sb = $("#statement").getBoundingClientRect(), sp = clamp((vh * 0.88 - sb.top) / (vh * 0.5 + sb.height));
   statementWords.forEach((s, i) => s.classList.toggle("on", still || i / statementWords.length < sp * 1.05));
@@ -271,10 +287,12 @@ function frame(now) {
 }
 
 const legend = $("#legend-text");
+let realSky = "";
 function renderLegend() {
   if (!data) return;
   const shown = city.visibleWeeks(), n = shown.reduce((s, w) => s + w.count, 0);
-  legend.textContent = t(`Her bina bir hafta, her ışıklı pencere bir commit. Son ${shown.length} haftada ${n}.`, `Each building is a week, each lit window is a commit. ${n} in the last ${shown.length} weeks.`);
+  const sky = { rain: t(" Şu an İstanbul'da yağmur var.", " It is raining in Istanbul right now."), snow: t(" Şu an İstanbul'da kar yağıyor.", " It is snowing in Istanbul right now.") }[realSky] || "";
+  legend.textContent = t(`Her bina bir hafta, her ışıklı pencere bir commit. Son ${shown.length} haftada ${n}.${sky}`, `Each building is a week, each lit window is a commit. ${n} in the last ${shown.length} weeks.${sky}`);
 }
 stage.addEventListener("pointermove", (e) => {
   if (eased > 0.08 || e.target.closest("a, button")) return;
@@ -293,7 +311,7 @@ const streetView = $("#street-view"), signs = $("#street-signs");
 const street = createStreet(streetView, PROJECTS.map((p) => ({ id: p.id, open: !!p.facts, color: SHOP[p.id] || "#8a5a44" })));
 signs.append(...PROJECTS.map((p, i) => {
   const b = el("button", { type: "button" }, el("span", { textContent: p.name }));
-  b.onclick = () => openProject(p.id);
+  b.onclick = () => enterShop(b, p.id);
   b.onpointerenter = b.onfocus = () => street.setHover(i); b.onpointerleave = b.onblur = () => street.setHover(-1);
   return b;
 }));
@@ -303,14 +321,18 @@ addScene($("#roofs"), createRoofs($("#roofs")));
 addScene($("#ferry-line"), ferryLine);
 const narrow = matchMedia("(max-width: 900px)");
 ferryLine.setAuto(narrow.matches); narrow.addEventListener("change", () => ferryLine.setAuto(narrow.matches));
-const dawnView = $("#dawn"), dawn = createCity(dawnView, { mode: "dawn" });
-dawn.finishLights();
-addScene(dawnView, { resize: dawn.resize, moves: true, draw(now) { const b = dawnView.getBoundingClientRect(); dawn.setProgress(clamp((innerHeight - b.top) / Math.max(1, b.height * 1.02))); dawn.draw(now); } });
-const lab = createLab($("#lab"), { t, dateText, still, tip: showTip, hideTip });
+const cabinView = $("#dawn"), cabin = createCabin(cabinView);
+addScene(cabinView, { ...cabin, draw(now) { const b = cabinView.getBoundingClientRect(); cabin.setProgress(clamp((innerHeight - b.top) / Math.max(1, b.height * 1.02))); cabin.draw(now); } });
+addScene($("#workshop"), createWorkshop($("#workshop")));
+addScene($("#cluster"), createCluster($("#cluster")));
+const lab = createLab($("#lab"), { t, dateText, still: () => still, tip: showTip, hideTip });
 addScene($("#lab canvas"), lab.scene);
 
 // The page gets lighter as the night goes on.
 const HOURS = [["street", "#projeler"], ["late", "#islerim"], ["deep", "#yetenekler"], ["early", "#calisma-yaklasimi"], ["first", "#egitimlerim"], ["dawn", "#iletisim"]].map(([name, s]) => [name, $(s)]);
+/** Also runs on scroll and at start, so the header is never see-through over text while frames are paused. */
+function pageState() { root.classList.toggle("past-hero", hero.getBoundingClientRect().bottom < 90); setHour(); }
+addEventListener("scroll", pageState, { passive: true });
 function setHour() { let now = ""; HOURS.forEach(([name, n]) => { if (n.getBoundingClientRect().top < innerHeight * 0.6) now = name; }); if ((root.dataset.hour || "") !== now) root.dataset.hour = now; }
 
 /* ---------- theme, language, menu ---------- */
@@ -335,9 +357,29 @@ function setLang(next) {
   $("#cv").href = `/assets/cv-mustafa-onur-cakal-${lang}.pdf`;
   history.replaceState(history.state, "", (lang === "en" ? "/en/" : "/") + location.hash);
   $$("[data-split]").forEach(split);
-  splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); lab.refreshText(); setTheme(root.dataset.theme);
+  splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); lab.refreshText(); setMotion(!still); setBrief(brief); setTheme(root.dataset.theme);
 }
 $("#theme").onclick = toggleTheme;
+
+/** Stops every moving thing on the page. Starts from the system setting, and the choice is remembered. */
+function setMotion(on, save) {
+  still = !on; root.classList.toggle("still", still);
+  const b = $("#motion"); b.setAttribute("aria-label", still ? t("Hareketi başlat", "Start motion") : t("Hareketi durdur", "Stop motion")); b.title = b.getAttribute("aria-label");
+  if (still) { city.finishLights(); lab.stop(); refreshScenes(); $$("[data-split], [data-in], #cal").forEach((n) => n.classList.add("in")); }
+  if (save) store.set("motion", on ? "on" : "off");
+}
+$("#motion").onclick = () => setMotion(still, true);
+
+/** One card per project and nothing that takes time to read. */
+function setBrief(on, save) {
+  brief = on; root.classList.toggle("brief", on);
+  $$("[data-brief]").forEach((b) => { b.textContent = on ? t("Tam görünüm", "Full view") : t("Kısa görünüm", "Short view"); });
+  if (!save) return;
+  store.set("brief", on ? "1" : "");
+  $("#projeler").scrollIntoView({ behavior: "instant" });
+}
+$$("[data-brief]").forEach((b) => { b.onclick = () => { setBrief(!brief, true); $(".projects__top [data-brief]").focus({ preventScroll: true }); }; });
+$$("[data-street]").forEach((b) => { b.onclick = () => $("#street").scrollBy({ left: b.dataset.street * innerWidth * 0.6, behavior: still ? "auto" : "smooth" }); });
 $("#lang").onclick = () => setLang(lang === "tr" ? "en" : "tr");
 const menu = (open) => { root.classList.toggle("menu-open", open); $("#burger").setAttribute("aria-expanded", String(open)); };
 $("#burger").onclick = () => menu(!root.classList.contains("menu-open"));
@@ -345,7 +387,7 @@ $("#menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(fa
 addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
 
 /* ---------- boot ---------- */
-const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject, horn, celebrate: () => city.celebrate() });
+const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject, horn, celebrate: () => city.celebrate(), rain: () => { city.setWeather(city.weather === "rain" ? realSky === "rain" ? "" : realSky : "rain"); return city.weather === "rain"; } });
 $("#year").textContent = new Date().getFullYear();
 setLang(lang); city.snapTheme(); watch();
 if (still) city.finishLights();
@@ -354,11 +396,13 @@ sizePhoto();
 city.draw(0);
 requestAnimationFrame(frame);
 requestAnimationFrame(() => root.classList.add("ready"));
+pageState();
 // Projects are drawn by script, so a link like /#p-rich has to be followed again once they exist.
 const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
 if (linked) linked.scrollIntoView({ behavior: "instant" });
 
-function refresh(relight) { const weeks = calendar({ ...data, graph: {} }); city.setWeeks(weeks, relight); dawn.setWeeks(weeks, false); lab.setWeeks(weeks); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
+istanbulSky().then((sky) => { if (!sky) return; realSky = sky; city.setWeather(sky); renderLegend(); });
+function refresh(relight) { const weeks = calendar({ ...data, graph: {} }); city.setWeeks(weeks, relight); lab.setWeeks(weeks); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
 try {
   data = await loadSnapshot();
   refresh(true);

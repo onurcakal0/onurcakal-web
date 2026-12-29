@@ -1,6 +1,5 @@
 // Pixel Istanbul, drawn at low resolution and scaled up by CSS.
 // Each building on the near shore is one week. Each lit window is one commit.
-// The same city is used three times: "hero" (the opening), "lab" (time travel) and "dawn" (the ending).
 
 export const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
@@ -71,23 +70,23 @@ export function drawFerry(c, x, y, hull = "#c9d3dd") {
   FERRY.forEach((line, j) => [...line].forEach((ch, i) => { if (paint[ch]) { c.fillStyle = paint[ch]; c.fillRect(x + i, y + j, 1, 1); } }));
 }
 
-export function createCity(canvas, { mode = "hero", size = null } = {}) {
+export function createCity(canvas, { size = null } = {}) {
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0, px = 4, waterline = 0;
   let weeks = [], shown = [], unit = 6, left = 0;
   let progress = 0, theme = "night", light = 0, lightTarget = 0;
   let pal = null, bucket = "", sky, far, near, water, clouds = [], stars = [];
-  let glow = 0, party = mode === "hero" && isNewYear(), horn = -1e6, now = 0, ferryAt = null;
+  let glow = 0, weather = "", party = isNewYear(), horn = -1e6, now = 0, ferryAt = null;
   let lit = 0, before = 0; // lit: 0..1, the windows switch on from left to right
 
   function resize() {
     const box = size || canvas.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    px = Math.max(mode === "lab" ? 2 : 3, Math.round(box.width / 360));
+    px = Math.max(3, Math.round(box.width / 360));
     W = Math.ceil(box.width / px);
     H = Math.ceil(box.height / px);
     canvas.width = W; canvas.height = H;
-    waterline = Math.round(H * (mode === "dawn" ? 0.76 : 0.83));
+    waterline = Math.round(H * 0.83);
     stars = Array.from({ length: Math.round((W * H) / 700) }, (_, i) => ({
       x: Math.floor(hash(i, 1) * W), y: Math.floor(hash(i, 2) ** 1.4 * waterline * 0.75), s: hash(i, 3),
     }));
@@ -103,7 +102,7 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
   }
 
   function layout() {
-    const count = Math.min(weeks.length || 53, Math.floor(W / (mode === "lab" ? 3 : 6)));
+    const count = Math.min(weeks.length || 53, Math.floor(W / 6));
     shown = weeks.slice(-count);
     unit = Math.floor(W / count);
     left = Math.floor((W - unit * count) / 2);
@@ -111,7 +110,7 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     shown = shown.map((week, i) => {
       const floors = Math.ceil(week.count / cols);
       const height = week.count ? floors * 2 + 3 : 3 + Math.floor(hash(i, 9) * 5);
-      return { ...week, i, cols, x: left + i * unit, w: unit - (hash(i, 4) > 0.5 ? 1 : 0), h: Math.min(height, Math.round(H * (mode === "hero" ? 0.6 : 0.5))) };
+      return { ...week, i, cols, x: left + i * unit, w: unit - (hash(i, 4) > 0.5 ? 1 : 0), h: Math.min(height, Math.round(H * 0.6)) };
     });
   }
 
@@ -202,8 +201,9 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
       const y = waterline - b.h;
       c.fillStyle = css(pal.wall[b.i & 1]);
       c.fillRect(b.x, y, b.w, b.h);
-      c.fillStyle = css(pal.roof);
+      c.fillStyle = weather === "snow" ? "#e8f0f6" : css(pal.roof);
       c.fillRect(b.x, y, b.w, 1);
+      c.fillStyle = css(pal.roof);
       const kind = hash(b.i, 8);
       if (b.count > 14) { c.fillRect(b.x + (b.w >> 1), y - 5, 1, 5); c.fillRect(b.x + (b.w >> 1) - 1, y - 1, 3, 1); }
       else if (b.w > 4) {
@@ -249,19 +249,7 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
   const duskNow = () => Math.max(glow, smooth(0.12, 0.6, progress));
   const blendAll = (a, b, t) => { const out = {}; for (const k in a) out[k] = typeof a[k] === "number" ? a[k] + (b[k] - a[k]) * t : Array.isArray(a[k][0]) ? a[k].map((v, i) => mix(v, b[k][i], t)) : mix(a[k], b[k], t); return out; };
 
-  // The ending: night, then a red horizon, then morning.
-  function repaintDawn() {
-    const step = Math.round(progress * 32), key = `dawn${step}`;
-    if (key === bucket) return;
-    bucket = key;
-    const p = step / 32, [night, dusk, day] = [PALETTES.night, PALETTES.dusk, PALETTES.day].map((x) => blend(x, x, 0));
-    pal = p < 0.55 ? blendAll(night, dusk, p / 0.55) : blendAll(dusk, day, ((p - 0.55) / 0.45) * 0.34);
-    light = p > 0.55 ? 1 : 0;
-    paintSky(); paintFar(); paintNear(); paintWater(); clouds.forEach(paintCloud);
-  }
-
   function repaint() {
-    if (mode === "dawn") return repaintDawn();
     const dusk = duskNow();
     const key = `${Math.round(light * 16)}|${Math.round(dusk * 28)}`;
     if (key === bucket) return;
@@ -269,8 +257,6 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     pal = blendAll(blend(PALETTES.night, PALETTES.day, Math.round(light * 16) / 16), blend(PALETTES.dusk, PALETTES.dusk, 0), Math.round(dusk * 28) / 28);
     paintSky(); paintFar(); paintNear(); paintWater(); clouds.forEach(paintCloud);
   }
-
-  const sunX = () => Math.round(W * 0.74);
 
   // Quay, lamps, anglers and the Maiden's Tower: the shore in front of the houses.
   function drawShore(tick) {
@@ -290,7 +276,7 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
       ctx.fillStyle = css(pal.bridge); ctx.fillRect(x + 1, waterline - 2 - bob, 1, 1); ctx.fillRect(x + 2, waterline - 3 - bob, 1, 1); ctx.fillRect(x + 3, waterline - 3 - bob, 1, 4 + bob);
     }
     if (depth < 22) return;
-    const x = Math.round(W * (W < 200 ? 0.62 : mode === "dawn" ? 0.2 : 0.7)), y = waterline + Math.round(depth * 0.62);
+    const x = Math.round(W * (W < 200 ? 0.62 : 0.7)), y = waterline + Math.round(depth * 0.62);
     ctx.fillStyle = css(pal.wall[1]); ctx.fillRect(x - 9, y, 20, 2); ctx.fillRect(x - 7, y - 1, 16, 1);
     ctx.fillStyle = css(mix(pal.bridge, [238, 240, 232], day ? 0.75 : 0.45)); ctx.fillRect(x - 5, y - 5, 12, 4); ctx.fillRect(x - 1, y - 11, 4, 7);
     ctx.fillStyle = css(mix(pal.far, [150, 70, 60], 0.4)); ctx.fillRect(x - 6, y - 6, 5, 1); ctx.fillRect(x + 3, y - 6, 5, 1); ctx.fillRect(x - 2, y - 12, 6, 1); ctx.fillRect(x - 1, y - 13, 4, 1); ctx.fillRect(x, y - 14, 2, 1); ctx.fillRect(x + 1, y - 17, 1, 3);
@@ -310,6 +296,19 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     }
   }
 
+  function drawWeather(time) {
+    if (!weather) return;
+    const rain = weather === "rain", s = time / 1000;
+    ctx.fillStyle = rain ? "#bcd3ee" : "#ffffff";
+    for (let i = 0; i < W * (rain ? 0.6 : 0.45); i++) {
+      const speed = rain ? 130 + hash(i, 95) * 70 : 9 + hash(i, 95) * 9, y = (hash(i, 96) * H + s * speed) % H;
+      const x = (((hash(i, 97) * W + (rain ? -y * 0.22 : Math.sin(s * 0.8 + i) * 4)) % W) + W) % W;
+      ctx.globalAlpha = rain ? 0.4 : 0.85; ctx.fillRect(Math.floor(x), Math.floor(y), 1, rain ? 4 : 1);
+      if (rain && i % 4 === 0) { ctx.globalAlpha = 0.5; ctx.fillRect(Math.floor(hash(i, Math.floor(time / 160)) * W), waterline + 2 + Math.floor(hash(i, 98, Math.floor(time / 160)) * (H - waterline - 3)), 2, 1); }
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function drawGulls(time) {
     ctx.fillStyle = light > 0.5 ? "#ffffff" : "#c3cfde";
     const flap = Math.floor(time / 260);
@@ -322,8 +321,8 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
   }
 
   function drawDisk() {
-    const dawn = mode === "dawn", dusk = dawn ? 1 : duskNow(), r = Math.round(clamp(H / 220, 0.6, 1.2) * 13);
-    const cx = dawn ? sunX() : Math.round(W * (W < 200 ? 0.8 : 0.9)), cy = dawn ? Math.round(waterline + r - smooth(0.3, 1, progress) * H * 0.56) : Math.round(H * (W < 200 ? 0.15 : 0.32) + dusk * H * 0.36);
+    const dusk = duskNow(), r = Math.round(clamp(H / 220, 0.6, 1.2) * 13);
+    const cx = Math.round(W * (W < 200 ? 0.8 : 0.9)), cy = Math.round(H * (W < 200 ? 0.15 : 0.32) + dusk * H * 0.36);
     const cut = (1 - light) * (1 - dusk); // crescent at night, full disk otherwise
     ctx.fillStyle = css(pal.disk);
     for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
@@ -338,8 +337,8 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     if (!W) return;
     const step = Math.min(250, Math.max(0, time - before)) / 40; // frames at 25 fps since the last draw
     before = time; now = time;
-    if (mode !== "dawn") light += (lightTarget - light) * (1 - 0.88 ** step);
-    if (mode !== "dawn" && Math.abs(lightTarget - light) < 0.01) light = lightTarget;
+    light += (lightTarget - light) * (1 - 0.88 ** step);
+    if (Math.abs(lightTarget - light) < 0.01) light = lightTarget;
     lit = Math.min(1, lit + 0.016 * step);
     repaint();
     const tick = Math.floor(time / 220);
@@ -381,10 +380,9 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
       for (let i = 0; i < 4; i++) { const a = (time / 900 + i / 4 + kind) % 1; ctx.globalAlpha = 0.5 * (1 - a); ctx.fillRect(Math.round(b.x + b.w - 3 + a * 4 + Math.sin(a * 6)), Math.round(waterline - b.h - 3 - a * 9), 1 + (a > 0.5), 1); }
     });
     ctx.globalAlpha = 1;
-    const asleep = mode === "dawn" ? clamp((progress - 0.45) * 2.2) : 0; // lights go out as the sun comes up
     const lights = css(pal.lit), dim = css(mix(pal.lit, pal.wall[0], 0.45));
     shown.forEach((b) => {
-      if (!b.count || b.i / shown.length > lit * 1.15 || hash(b.i, 31) < asleep) return;
+      if (!b.count || b.i / shown.length > lit * 1.15) return;
       const rows = Math.floor((b.h - 3) / 2);
       for (let n = 0; n < b.count; n++) {
         const row = Math.floor(n / b.cols);
@@ -398,7 +396,7 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     const depth = H - waterline;
     ctx.fillStyle = lights;
     shown.forEach((b) => {
-      if (!b.count || b.i / shown.length > lit * 1.15 || hash(b.i, 31) < asleep) return;
+      if (!b.count || b.i / shown.length > lit * 1.15) return;
       const reach = Math.min(depth, 3 + b.h * 0.5);
       for (let y = 1; y < reach; y++) {
         if (hash(b.i, y, tick) > 0.42 * (1 - y / reach) + 0.06) continue;
@@ -408,26 +406,14 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     });
     ctx.globalAlpha = 1;
 
-    if (mode === "dawn" && progress > 0.4) { // the sun on the water
-      ctx.fillStyle = css(pal.disk);
-      for (let y = 1; y < depth; y++) { const half = 3 + y * 0.35; ctx.globalAlpha = 0.6 * smooth(0.4, 0.8, progress) * (1 - y / depth / 1.4); for (let k = 0; k < 2; k++) if (hash(y, k, tick >> 1) > 0.4) ctx.fillRect(Math.round(sunX() + (hash(y, k, tick >> 2) - 0.5) * half * 2) - 1, waterline + y, 3, 1); }
-      ctx.globalAlpha = 1;
-    }
     drawShore(tick);
 
     // fishing boat, then the ferry
     const boatY = waterline + Math.round(depth * 0.86) + ((tick >> 2) & 1), boatX = Math.round(W + 20 - ((time / 1000) * 2.4 + W * 0.5) % (W + 40));
     if (depth > 24) { ctx.fillStyle = "#b8574b"; ctx.fillRect(boatX, boatY, 9, 2); ctx.fillRect(boatX - 1, boatY - 1, 2, 1); ctx.fillStyle = css(pal.bridge); ctx.fillRect(boatX + 4, boatY - 5, 1, 5); ctx.fillStyle = "#e8eef0"; ctx.fillRect(boatX + 5, boatY - 3, 3, 3); }
-    const dock = Math.round(W * 0.46), fy = waterline + Math.round(depth * 0.3) - 8;
-    const fx = mode === "dawn" ? Math.round(-24 + (dock + 24) * smooth(0.05, 0.95, progress)) : Math.round(((time / 1000) * 5 + W * 0.18) % (W + 60)) - 30;
+    const fy = waterline + Math.round(depth * 0.3) - 8;
+    const fx = Math.round(((time / 1000) * 5 + W * 0.18) % (W + 60)) - 30;
     ferryAt = { x: fx, y: fy };
-    if (mode === "dawn") { // the pier it comes home to
-      ctx.fillStyle = "#6b4a35"; ctx.fillRect(dock + 20, fy + 6, 34, 2);
-      ctx.fillStyle = "#3d2a22"; for (let i = 0; i < 6; i++) ctx.fillRect(dock + 21 + i * 6, fy + 8, 1, 4);
-      ctx.fillStyle = "#e6dcc4"; ctx.fillRect(dock + 34, fy - 3, 16, 9); ctx.fillStyle = "#a8433a"; ctx.fillRect(dock + 32, fy - 5, 20, 2); ctx.fillRect(dock + 35, fy - 6, 14, 1);
-      ctx.fillStyle = "#33506b"; for (let i = 0; i < 3; i++) ctx.fillRect(dock + 36 + i * 5, fy - 1, 2, 4);
-      ["#c25b4e", "#d6bf74"].forEach((c, i) => { const x = dock + 24 + i * 4; ctx.fillStyle = c; ctx.fillRect(x, fy + 3, 2, 3); ctx.fillStyle = "#e0b48f"; ctx.fillRect(x, fy + 1, 2, 2); if (progress > 0.6 && ((tick >> 1) + i) & 1) ctx.fillRect(x + 2, fy, 1, 2); });
-    }
     ctx.fillStyle = css(mix(pal.cloud[0], pal.water[0], 0.3));
     for (let i = 0; i < 6; i++) { const a = (time / 2400 + i / 6) % 1; ctx.globalAlpha = 0.55 * (1 - a); ctx.fillRect(Math.round(fx + 8 - a * 15), Math.round(fy - 1 - a * 10), 2 + (a > 0.4), 1 + (a > 0.4)); }
     ctx.globalAlpha = 1;
@@ -435,7 +421,7 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
     ctx.fillStyle = "rgba(255,255,255,.35)";
     for (let i = 0; i < 9; i++) if (hash(i, tick) > 0.4) ctx.fillRect(fx - 2 - i * 2, fy + 9, 2, 1);
     drawGulls(time);
-    if (mode !== "hero") return;
+    drawWeather(time);
 
     // cloud bank closes over the city, then opens on the portrait
     const close = smooth(0.06, 0.34, progress) * (1 - smooth(0.42, 0.72, progress));
@@ -457,13 +443,13 @@ export function createCity(canvas, { mode = "hero", size = null } = {}) {
       glow = 0.9 * Math.max(near(rise), near(set));
     },
     celebrate(on = !party) { party = on; return party; },
+    setWeather(next) { weather = next; bucket = ""; },
+    get weather() { return weather; },
     blowHorn() { horn = now; },
     onFerry(clientX, clientY) {
       const box = canvas.getBoundingClientRect(), x = (clientX - box.left) / px, y = (clientY - box.top) / px;
       return !!ferryAt && x > ferryAt.x - 4 && x < ferryAt.x + 22 && y > ferryAt.y - 5 && y < ferryAt.y + 14;
     },
-    /** Time travel: weeks after `last` are still empty land. */
-    showUntil(all, last) { weeks = all.map((w, i) => (i <= last ? w : { ...w, count: 0 })); layout(); lit = 1; if (pal) paintNear(); },
     snapTheme() { light = lightTarget; bucket = ""; },
     setWeeks(next, relight = true) { weeks = next; if (relight) lit = 0; layout(); bucket = ""; },
     finishLights() { lit = 1; },

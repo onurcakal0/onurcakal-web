@@ -22,19 +22,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..700&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="/style.css?v=20261230c">
+<link rel="stylesheet" href="/style.css?v=20261230d">
 <script>
 (function (d) {
   d.classList.add("js");
   var s = null; try { s = localStorage.getItem("theme"); } catch (e) {}
+  var m = null; try { m = localStorage.getItem("motion"); if (localStorage.getItem("brief")) d.classList.add("brief"); } catch (e) {}
+  if (m ? m === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("still");
   d.dataset.theme = s || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 })(document.documentElement);
 </script>
-<script type="module" src="/js/main.js?v=20261230c"></script>
+<script type="module" src="/js/main.js?v=20261230d"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mustafa Onur Çakal","url":"https://onurcakal.com","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"Istanbul"},"alumniOf":"Doğuş Üniversitesi","sameAs":["https://github.com/onurcakal0","https://linkedin.com/in/onurcakal","https://instagram.com/onurcakal9"]}
 </script>
-<script type="application/json" id="tr">{"skip":"Ana içeriğe geç","navProjects":"Projeler","navWork":"İşlerim","navSkills":"Yetenekler","navApproach":"Yaklaşım","navContact":"İletişim","heroTitle":"Merhaba, ben Onur.","heroText":"Yazılım mühendisliği öğrencisiyim ve kendi ürünlerimi kuruyorum. Mimarisinden arayüzüne, yayınına kadar.","heroCta":"Projeleri gör","legend":"Her ışıklı pencere bir commit.","aboutTitle":"Kodun yanında ürünü de düşünüyorum.","aboutText":"Bir projeye görev gibi değil, büyüyecek bir iş gibi bakıyorum. HangiEasy'yi kurdum, OLTVIA'nın kurucu ortağıyım. İkisinde de mimariyi, markayı ve gelir modelini birlikte tasarlıyorum.","factSchool":"Okul","factSchoolV":"Doğuş Üniversitesi, Yazılım Mühendisliği","fact42":"Havuz","fact42V":"42 İstanbul, 2026","factPlace":"Şehir","factPlaceV":"İstanbul","statement":"Sadece kod yazmıyorum. İhtiyacı buluyor, mimariyi kuruyor, arayüzü çiziyor ve gece yarısından sonra yayına alıyorum.","projectsTitle":"Projeler","streetIntro":"Her dükkân bir proje. Birine gir.","workTitle":"İşlerim","workIntro":"Hazır şablonu al, kendin kur. Ya da siteni ben yapayım.","ghTitle":"Commit geçmişim, canlı","less":"Az","more":"Çok","hoursTitle":"Saatlere göre","logTitle":"Son commit'ler","labTitle":"Şehirde zaman yolculuğu","labText":"Çubuğu sola çek, şehir 53 hafta öncesine dönsün. Her hafta yeni bir bina yükselir.","labOwn":"Kendi şehrini gör","labGo":"Şehrimi kur","labSave":"Görseli indir","labBack":"Onur'un şehrine dön","labNote":"Yalnızca herkese açık katkıların github-contributions-api.jogruber.de üzerinden okunur.","tableTitle":"Tablo olarak gör","skillsTitle":"Ne kullanıyorum, nerede kullandım","wayTitle":"Bir projeye nasıl yaklaşıyorum","eduTitle":"Eğitim","edu1":"Doğuş Üniversitesi, Yazılım Mühendisliği","edu1s":"Lisans, devam ediyor","edu2":"42 İstanbul, Havuz","edu2s":"Yoğunlaştırılmış program, 2026","edu3":"C ve C++ Programlama","edu3s":"Udemy, ileri düzey","edu4":"HTML, CSS ve JavaScript","edu4s":"Udemy, ileri düzey","contactTitle":"Bir fikrin varsa konuşalım.","cvLink":"Özgeçmiş (PDF)","footSource":"Bu sitenin kaynak kodu","navLabel":"Ana menü","menuLabel":"Menü","cityLabel":"Piksel İstanbul gecesi. Her bina bir hafta, her ışıklı pencere bir commit.","photoLabel":"Onur, gün batımında Marmara kıyısında","filterLabel":"Repo filtresi","calLabel":"Son 53 haftanın commit takvimi","labWeek":"Hafta","termOut":"Terminal çıktısı","termIn":"Komut yaz","dawnLabel":"İstanbul'da gün doğuyor, vapur iskeleye yanaşıyor.","title":"Mustafa Onur Çakal | Yazılım Geliştirici ve Kurucu","description":"Mustafa Onur Çakal'ın portfolyosu: HangiEasy, OLTVIA ve otomasyon projeleri, canlı GitHub commit geçmişiyle."}</script>
+<script type="application/json" id="tr">{"skip":"Ana içeriğe geç","navProjects":"Projeler","navWork":"İşlerim","navSkills":"Yetenekler","navApproach":"Yaklaşım","navContact":"İletişim","heroTitle":"Merhaba, ben Onur.","heroText":"Yazılım mühendisliği öğrencisiyim ve kendi ürünlerimi kuruyorum. Mimarisinden arayüzüne, yayınına kadar.","heroCta":"Projeleri gör","legend":"Her ışıklı pencere bir commit.","aboutTitle":"Kodun yanında ürünü de düşünüyorum.","aboutText":"Bir projeye görev gibi değil, büyüyecek bir iş gibi bakıyorum. HangiEasy'yi kurdum, OLTVIA'nın kurucu ortağıyım. İkisinde de mimariyi, markayı ve gelir modelini birlikte tasarlıyorum.","factSchool":"Okul","factSchoolV":"Doğuş Üniversitesi, Yazılım Mühendisliği","fact42":"Havuz","fact42V":"42 İstanbul, 2026","factPlace":"Şehir","factPlaceV":"İstanbul","statement":"Sadece kod yazmıyorum. İhtiyacı buluyor, mimariyi kuruyor, arayüzü çiziyor ve gece yarısından sonra yayına alıyorum.","projectsTitle":"Projeler","streetIntro":"Her dükkân bir proje. Birine gir.","streetHint":"Çarşı yana kayar.","workTitle":"İşlerim","workIntro":"Hazır şablonu al, kendin kur. Ya da siteni ben yapayım.","ghTitle":"Commit geçmişim, canlı","less":"Az","more":"Çok","hoursTitle":"Saatlere göre","logTitle":"Son commit'ler","labTitle":"Mahallede zaman yolculuğu","labText":"Mahalleye yukarıdan bak. Her ada bir hafta, her ev bir commit. Sessiz haftalar park olur. Çubuğu sola çek, 53 hafta öncesine dön.","labOwn":"Kendi mahalleni gör","labGo":"Mahallemi kur","labSave":"Görseli indir","labBack":"Onur'un mahallesine dön","labNote":"Yalnızca herkese açık katkıların github-contributions-api.jogruber.de üzerinden okunur.","tableTitle":"Tablo olarak gör","skillsTitle":"Ne kullanıyorum, nerede kullandım","wayTitle":"Bir projeye nasıl yaklaşıyorum","eduTitle":"Eğitim","edu1":"Doğuş Üniversitesi, Yazılım Mühendisliği","edu1s":"Lisans, devam ediyor","edu2":"42 İstanbul, Havuz","edu2s":"Yoğunlaştırılmış program, 2026","edu3":"C ve C++ Programlama","edu3s":"Udemy, ileri düzey","edu4":"HTML, CSS ve JavaScript","edu4s":"Udemy, ileri düzey","contactTitle":"Bir fikrin varsa konuşalım.","cvLink":"Özgeçmiş (PDF)","footSource":"Bu sitenin kaynak kodu","footWeather":"Hava durumu: Open-Meteo","navLabel":"Ana menü","menuLabel":"Menü","cityLabel":"Piksel İstanbul gecesi. Her bina bir hafta, her ışıklı pencere bir commit.","photoLabel":"Onur, gün batımında Marmara kıyısında","streetLeft":"Çarşıda sola git","streetRight":"Çarşıda sağa git","filterLabel":"Repo filtresi","calLabel":"Son 53 haftanın commit takvimi","labWeek":"Hafta","termOut":"Terminal çıktısı","termIn":"Komut yaz","dawnLabel":"Sabahın ilk vapuru. Onur pencerenin önünde, yanında çay, simit ve dizüstü bilgisayar var. Dışarıda gün doğuyor.","title":"Mustafa Onur Çakal | Yazılım Geliştirici ve Kurucu","description":"Mustafa Onur Çakal'ın portfolyosu: HangiEasy, OLTVIA ve otomasyon projeleri, canlı GitHub commit geçmişiyle."}</script>
 </head>
 <body>
 <a class="skip" href="#ana-icerik" data-i18n="skip">Skip to content</a>
@@ -52,6 +54,7 @@
   <div class="nav__tools">
     <button type="button" id="lang" aria-label="Switch to English">EN</button>
     <button type="button" id="theme" aria-label="Gündüze geç"><svg viewBox="0 0 11 11" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path class="moon" d="M4 1h3v1H6v1H5v4h1v1h3v1H8v1H4V9H3V8H2V3h1V2h1z"/><path class="sun" d="M5 0h1v2H5zM5 9h1v2H5zM0 5h2v1H0zM9 5h2v1H9zM4 3h3v1h1v3H7v1H4V7H3V4h1zM1 1h1v1H1zM9 1h1v1H9zM1 9h1v1H1zM9 9h1v1H9z"/></svg></button>
+    <button type="button" id="motion" aria-label="Hareketi durdur"><svg viewBox="0 0 11 11" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path class="pause" d="M2 1h3v9H2zM6 1h3v9H6z"/><path class="play" d="M2 1h2v1h2v1h2v1h1v3H8v1H6v1H4v1H2z"/></svg></button>
     <button type="button" id="burger" aria-label="Menu" data-i18n-label="menuLabel" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 11 11" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 2h9v1H1zM1 5h9v1H1zM1 8h9v1H1z"/></svg></button>
   </div>
 </header>
@@ -64,7 +67,7 @@
       <div class="hero__intro" id="intro">
         <h1 data-i18n="heroTitle" data-split>Hi, I'm Onur.</h1>
         <p data-i18n="heroText">I'm a software engineering student building my own products, from architecture to interface to launch.</p>
-        <div class="hero__cta"><a class="btn btn--main" href="#projeler" data-i18n="heroCta">See projects</a><a class="btn btn--ghost" href="https://github.com/onurcakal0" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="hero__cta"><a class="btn btn--main" href="#projeler" data-i18n="heroCta">See projects</a><a class="btn btn--ghost" href="https://github.com/onurcakal0" target="_blank" rel="noopener noreferrer">GitHub</a><button type="button" class="btn btn--ghost" data-brief>Kısa görünüm</button></div>
       </div>
       <p class="hero__legend" id="legend"><span aria-hidden="true"></span><span id="legend-text" data-i18n="legend">Every lit window is a commit.</span></p>
       <div class="hero__about" id="about">
@@ -86,8 +89,9 @@
 
   <section class="projects wrap" id="projeler">
     <h2 class="title" data-i18n="projectsTitle" data-split>Projects</h2>
-    <p class="works__intro" data-i18n="streetIntro">Every shop is a project. Step into one.</p>
+    <div class="projects__top"><p class="works__intro" data-i18n="streetIntro">Every shop is a project. Step into one.</p><button type="button" class="btn btn--quiet" data-brief>Kısa görünüm</button></div>
     <div class="street" id="street"><div class="street__in"><canvas id="street-view" aria-hidden="true"></canvas><div class="street__signs" id="street-signs"></div></div></div>
+    <div class="street__nav"><button type="button" class="btn btn--quiet" data-street="-1" aria-label="Move left along the street" data-i18n-label="streetLeft">←</button><button type="button" class="btn btn--quiet" data-street="1" aria-label="Move right along the street" data-i18n-label="streetRight">→</button><span data-i18n="streetHint">The street scrolls sideways.</span></div>
     <div id="project-list"></div>
     <noscript><ul><li>HangiEasy: https://www.hangieasy.com</li><li>OLTVIA</li><li>Gate Academy: https://gateacademy.study</li><li>Hangi Hikaye</li><li>Komplike Futbol</li><li>Ev Kıraathanesi: https://www.hangieasy.com/kiraathane</li><li>Rich: https://github.com/onurcakal0/rich-personal-tracking-app</li></ul></noscript>
   </section>
@@ -95,6 +99,7 @@
   <section class="works wrap" id="islerim">
     <h2 class="title" data-i18n="workTitle" data-split>My work</h2>
     <p class="works__intro" data-i18n="workIntro">Buy a ready-made template, or have me build your site.</p>
+    <canvas class="scene scene--room" id="workshop" aria-hidden="true"></canvas>
     <div class="works__list" id="work-list"></div>
     <noscript><ul><li data-i18n="noTemplate">Barbershop website template, $12: https://onurcakal.gumroad.com/l/barbershop-template</li><li data-i18n="noSite">A website built for you, from 7,500 TL: https://bionluk.com/onurcakal0/markan-icin-modern-ve-profesyonel-web-sitesi-kodlayabilirim-899703</li></ul></noscript>
   </section>
@@ -114,13 +119,13 @@
         <div><h3 data-i18n="logTitle">Latest commits</h3><ol class="log" id="log"></ol></div>
       </div>
       <div class="lab" id="lab">
-        <h3 data-i18n="labTitle">Time travel through the city</h3>
-        <p class="gh__note" data-i18n="labText">Pull the slider left to take the city back 53 weeks. Each week adds a new building.</p>
+        <h3 data-i18n="labTitle">Time travel through the neighbourhood</h3>
+        <p class="gh__note" data-i18n="labText">The neighbourhood from above. Each block is a week, each house a commit. Quiet weeks become parks. Pull the slider left to go back 53 weeks.</p>
         <canvas role="img"></canvas>
-        <div class="lab__time"><button type="button" class="btn btn--main" data-play>Şehri kur</button><input type="range" min="0" max="52" value="52" aria-label="Week" data-i18n-label="labWeek"><output></output></div>
+        <div class="lab__time"><button type="button" class="btn btn--main" data-play>Mahalleyi kur</button><input type="range" min="0" max="52" value="52" aria-label="Week" data-i18n-label="labWeek"><output></output></div>
         <form class="lab__own">
-          <label for="gh-user" data-i18n="labOwn">See your own city</label>
-          <div><input id="gh-user" data-user type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="GitHub kullanıcı adın"><button class="btn btn--ghost" data-i18n="labGo">Build my city</button><button type="button" class="btn btn--ghost" data-save data-i18n="labSave" hidden>Download the picture</button><button type="button" class="btn btn--ghost" data-back data-i18n="labBack" hidden>Back to Onur's city</button></div>
+          <label for="gh-user" data-i18n="labOwn">See your own neighbourhood</label>
+          <div><input id="gh-user" data-user type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="GitHub kullanıcı adın"><button class="btn btn--ghost" data-i18n="labGo">Build mine</button><button type="button" class="btn btn--ghost" data-save data-i18n="labSave" hidden>Download the picture</button><button type="button" class="btn btn--ghost" data-back data-i18n="labBack" hidden>Back to Onur's neighbourhood</button></div>
           <p class="gh__note" data-i18n="labNote">Only your public contributions are read, through github-contributions-api.jogruber.de.</p>
           <p class="lab__say" role="status"></p>
         </form>
@@ -140,6 +145,8 @@
     <div class="way__side"><h2 class="title" data-i18n="wayTitle" data-split>How I approach a project</h2><canvas class="scene scene--ferry" id="ferry-line" aria-hidden="true"></canvas><p class="way__word" id="way-word" aria-hidden="true"></p></div>
     <ol class="way__steps" id="way-steps"></ol>
   </section>
+
+  <canvas class="scene scene--room" id="cluster" aria-hidden="true"></canvas>
 
   <section class="edu wrap" id="egitimlerim">
     <div>
@@ -168,10 +175,10 @@
       <a id="cv" href="/assets/cv-mustafa-onur-cakal-en.pdf" target="_blank" data-i18n="cvLink">CV (PDF)</a>
     </div>
   </section>
-  <canvas class="scene scene--dawn" id="dawn" role="img" aria-label="Dawn over Istanbul as the ferry reaches its pier." data-i18n-label="dawnLabel"></canvas>
+  <canvas class="scene scene--dawn" id="dawn" role="img" aria-label="The first ferry of the morning. Onur sits by the window with tea, a simit and a laptop while the sun comes up." data-i18n-label="dawnLabel"></canvas>
 </main>
 
-<footer class="foot wrap"><span>© <span id="year">2026</span> Mustafa Onur Çakal</span><a href="https://github.com/onurcakal0/onurcakal-web" target="_blank" rel="noopener noreferrer" data-i18n="footSource">Source code of this site</a></footer>
+<footer class="foot wrap"><span>© <span id="year">2026</span> Mustafa Onur Çakal</span><a href="https://github.com/onurcakal0/onurcakal-web" target="_blank" rel="noopener noreferrer" data-i18n="footSource">Source code of this site</a><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i18n="footWeather">Weather: Open-Meteo</a></footer>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
 </body>

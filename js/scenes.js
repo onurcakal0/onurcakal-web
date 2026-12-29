@@ -1,9 +1,9 @@
 // The strips of city between the sections: a shopping street, night rooftops and the ferry line.
-import { css, mix, clamp, hash, layer, gull, drawFerry, BAYER } from "./city.js?v=20261230c";
+import { css, mix, clamp, hash, layer, gull, drawFerry, BAYER } from "./city.js?v=20261230d";
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
-function sky(W, H, stops) {
+export function sky(W, H, stops) {
   const c = layer(W, H), g = c.getContext("2d"), n = 14, cols = stops.map(hex);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const v = Math.min(n, Math.floor((y / H) * (n - 1) + BAYER[(y & 3) * 4 + (x & 3)] / 16)) / n;
@@ -12,12 +12,12 @@ function sky(W, H, stops) {
   }
   return c;
 }
-function starsOn(c, W, H, tick, seed) {
+export function starsOn(c, W, H, tick, seed) {
   c.fillStyle = "#fff";
   for (let i = 0; i < W / 5; i++) { c.globalAlpha = (0.25 + 0.6 * hash(i, seed)) * (hash(i, tick >> 3) > 0.1 ? 1 : 0.3); c.fillRect(Math.floor(hash(i, seed + 1) * W), Math.floor(hash(i, seed + 2) * H), 1, 1); }
   c.globalAlpha = 1;
 }
-const bitmap = (c, rows, x, y, paint) => rows.forEach((row, j) => [...row].forEach((ch, i) => { if (paint[ch]) { c.fillStyle = paint[ch]; c.fillRect(x + i, y + j, 1, 1); } }));
+export const bitmap = (c, rows, x, y, paint) => rows.forEach((row, j) => [...row].forEach((ch, i) => { if (paint[ch]) { c.fillStyle = paint[ch]; c.fillRect(x + i, y + j, 1, 1); } }));
 
 /** One loop for every strip. Only strips on screen are drawn, at most 25 times a second. */
 const scenes = new Map();
@@ -29,13 +29,14 @@ export function addScene(canvas, scene) {
   inView.observe(canvas);
   new ResizeObserver(() => { s.resize(); s.dirty = true; s.draw(4000); }).observe(canvas);
 }
+export const refreshScenes = () => scenes.forEach((s) => { s.dirty = true; });
 export function drawScenes(now, still) {
   if (now - last < 40) return;
   last = now;
   scenes.forEach((s) => { if (s.on && (!still || s.dirty || s.moves)) { s.dirty = false; s.draw(still ? 4000 : now); } });
 }
 /** Low-resolution canvas whose pixels are as large as the city's. */
-function board(canvas, paint) {
+export function board(canvas, paint) {
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0, px = 3, back = null;
   return {
