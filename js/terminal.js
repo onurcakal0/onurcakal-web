@@ -1,5 +1,5 @@
-import { PROJECTS } from "./projects.js?v=20261226b";
-import { perRepo, calendar } from "./github.js";
+import { PROJECTS } from "./projects.js?v=20261230";
+import { perRepo, calendar } from "./github.js?v=20261230";
 
 // ctx: { lang(), data(), setLang(), toggleTheme(), openProject() }
 export function createTerminal(root, ctx) {
@@ -28,7 +28,7 @@ export function createTerminal(root, ctx) {
     help: () => [
       ["whoami", t("kısaca ben", "about me")], ["ls", t("projeler", "projects")], ["cat <proje>", t("proje özeti", "project summary")],
       ["open <proje>", t("projeye git", "go to the project")], ["git log", t("son commit'ler", "latest commits")], ["git stats", t("commit özeti", "commit summary")],
-      ["contact", t("iletişim", "contact links")], ["theme", t("gece / gündüz", "night / day")], ["lang", t("switch to English", "Türkçeye geç")], ["clear", t("ekranı temizle", "clear the screen")],
+      ["contact", t("iletişim", "contact links")], ["cv", t("özgeçmiş, PDF", "my CV, PDF")], ["theme", t("gece / gündüz", "night / day")], ["lang", t("switch to English", "Türkçeye geç")], ["clear", t("ekranı temizle", "clear the screen")],
     ].forEach(([a, b]) => print(`${pad(a, 15)}${b}`)),
     whoami: () => print(t("Mustafa Onur Çakal. Doğuş Üniversitesi Yazılım Mühendisliği öğrencisi, HangiEasy'nin kurucusu, OLTVIA'nın kurucu ortağı. İstanbul.", "Mustafa Onur Çakal. Software Engineering student at Doğuş University, founder of HangiEasy, co-founder of OLTVIA. Istanbul.")),
     ls: () => PROJECTS.forEach((p) => print(`${pad(p.id, 15)}${p.spec ? [p.spec[0][1]].flat()[ctx.lang() === "en" ? 1 : 0] || p.spec[0][1] : t(...p.state)}`)),
@@ -51,6 +51,7 @@ export function createTerminal(root, ctx) {
       print("git log | git stats", "err");
     },
     contact: () => [["LinkedIn", "https://linkedin.com/in/onurcakal"], ["GitHub", "https://github.com/onurcakal0"], ["Instagram", "https://instagram.com/onurcakal9"]].forEach((l) => printLink(...l)),
+    cv: () => printLink(t("Özgeçmiş (PDF)", "CV (PDF)"), `/assets/cv-mustafa-onur-cakal-${ctx.lang()}.pdf`),
     theme: () => { ctx.toggleTheme(); print("ok", "dim"); },
     lang: () => { ctx.setLang(ctx.lang() === "tr" ? "en" : "tr"); print("ok", "dim"); },
     clear: () => out.replaceChildren(),

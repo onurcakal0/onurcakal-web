@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunucu olmadan iki cihazı eşitlemek | Mustafa Onur Çakal</title>
+<meta name="description" content="Rich'in Mac ve iPhone uygulamaları sunucu olmadan nasıl aynı kalıyor: hücreler, zaman damgaları, onaylı teslim ve sınırları.">
+<meta name="theme-color" content="#0b151c">
+<link rel="canonical" href="https://onurcakal.com/yazi/rich-esitleme.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://onurcakal.com/yazi/rich-esitleme.html">
+<meta property="og:title" content="Sunucu olmadan iki cihazı eşitlemek">
+<meta property="og:description" content="Rich'in Mac ve iPhone uygulamaları sunucu olmadan nasıl aynı kalıyor.">
+<meta property="og:image" content="https://onurcakal.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261230">
+<script>
+(function (d) {
+  var s = null; try { s = localStorage.getItem("theme"); } catch (e) {}
+  d.dataset.theme = s || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+})(document.documentElement);
+</script>
+</head>
+<body>
+<header class="post__nav wrap"><a class="nav__name" href="/">Onur Çakal</a><a class="proj__link" href="/#p-rich">Projeye dön</a></header>
+
+<main class="post wrap">
+  <h1>Sunucu olmadan iki cihazı eşitlemek</h1>
+  <p class="post__lead">Rich'i hem Mac'te hem iPhone'da kullanıyorum. Telefonda işaretlediğim iş Mac'te de işaretlensin istedim, ama verilerim bir sunucuya gitmesin. Bu yazı bunu nasıl kurduğumu ve nerede yetersiz kaldığını anlatıyor.</p>
+
+  <h2>Sorun dosyayı kopyalamak değil</h2>
+  <p>İlk akla gelen yol, bütün kaydı karşıya gönderip eskisinin üstüne yazmak. Telefon çevrimdışıyken bir alışkanlığı işaretlediğini, aynı sırada Mac'te bir proje notu eklediğini düşün. Hangi dosya son yazılırsa diğerindeki değişiklik kaybolur. İkisi de doğruydu, biri silindi.</p>
+
+  <h2>Kaydı küçük hücrelere bölmek</h2>
+  <p>Çözüm, durumu tek dosya gibi değil, küçük hücreler gibi görmek. Her hücrenin bir yolu, bir değeri ve en son ne zaman değiştiği var. Bir alışkanlığın adı ayrı hücre, o alışkanlığın bugünkü işareti ayrı hücre.</p>
+  <div class="post__table"><table>
+    <thead><tr><th>Hücre</th><th>Telefonda</th><th>Mac'te</th><th>Sonuç</th></tr></thead>
+    <tbody>
+      <tr><td><code>habits/su/log/30 Aralık</code></td><td>21:04, yapıldı</td><td>yok</td><td>telefondaki</td></tr>
+      <tr><td><code>pitems/42</code></td><td>20:10, eski not</td><td>21:06, yeni not</td><td>Mac'teki</td></tr>
+      <tr><td><code>tasks/7</code></td><td>19:30, görev</td><td>20:55, silindi</td><td>silinir</td></tr>
+    </tbody>
+  </table></div>
+  <p>Birleştirme kuralı tek cümle: gelen hücre bendekinden yeniyse al. Değişiklikler farklı hücrelerdeyse ikisi de yaşar.</p>
+<pre><code>if (at &gt; (meta.stamps[p] ?? 0)) {
+  meta.stamps[p] = at
+  take.push([p, v])
+}</code></pre>
+  <p>Silme de bir değişiklik: hücrenin değeri <code>null</code> olur ama damgası kalır. Damga da silinseydi öteki cihaz kaydı yeni sanıp geri getirirdi. Kod: <a href="https://github.com/onurcakal0/rich-personal-tracking-app/blob/d26f7b945c52bc4e9660168358c7774c9f6c63e7/src/lib/cells.ts" target="_blank" rel="noopener noreferrer">cells.ts</a>.</p>
+
+  <h2>"Gönderdim" ile "aldı" aynı şey değil</h2>
+  <p>Her cihaz, ötekinin henüz onaylamadığı hücrelerin listesini tutar. Mac cevabını yollayınca listeyi hemen boşaltmaz, çünkü bağlantı tam o anda kopmuş olabilir. Telefon bir sonraki isteğinde aldığı cevabın numarasını söyler, liste ancak o zaman boşalır. O arada aynı hücre yeniden değiştiyse listede kalır.</p>
+  <p>Anında eşitleme için telefon Mac'e açık bir soru bırakır: "Yeni bir şey var mı?" Mac bir değişiklik olunca hemen, olmazsa 25 saniye sonra cevap verir. Kod: <a href="https://github.com/onurcakal0/rich-personal-tracking-app/blob/d26f7b945c52bc4e9660168358c7774c9f6c63e7/src/sync.ts" target="_blank" rel="noopener noreferrer">sync.ts</a>.</p>
+
+  <h2>Aynı Wi-Fi'daki herkes bağlanamasın</h2>
+  <p>Cihazlar birbirini Bonjour ile bulur. Eşleştirme sırasında Mac 256 bitlik rastgele bir anahtar üretip QR kodda gösterir. Bağlantı TLS üzerinden kurulur ve iki tarafın da bu anahtarı bilmesi gerekir. Anahtarı bilmeyen biri aynı ağda olsa da okuyamaz ve katılamaz. Kod: <a href="https://github.com/onurcakal0/rich-personal-tracking-app/blob/d26f7b945c52bc4e9660168358c7774c9f6c63e7/native/sync.swift" target="_blank" rel="noopener noreferrer">sync.swift</a>.</p>
+
+  <h2>Bir sürüm, saklayamadığını onayladı</h2>
+  <p>Günlük görevleri eklediğimde eski bir sürüm, tanımadığı bu hücreleri kaydedemediği hâlde "aldım" diyordu. Damgalar eşit göründüğü için eksik veri bir daha gönderilmiyordu. Çözüm, güncellenen uygulamanın bu damgaları unutup her şeyi bir kez baştan karşılaştırması oldu. Onay, "ulaştı" değil "sakladım" demek olmalı.</p>
+
+  <h2>Nerede yetersiz</h2>
+  <ul>
+    <li><strong>Saate güveniyor.</strong> Bir cihazın saati ileriyse onun değişikliği haksız yere kazanır.</li>
+    <li><strong>Aynı hücrede tek kazanan var.</strong> Aynı görevi iki cihazda birden düzenlersen son yazılan kalır, metinler birleşmez.</li>
+    <li><strong>Aynı ağda olmak gerekiyor.</strong> Evden uzaktayken değişiklikler bekler, iki cihaz yeniden buluşunca eşitlenir.</li>
+  </ul>
+  <p>Tek kişinin iki cihazı için bu sınırlar kabul edilebilir. Birden çok kişi aynı kaydı düzenleseydi bu tasarım yetmezdi.</p>
+</main>
+
+<footer class="foot wrap"><span>Mustafa Onur Çakal</span><a href="https://github.com/onurcakal0/rich-personal-tracking-app" target="_blank" rel="noopener noreferrer">Rich'in kaynak kodu</a></footer>
+</body>
+</html>

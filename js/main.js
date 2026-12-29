@@ -1,8 +1,9 @@
+import { EN } from "./en.js";
 import { createCity } from "./city.js";
-import { PROJECTS } from "./projects.js?v=20261226b";
-import { WORKS } from "./works.js";
-import { createTerminal } from "./terminal.js";
-import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js";
+import { PROJECTS } from "./projects.js?v=20261230";
+import { WORKS } from "./works.js?v=20261230";
+import { createTerminal } from "./terminal.js?v=20261230";
+import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=20261230";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,23 +15,11 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
 /* ---------- language ---------- */
-const EN = {
-  skip: "Skip to content", navLabel: "Main menu", navProjects: "Projects", navWork: "My work", navSkills: "Skills", navApproach: "Approach", navContact: "Contact",
-  cityLabel: "Pixel Istanbul at night. Each building is a week, each lit window is a commit.", photoLabel: "Onur on the Marmara shore at sunset",
-  heroTitle: "Hi, I'm Onur.", heroText: "I'm a software engineering student building my own products, from architecture to interface to launch.", heroCta: "See projects", legend: "Every lit window is a commit.",
-  aboutTitle: "I think about the product as well as the code.", aboutText: "I treat a project as a business that will grow, not as a task. I founded HangiEasy and co-founded OLTVIA. In both I design the architecture, the brand and the revenue model together.",
-  factSchool: "School", factSchoolV: "Doğuş University, Software Engineering", fact42: "Piscine", factPlace: "City", factPlaceV: "Istanbul",
-  statement: "I don't only write code. I find the need, build the architecture, draw the interface and ship it after midnight.",
-  workTitle: "My work", workIntro: "Buy a ready-made template, or have me build your site.",
-  projectsTitle: "Projects", ghTitle: "My commit history, live", filterLabel: "Filter by repository", calLabel: "Commit calendar for the last 53 weeks", less: "Less", more: "More",
-  hoursTitle: "By hour", logTitle: "Latest commits", tableTitle: "View as a table", skillsTitle: "What I use, and where I used it", wayTitle: "How I approach a project",
-  eduTitle: "Education", edu1: "Doğuş University, Software Engineering", edu1s: "Bachelor's, in progress", edu2: "42 Istanbul, Piscine", edu2s: "Intensive program, 2026", edu3: "C and C++ Programming", edu3s: "Udemy, advanced", edu4: "HTML, CSS and JavaScript", edu4s: "Udemy, advanced",
-  termOut: "Terminal output", termIn: "Type a command", contactTitle: "Have an idea? Let's talk.", footSource: "Source code of this site",
-};
-const TR = {};
+const TR = { title: document.title, description: $('meta[name="description"]').content };
 $$("[data-i18n]").forEach((n) => { TR[n.dataset.i18n] = n.textContent; });
 $$("[data-i18n-label]").forEach((n) => { TR[n.dataset.i18nLabel] = n.getAttribute("aria-label"); });
-let lang = new URLSearchParams(location.search).get("lang") || store.get("lang") || "tr";
+if ($("#tr")) Object.assign(TR, JSON.parse($("#tr").textContent)); // /en/ carries the Turkish text
+let lang = location.pathname.startsWith("/en") ? "en" : new URLSearchParams(location.search).get("lang") || store.get("lang") || "tr";
 if (lang !== "en") lang = "tr";
 const t = (tr, en) => (lang === "tr" ? tr : en);
 const pick = (v) => (Array.isArray(v) ? v[lang === "tr" ? 0 : 1] : v);
@@ -80,7 +69,11 @@ const langBar = (repo) => {
 const outLink = (label, href, cls = "") => el("a", { textContent: label, href, target: "_blank", rel: "noopener noreferrer", className: cls });
 
 const block = (title, items, ordered) => {
-  const list = el(ordered ? "ol" : "ul", { className: `cells${ordered ? " cells--steps" : ""}` }, ...items.map(([a, b]) => el("li", {}, el("h5", { textContent: pick(a) }), el("p", { textContent: pick(b) }))));
+  const list = el(ordered ? "ol" : "ul", { className: `cells${ordered ? " cells--steps" : ""}` }, ...items.map(([a, b, code]) => {
+    const li = el("li", {}, el("h5", { textContent: pick(a) }), el("p", { textContent: pick(b) }));
+    if (code) { const link = outLink(t("Kodu gör", "See the code"), code, "proj__link cells__code"); link.setAttribute("aria-label", `${link.textContent}: ${pick(a)}`); li.append(link); }
+    return li;
+  }));
   return el("section", { className: "proj__block" }, el("h4", { textContent: pick(title) }), list);
 };
 function renderProjects() {
@@ -206,7 +199,7 @@ function setWord(i, force) { if (i === word && !force) return; word = i; const s
 /* ---------- hero ---------- */
 const city = createCity($("#city")), hero = $(".hero"), stage = $("#stage"), photo = $("#photo"), pctx = photo.getContext("2d");
 const portrait = new Image(), small = document.createElement("canvas");
-portrait.src = "profile.jpg";
+portrait.src = "/profile.jpg";
 let photoKey = "";
 function sizePhoto() { const b = photo.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); photo.width = Math.round(photo.clientWidth * d) || 1; photo.height = Math.round(photo.clientHeight * d) || 1; photoKey = ""; return b; }
 const noise = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -301,7 +294,10 @@ function setLang(next) {
   $$("[data-i18n-label]").forEach((n) => { if (dict[n.dataset.i18nLabel]) n.setAttribute("aria-label", dict[n.dataset.i18nLabel]); });
   $("#lang").textContent = lang === "tr" ? "EN" : "TR";
   $("#lang").setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçeye geç");
-  document.title = t("Mustafa Onur Çakal | Yazılım Geliştirici ve Kurucu", "Mustafa Onur Çakal | Software Developer and Founder");
+  document.title = dict.title;
+  $('meta[name="description"]').content = dict.description;
+  $("#cv").href = `/assets/cv-mustafa-onur-cakal-${lang}.pdf`;
+  history.replaceState(history.state, "", (lang === "en" ? "/en/" : "/") + location.hash);
   $$("[data-split]").forEach(split);
   splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); setTheme(root.dataset.theme);
 }
@@ -322,6 +318,9 @@ sizePhoto();
 city.draw(0);
 requestAnimationFrame(frame);
 requestAnimationFrame(() => root.classList.add("ready"));
+// Projects are drawn by script, so a link like /#p-rich has to be followed again once they exist.
+const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (linked) linked.scrollIntoView({ behavior: "instant" });
 
 function refresh(relight) { city.setWeeks(calendar({ ...data, graph: {} }), relight); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
 try {

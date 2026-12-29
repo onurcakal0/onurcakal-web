@@ -17,7 +17,7 @@ async function json(url) {
 }
 
 export async function loadSnapshot() {
-  const raw = await json("data/github.json");
+  const raw = await json("/data/github.json");
   return {
     generatedAt: raw.generatedAt,
     repos: raw.repos,

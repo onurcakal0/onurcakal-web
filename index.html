@@ -7,17 +7,21 @@
 <meta name="description" content="Mustafa Onur Çakal'ın portfolyosu: HangiEasy, OLTVIA ve otomasyon projeleri, canlı GitHub commit geçmişiyle.">
 <meta name="theme-color" content="#0b151c">
 <link rel="canonical" href="https://onurcakal.com/">
+<link rel="alternate" hreflang="tr" href="https://onurcakal.com/">
+<link rel="alternate" hreflang="en" href="https://onurcakal.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://onurcakal.com/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://onurcakal.com/">
 <meta property="og:title" content="Mustafa Onur Çakal">
 <meta property="og:description" content="Her ışıklı pencere bir commit. Yazılım geliştirici ve kurucu, İstanbul.">
 <meta property="og:image" content="https://onurcakal.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..700&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261226">
+<link rel="stylesheet" href="/style.css?v=20261230">
 <script>
 (function (d) {
   d.classList.add("js");
@@ -25,7 +29,7 @@
   d.dataset.theme = s || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 })(document.documentElement);
 </script>
-<script type="module" src="js/main.js?v=20261226b"></script>
+<script type="module" src="/js/main.js?v=20261230"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mustafa Onur Çakal","url":"https://onurcakal.com","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"Istanbul"},"alumniOf":"Doğuş Üniversitesi","sameAs":["https://github.com/onurcakal0","https://linkedin.com/in/onurcakal","https://instagram.com/onurcakal9"]}
 </script>
@@ -46,7 +50,7 @@
   <div class="nav__tools">
     <button type="button" id="lang" aria-label="Switch to English">EN</button>
     <button type="button" id="theme" aria-label="Gündüze geç"><svg viewBox="0 0 11 11" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path class="moon" d="M4 1h3v1H6v1H5v4h1v1h3v1H8v1H4V9H3V8H2V3h1V2h1z"/><path class="sun" d="M5 0h1v2H5zM5 9h1v2H5zM0 5h2v1H0zM9 5h2v1H9zM4 3h3v1h1v3H7v1H4V7H3V4h1zM1 1h1v1H1zM9 1h1v1H9zM1 9h1v1H1zM9 9h1v1H9z"/></svg></button>
-    <button type="button" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 11 11" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 2h9v1H1zM1 5h9v1H1zM1 8h9v1H1z"/></svg></button>
+    <button type="button" id="burger" aria-label="Menü" data-i18n-label="menuLabel" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 11 11" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 2h9v1H1zM1 5h9v1H1zM1 8h9v1H1z"/></svg></button>
   </div>
 </header>
 
@@ -67,7 +71,7 @@
           <p data-i18n="aboutText">Bir projeye görev gibi değil, büyüyecek bir iş gibi bakıyorum. HangiEasy'yi kurdum, OLTVIA'nın kurucu ortağıyım. İkisinde de mimariyi, markayı ve gelir modelini birlikte tasarlıyorum.</p>
           <dl>
             <div><dt data-i18n="factSchool">Okul</dt><dd data-i18n="factSchoolV">Doğuş Üniversitesi, Yazılım Mühendisliği</dd></div>
-            <div><dt data-i18n="fact42">Havuz</dt><dd>42 İstanbul, 2026</dd></div>
+            <div><dt data-i18n="fact42">Havuz</dt><dd data-i18n="fact42V">42 İstanbul, 2026</dd></div>
             <div><dt data-i18n="factPlace">Şehir</dt><dd data-i18n="factPlaceV">İstanbul</dd></div>
           </dl>
         </div>
@@ -81,14 +85,14 @@
   <section class="projects wrap" id="projeler">
     <h2 class="title" data-i18n="projectsTitle" data-split>Projeler</h2>
     <div id="project-list"></div>
-    <noscript><ul><li>HangiEasy: https://www.hangieasy.com</li><li>OLTVIA</li><li>Gate Academy: https://gateacademy.study</li><li>Hangi Hikaye</li><li>Komplike Futbol</li><li>Ev Kıraathanesi: https://github.com/onurcakal0/evkiraathanesi</li></ul></noscript>
+    <noscript><ul><li>HangiEasy: https://www.hangieasy.com</li><li>OLTVIA</li><li>Gate Academy: https://gateacademy.study</li><li>Hangi Hikaye</li><li>Komplike Futbol</li><li>Ev Kıraathanesi: https://www.hangieasy.com/kiraathane</li><li>Rich: https://github.com/onurcakal0/rich-personal-tracking-app</li></ul></noscript>
   </section>
 
   <section class="works wrap" id="islerim">
     <h2 class="title" data-i18n="workTitle" data-split>İşlerim</h2>
     <p class="works__intro" data-i18n="workIntro">Hazır şablonu al, kendin kur. Ya da siteni ben yapayım.</p>
     <div class="works__list" id="work-list"></div>
-    <noscript><ul><li>Berber sitesi şablonu, 12 $: https://onurcakal.gumroad.com/l/barbershop-template</li><li>Sana özel web sitesi, 7.500 TL'den: https://bionluk.com/onurcakal0/markan-icin-modern-ve-profesyonel-web-sitesi-kodlayabilirim-899703</li></ul></noscript>
+    <noscript><ul><li data-i18n="noTemplate">Berber sitesi şablonu, 12 $: https://onurcakal.gumroad.com/l/barbershop-template</li><li data-i18n="noSite">Sana özel web sitesi, 7.500 TL'den: https://bionluk.com/onurcakal0/markan-icin-modern-ve-profesyonel-web-sitesi-kodlayabilirim-899703</li></ul></noscript>
   </section>
 
   <section class="gh" id="github" aria-labelledby="gh-title">
@@ -142,6 +146,7 @@
       <a href="https://linkedin.com/in/onurcakal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/onurcakal0" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://instagram.com/onurcakal9" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a id="cv" href="/assets/cv-mustafa-onur-cakal-tr.pdf" target="_blank" data-i18n="cvLink">Özgeçmiş (PDF)</a>
     </div>
   </section>
 </main>

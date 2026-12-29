@@ -123,6 +123,7 @@ h1 { font: 600 clamp(4.2rem, 13.2vw, 13rem)/.8 var(--display); letter-spacing: -
 .cells--steps li::before { content: counter(step); position: absolute; left: 0; top: 12px; font: 600 2rem/1 var(--display); color: var(--accent); }
 .cells h5 { margin: 0; font-size: 1.06rem; font-weight: 600; }
 .cells p { color: var(--soft); font-size: 1rem; line-height: 1.5; margin-top: 2px; max-width: 46ch; }
+.cells__code { display: inline-block; font-size: .95rem; font-weight: 500; }
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 40px; }
 .shots img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; }
 .shots--one { grid-template-columns: minmax(0, 420px); }
@@ -244,6 +245,23 @@ h1 { font: 600 clamp(4.2rem, 13.2vw, 13rem)/.8 var(--display); letter-spacing: -
 .contact__links { display: flex; flex-wrap: wrap; gap: 6px clamp(24px, 4vw, 60px); margin-top: 44px; }
 .contact__links a { font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2.2rem); letter-spacing: -.02em; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: var(--accent); padding: 6px 0; }
 .contact__links a:hover { color: var(--accent); }
+
+/* article */
+.post__nav { display: flex; align-items: center; padding-block: 22px; }
+.post { padding-block: clamp(40px, 9vh, 100px) clamp(70px, 12vh, 130px); }
+.post h1 { font: 600 clamp(2.4rem, 6vw, 4.8rem)/1.02 var(--text); letter-spacing: -.035em; max-width: 16ch; text-wrap: balance; }
+.post h2 { font-weight: 600; font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.2; letter-spacing: -.02em; margin-top: 56px; }
+.post p, .post ul { max-width: 66ch; margin-top: 16px; text-wrap: pretty; }
+.post .post__lead { font-size: 1.3rem; line-height: 1.5; margin-top: 28px; max-width: 56ch; }
+.post li { padding: 12px 0; border-top: 1px solid var(--line); }
+.post p a { text-underline-offset: 4px; text-decoration-color: var(--accent); }
+.post code { font: .92em var(--mono); }
+.post pre { max-width: 66ch; margin: 24px 0 0; padding: 20px 22px; background: var(--deep); color: #e4edef; overflow-x: auto; font-size: .95rem; line-height: 1.55; }
+.post__table { max-width: 860px; overflow-x: auto; margin-top: 24px; }
+.post table { width: 100%; border-collapse: collapse; text-align: left; }
+.post th, .post td { padding: 11px 20px 11px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.post th { color: var(--soft); font-weight: 500; }
+
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 26px; color: var(--soft); }
 
 .tip { position: fixed; z-index: 70; left: 0; top: 0; pointer-events: none; --s: 2px; background: #fff; color: #0d1b24; padding: 6px 12px; font-size: .92rem; font-weight: 500; white-space: nowrap; }
