@@ -1,0 +1,17 @@
+name: Pencere yak / Light a window
+description: Piksel İstanbul'da bir pencere yak. / Light a window in the pixel city.
+title: "Pencere"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Notun ve GitHub kullanıcı adın onaylanınca onurcakal.com/sehir adresinde herkese görünür.
+        Your note and GitHub username will be public at onurcakal.com/sehir once approved.
+  - type: input
+    id: note
+    attributes:
+      label: Not / Note
+      description: En fazla 140 karakter. / Up to 140 characters.
+      placeholder: Selam, buradan geçtim.
+    validations:
+      required: true

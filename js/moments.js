@@ -1,7 +1,7 @@
 // Small things to try inside a project card. Each function returns one element.
-const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const button = (text, onclick, className = "btn btn--quiet") => el("button", { type: "button", textContent: text, onclick, className });
-const frame = (title, note, ...kids) => el("section", { className: "try" }, el("h4", { textContent: title }), el("p", { className: "try__note", textContent: note }), ...kids);
+export const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+export const button = (text, onclick, className = "btn btn--quiet") => el("button", { type: "button", textContent: text, onclick, className });
+export const frame = (title, note, ...kids) => el("section", { className: "try" }, el("h4", { textContent: title }), el("p", { className: "try__note", textContent: note }), ...kids);
 
 /* HangiEasy: one question at a time */
 const QUESTIONS = [

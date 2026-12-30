@@ -1,7 +1,7 @@
-import { PROJECTS } from "./projects.js?v=20261230d";
-import { perRepo, calendar } from "./github.js?v=20261230";
+import { PROJECTS } from "./projects.js?v=20261231";
+import { perRepo, calendar } from "./github.js?v=20261231";
 
-// ctx: { lang(), data(), setLang(), toggleTheme(), openProject(), horn(), celebrate(), rain() }
+// ctx: { lang(), data(), setLang(), toggleTheme(), openProject(), horn(), celebrate(), rain(), tonight(name) }
 export function createTerminal(root, ctx) {
   const out = root.querySelector("[data-out]"), form = root.querySelector("form"), input = root.querySelector("input");
   const past = [];
@@ -28,7 +28,7 @@ export function createTerminal(root, ctx) {
     help: () => [
       ["whoami", t("kısaca ben", "about me")], ["ls", t("projeler", "projects")], ["cat <proje>", t("proje özeti", "project summary")],
       ["open <proje>", t("projeye git", "go to the project")], ["git log", t("son commit'ler", "latest commits")], ["git stats", t("commit özeti", "commit summary")],
-      ["contact", t("iletişim", "contact links")], ["cv", t("özgeçmiş, PDF", "my CV, PDF")], ["theme", t("gece / gündüz", "night / day")], ["lang", t("switch to English", "Türkçeye geç")], ["vapur", t("düdük çal", "sound the ferry horn")], ["kutla", t("havai fişek", "fireworks")], ["yagmur", t("yağmuru aç / kapat", "rain on / off")], ["clear", t("ekranı temizle", "clear the screen")],
+      ["contact", t("iletişim", "contact links")], ["cv", t("özgeçmiş, PDF", "my CV, PDF")], ["theme", t("gece / gündüz", "night / day")], ["lang", t("switch to English", "Türkçeye geç")], ["vapur", t("düdük çal", "sound the ferry horn")], ["kutla", t("havai fişek", "fireworks")], ["gece <olay>", t("sis, dolunay, 42", "sis = fog, dolunay = full moon, 42")], ["sehir", t("şehre in", "walk the city")], ["yagmur", t("yağmuru aç / kapat", "rain on / off")], ["clear", t("ekranı temizle", "clear the screen")],
     ].forEach(([a, b]) => print(`${pad(a, 15)}${b}`)),
     whoami: () => print(t("Mustafa Onur Çakal. Doğuş Üniversitesi Yazılım Mühendisliği öğrencisi, HangiEasy'nin kurucusu, OLTVIA'nın kurucu ortağı. İstanbul.", "Mustafa Onur Çakal. Software Engineering student at Doğuş University, founder of HangiEasy, co-founder of OLTVIA. Istanbul.")),
     ls: () => PROJECTS.forEach((p) => print(`${pad(p.id, 15)}${p.spec ? [p.spec[0][1]].flat()[ctx.lang() === "en" ? 1 : 0] || p.spec[0][1] : t(...p.state)}`)),
@@ -57,6 +57,8 @@ export function createTerminal(root, ctx) {
     vapur: () => { ctx.horn(); print(t("Düüüt. Martılar havalandı.", "Tooot. The gulls took off."), "dim"); },
     kutla: () => print(ctx.celebrate() ? t("Havai fişekler başladı. Yukarı çık ve bak.", "Fireworks are on. Scroll up and look.") : t("Gökyüzü sakin.", "The sky is quiet again."), "dim"),
     yagmur: () => print(ctx.rain() ? t("Yağmur başladı. Yukarı çık ve bak.", "It started to rain. Scroll up and look.") : t("Yağmur dindi.", "The rain stopped."), "dim"),
+    gece: (what) => (ctx.tonight(what) ? print(t("Gece değişti. Şehre bak.", "The night has changed. Look at the city."), "dim") : print("gece sis | gece dolunay | gece 42", "err")),
+    sehir: () => { location.href = "/sehir/"; },
     clear: () => out.replaceChildren(),
   };
   const words = [...Object.keys(commands).filter((c) => c !== "git"), "git log", "git stats", ...PROJECTS.flatMap((p) => [`cat ${p.id}`, `open ${p.id}`])];

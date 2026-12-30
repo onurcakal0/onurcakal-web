@@ -1,5 +1,5 @@
 // The strips of city between the sections: a shopping street, night rooftops and the ferry line.
-import { css, mix, clamp, hash, layer, gull, drawFerry, BAYER } from "./city.js?v=20261230d";
+import { css, mix, clamp, hash, layer, gull, drawFerry, BAYER } from "./city.js?v=20261231";
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
@@ -40,6 +40,7 @@ export function board(canvas, paint) {
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0, px = 3, back = null;
   return {
+    paint,
     resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; px = Math.max(3, Math.round(w / 400)); W = canvas.width = Math.ceil(w / px); H = canvas.height = Math.ceil(h / px); back = paint.still(W, H); canvas.dispatchEvent(new CustomEvent("layout", { detail: { px, W, H } })); },
     draw(time) { if (!back) return; ctx.drawImage(back, 0, 0); paint.live(ctx, W, H, time, Math.floor(time / 160)); },
   };
@@ -58,7 +59,7 @@ const GOODS = {
 const GOODS_PAINT = { k: "#231a2b", w: "#fffaf0", r: "#b83a35", b: "#3f7fb5", y: "#e2a12f", g: "#2f8f5f" };
 
 export function createStreet(canvas, shops) {
-  let hover = -1;
+  let hover = -1, cat = true;
   const ground = (H) => H - 15, shopTop = (H) => ground(H) - 27;
   const place = (W, i) => { const w = Math.floor(W / shops.length); return { x: Math.floor((W - w * shops.length) / 2) + i * w, w }; };
   const paint = {
@@ -121,7 +122,7 @@ export function createStreet(canvas, shops) {
         g.fillStyle = "#e0b48f"; g.fillRect(x, y - 7, 2, 2); g.fillStyle = "#1a1526"; g.fillRect(x + (step ? 0 : 1), y - 2, 1, 2); g.fillRect(x + (step ? 1 : 0), y - 2, 1, 1); if (i % 4 === 0) g.fillRect(x, y - 8, 2, 1);
       }
       // a cat that owns the street
-      const cx = Math.floor(W * 0.55); g.fillStyle = "#e9a35a"; g.fillRect(cx, G, 4, 2); g.fillRect(cx + 3, G - 2, 2, 2); g.fillRect(cx + 3, G - 3, 1, 1); g.fillRect(cx - 1, G - 1 - ((tick >> 2) & 1), 1, 2);
+      if (cat) { const cx = Math.floor(W * 0.55); g.fillStyle = "#e9a35a"; g.fillRect(cx, G, 4, 2); g.fillRect(cx + 3, G - 2, 2, 2); g.fillRect(cx + 3, G - 3, 1, 1); g.fillRect(cx - 1, G - 1 - ((tick >> 2) & 1), 1, 2); }
       // the red tram
       const span = W + 260, tx = Math.floor((time / 1000) * 22 % span) - 60, ty = H - 19;
       g.fillStyle = "#a92b2b"; g.fillRect(tx, ty + 5, 42, 9); g.fillStyle = "#efe3c8"; g.fillRect(tx, ty + 1, 42, 4); g.fillRect(tx, ty + 9, 42, 1); g.fillStyle = "#5d1a1d"; g.fillRect(tx + 1, ty - 1, 40, 2); g.fillRect(tx + 1, ty + 14, 40, 1);
@@ -133,17 +134,17 @@ export function createStreet(canvas, shops) {
     },
   };
   const scene = board(canvas, paint);
-  return { ...scene, setHover(i) { hover = i; }, place, signTop: (H) => shopTop(H) };
+  return { ...scene, setHover(i) { hover = i; }, setCat(v) { cat = v; }, catAt: (W, H) => [Math.floor(W * 0.55) - 1, ground(H) - 3, 7, 5], place, signTop: (H) => shopTop(H) };
 }
 
 /* ---------- rooftops, the deepest hour ---------- */
 export function createRoofs(canvas) {
-  let roofs = [];
-  return board(canvas, {
+  let roofs = [], cat = true, full = false;
+  const scene = board(canvas, {
     still(W, H) {
       const c = sky(W, H, ["#0a0d26", "#1b1c4a", "#3a2c62"]), g = c.getContext("2d");
       g.fillStyle = "#f3e6c4"; const mx = Math.round(W * 0.16), my = Math.round(H * 0.3);
-      for (let y = -7; y <= 7; y++) for (let x = -7; x <= 7; x++) if (x * x + y * y < 52 && (x - 4) ** 2 + (y + 1) ** 2 > 36) g.fillRect(mx + x, my + y, 1, 1);
+      for (let y = -7; y <= 7; y++) for (let x = -7; x <= 7; x++) if (x * x + y * y < 52 && (full || (x - 4) ** 2 + (y + 1) ** 2 > 36)) g.fillRect(mx + x, my + y, 1, 1);
       g.fillStyle = "#1a1a42"; for (let x = 0; x < W; x += 6) { const h = Math.floor(H * 0.32 + hash(x, 15) * H * 0.2); g.fillRect(x, H - h, 6, h); }
       g.fillStyle = "#c9873f"; for (let i = 0; i < W / 3; i++) g.fillRect(Math.floor(hash(i, 16) * W), H - Math.floor(hash(i, 17) * H * 0.34), 1, 1);
       // Galata Tower, close up
@@ -178,9 +179,12 @@ export function createRoofs(canvas) {
       const walk = roofs[Math.min(roofs.length - 1, 1)];
       if (walk) { const t = Math.abs(((time / 9000) % 2) - 1), x = Math.round(walk.x + 6 + t * (walk.w - 17)), y = walk.y - 5, f = ((time / 9000) % 2) > 1 ? 1 : 0; g.fillStyle = "#0d0a1c"; g.fillRect(x, y - 3, 6, 2); g.fillRect(f ? x + 5 : x - 1, y - 5, 2, 3); g.fillRect(x + (tick & 1), y - 1, 1, 1); g.fillRect(x + 4 + (tick & 1), y - 1, 1, 1); g.fillRect(f ? x - 1 : x + 6, y - 5, 1, 3); }
       const sit = roofs[roofs.length >> 1];
-      if (sit) { const x = sit.x + 5 + (sit.w >> 1), y = sit.y - 5; g.fillStyle = "#e9a35a"; g.fillRect(x, y - 4, 3, 4); g.fillRect(x, y - 6, 3, 2); g.fillRect(x, y - 7, 1, 1); g.fillRect(x + 2, y - 7, 1, 1); g.fillRect(x + 3, y - 1 - ((tick >> 2) & 1), 2, 1); if ((tick >> 4) % 5) { g.fillStyle = "#1a1526"; g.fillRect(x, y - 5, 1, 1); g.fillRect(x + 2, y - 5, 1, 1); } }
+      if (full) roofs.forEach((r, i) => { if (i % 2) return; const x = r.x + 8 + Math.floor(hash(i, 88) * (r.w - 18)), y = r.y - 5, up = hash(i, tick >> 4) > 0.6 ? 1 : 0; g.fillStyle = ["#0d0a1c", "#b9b2c8", "#5a4a3c"][i % 3]; g.fillRect(x, y - 4, 3, 4); g.fillRect(x, y - 6 - up, 3, 2 + up); g.fillRect(x, y - 7 - up, 1, 1); g.fillRect(x + 2, y - 7 - up, 1, 1); g.fillRect(x + 3, y - 2, 1, 2); });
+      if (sit && cat) { const x = sit.x + 5 + (sit.w >> 1), y = sit.y - 5; g.fillStyle = "#e9a35a"; g.fillRect(x, y - 4, 3, 4); g.fillRect(x, y - 6, 3, 2); g.fillRect(x, y - 7, 1, 1); g.fillRect(x + 2, y - 7, 1, 1); g.fillRect(x + 3, y - 1 - ((tick >> 2) & 1), 2, 1); if ((tick >> 4) % 5) { g.fillStyle = "#1a1526"; g.fillRect(x, y - 5, 1, 1); g.fillRect(x + 2, y - 5, 1, 1); } }
     },
   });
+  const sitter = () => roofs[roofs.length >> 1];
+  return { ...scene, roofs: () => roofs, setCat(v) { cat = v; }, setFullMoon(v) { full = v; }, catAt: () => { const s = sitter(); return s ? [s.x + 4 + (s.w >> 1), s.y - 12, 7, 8] : null; } };
 }
 
 /* ---------- the ferry line: five piers, five steps ---------- */

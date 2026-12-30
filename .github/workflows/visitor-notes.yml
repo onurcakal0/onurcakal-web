@@ -1,0 +1,44 @@
+name: Visitor notes
+
+# Approve a note by adding the "pencere" label to its issue. Remove the label to take the note down.
+on:
+  issues:
+    types: [labeled, unlabeled, deleted]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/visitor-notes.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  issues: write # creates the label
+
+concurrency: github-data
+
+jobs:
+  notes:
+    if: github.event_name != 'issues' || github.event.action == 'deleted' || github.event.label.name == 'pencere'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/visitor-notes.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create pencere --color ffb547 --description "Onaylandi, sehirde gorunur" --force
+          git add data/notes.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update visitor notes"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

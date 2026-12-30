@@ -76,7 +76,7 @@ export function createCity(canvas, { size = null } = {}) {
   let weeks = [], shown = [], unit = 6, left = 0;
   let progress = 0, theme = "night", light = 0, lightTarget = 0;
   let pal = null, bucket = "", sky, far, near, water, clouds = [], stars = [];
-  let glow = 0, weather = "", party = isNewYear(), horn = -1e6, now = 0, ferryAt = null;
+  let glow = 0, weather = "", full = false, festival = false, party = isNewYear(), horn = -1e6, now = 0, ferryAt = null;
   let lit = 0, before = 0; // lit: 0..1, the windows switch on from left to right
 
   function resize() {
@@ -298,6 +298,11 @@ export function createCity(canvas, { size = null } = {}) {
 
   function drawWeather(time) {
     if (!weather) return;
+    if (weather === "fog") {
+      ctx.fillStyle = css(mix(pal.cloud[0], [205, 214, 226], 0.4));
+      for (let i = 0; i < 26; i++) { const w = 60 + hash(i, 95) * 130, x = ((hash(i, 97) * (W + w) + (time / 1000) * (1 + hash(i, 96) * 2)) % (W + w)) - w, y = H * (0.45 + hash(i, 98) * 0.5); ctx.globalAlpha = 0.13; for (let k = 0; k < 7; k++) ctx.fillRect(Math.round(x + Math.abs(k - 3) * 7), Math.round(y + k * 2), Math.round(w - Math.abs(k - 3) * 14), 2); }
+      ctx.globalAlpha = 1; return;
+    }
     const rain = weather === "rain", s = time / 1000;
     ctx.fillStyle = rain ? "#bcd3ee" : "#ffffff";
     for (let i = 0; i < W * (rain ? 0.6 : 0.45); i++) {
@@ -323,7 +328,7 @@ export function createCity(canvas, { size = null } = {}) {
   function drawDisk() {
     const dusk = duskNow(), r = Math.round(clamp(H / 220, 0.6, 1.2) * 13);
     const cx = Math.round(W * (W < 200 ? 0.8 : 0.9)), cy = Math.round(H * (W < 200 ? 0.15 : 0.32) + dusk * H * 0.36);
-    const cut = (1 - light) * (1 - dusk); // crescent at night, full disk otherwise
+    const cut = full ? 0 : (1 - light) * (1 - dusk); // crescent at night, full disk otherwise
     ctx.fillStyle = css(pal.disk);
     for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
       if (x * x + y * y > r * r) continue;
@@ -365,6 +370,10 @@ export function createCity(canvas, { size = null } = {}) {
     const farShift = Math.round(progress * H * 0.03), nearShift = 0;
     ctx.drawImage(far, 0, farShift);
     if (party) drawFireworks(time);
+    if (festival) { // every lost light is home: the bridge wears its colors
+      const a = Math.round(W * 0.07), b = Math.round(W * 0.6), top = far.deck - Math.round(34 * clamp(H / 220, 0.6, 1.3));
+      for (let x = a; x < b; x += 2) { const t = ((x - (a + b) / 2) / ((b - a) / 2)) ** 2; ctx.fillStyle = FIRE[(Math.floor(x / 9) + (tick >> 1)) % FIRE.length]; ctx.fillRect(x, Math.round(far.deck - 2 - (far.deck - top - 2) * t) + farShift, 1, 1); ctx.fillRect(x, far.deck + farShift, 1, 1); }
+    }
     // cars on the bridge
     for (let i = 0; i < 14; i++) {
       const dir = i % 2 ? 1 : -1, x = (((hash(i, 21) * W + dir * (time / 1000) * (5 + hash(i, 22) * 5)) % W) + W) % W;
@@ -445,6 +454,8 @@ export function createCity(canvas, { size = null } = {}) {
     celebrate(on = !party) { party = on; return party; },
     setWeather(next) { weather = next; bucket = ""; },
     get weather() { return weather; },
+    setFullMoon(v) { full = v; },
+    setFestival(v) { festival = v; },
     blowHorn() { horn = now; },
     onFerry(clientX, clientY) {
       const box = canvas.getBoundingClientRect(), x = (clientX - box.left) / px, y = (clientY - box.top) / px;

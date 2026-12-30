@@ -1,14 +1,16 @@
-import { EN } from "./en.js?v=20261230d";
-import { createCity } from "./city.js?v=20261230d";
-import { addScene, drawScenes, refreshScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=20261230d";
-import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=20261230d";
-import { istanbulSky } from "./weather.js?v=20261230d";
-import { createLab } from "./lab.js?v=20261230d";
-import { moment } from "./moments.js?v=20261230d";
-import { PROJECTS } from "./projects.js?v=20261230d";
+import { EN } from "./en.js?v=20261231";
+import { createCity, istanbulNow } from "./city.js?v=20261231";
+import { addScene, drawScenes, refreshScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=20261231";
+import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=20261231";
+import { LIGHTS, night, onNight, hasLight, allLit, findLight, moveCat, isFullMoon, isTheHour } from "./night.js?v=20261231";
+import { toggleSound, setPlace, chime } from "./sound.js?v=20261231";
+import { istanbulSky } from "./weather.js?v=20261231";
+import { createLab } from "./lab.js?v=20261231";
+import { moment } from "./moments.js?v=20261231";
+import { PROJECTS } from "./projects.js?v=20261231";
 import { WORKS } from "./works.js?v=20261230";
-import { createTerminal } from "./terminal.js?v=20261230d";
-import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=20261230";
+import { createTerminal } from "./terminal.js?v=20261231";
+import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=20261231";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -291,7 +293,7 @@ let realSky = "";
 function renderLegend() {
   if (!data) return;
   const shown = city.visibleWeeks(), n = shown.reduce((s, w) => s + w.count, 0);
-  const sky = { rain: t(" Şu an İstanbul'da yağmur var.", " It is raining in Istanbul right now."), snow: t(" Şu an İstanbul'da kar yağıyor.", " It is snowing in Istanbul right now.") }[realSky] || "";
+  const sky = { rain: t(" Şu an İstanbul'da yağmur var.", " It is raining in Istanbul right now."), snow: t(" Şu an İstanbul'da kar yağıyor.", " It is snowing in Istanbul right now."), fog: t(" Şu an İstanbul sisli.", " Istanbul is foggy right now.") }[realSky] || "";
   legend.textContent = t(`Her bina bir hafta, her ışıklı pencere bir commit. Son ${shown.length} haftada ${n}.${sky}`, `Each building is a week, each lit window is a commit. ${n} in the last ${shown.length} weeks.${sky}`);
 }
 stage.addEventListener("pointermove", (e) => {
@@ -317,21 +319,80 @@ signs.append(...PROJECTS.map((p, i) => {
 }));
 streetView.addEventListener("layout", ({ detail: { px, W, H } }) => [...signs.children].forEach((b, i) => { const { x, w } = street.place(W, i); b.style.left = `${x * px}px`; b.style.width = `${w * px}px`; b.style.setProperty("--top", `${street.signTop(H) * px}px`); b.style.setProperty("--sign", `${10 * px}px`); }));
 addScene(streetView, street);
-addScene($("#roofs"), createRoofs($("#roofs")));
+const roofs = createRoofs($("#roofs")); roofs.setFullMoon(isFullMoon()); city.setFullMoon(isFullMoon());
+addScene($("#roofs"), roofs);
 addScene($("#ferry-line"), ferryLine);
 const narrow = matchMedia("(max-width: 900px)");
 ferryLine.setAuto(narrow.matches); narrow.addEventListener("change", () => ferryLine.setAuto(narrow.matches));
 const cabinView = $("#dawn"), cabin = createCabin(cabinView);
 addScene(cabinView, { ...cabin, draw(now) { const b = cabinView.getBoundingClientRect(); cabin.setProgress(clamp((innerHeight - b.top) / Math.max(1, b.height * 1.02))); cabin.draw(now); } });
-addScene($("#workshop"), createWorkshop($("#workshop")));
-addScene($("#cluster"), createCluster($("#cluster")));
+const workshop = createWorkshop($("#workshop"));
+addScene($("#workshop"), workshop);
+const cluster = createCluster($("#cluster")); cluster.setWake(isTheHour(istanbulNow()));
+addScene($("#cluster"), cluster);
 const lab = createLab($("#lab"), { t, dateText, still: () => still, tip: showTip, hideTip });
 addScene($("#lab canvas"), lab.scene);
+
+/* ---------- lost things: seven lights, one cat, and the sound of each place ---------- */
+const toast = (text) => { const n = $("#toast"); n.textContent = text; n.classList.remove("on"); void n.offsetWidth; n.classList.add("on"); };
+/** A wrapper around a canvas, so that small buttons can sit on the picture. */
+const over = (canvas) => { const box = el("div", { className: "spot" }); canvas.replaceWith(box); box.append(canvas); return box; };
+const SPOTS = { shore: stage, street: $(".street__in"), workshop: over($("#workshop")), roofs: over($("#roofs")), pier: over($("#ferry-line")), cluster: over($("#cluster")), cabin: over(cabinView) };
+const HIDDEN = { shore: [71.5, 93], street: [33.2, 12], workshop: [93, 11], roofs: [41, 22], pier: [88, 14], cluster: [27, 12], cabin: [96.5, 9] };
+const lost = LIGHTS.map((id) => {
+  const b = el("button", { type: "button", className: "lost" }, el("i")); b.style.left = `${HIDDEN[id][0]}%`; b.style.top = `${HIDDEN[id][1]}%`;
+  b.onclick = () => { if (!findLight(id)) return; chime(); toast(allLit() ? t("Yedi ışık tamam! Kız Kulesi'nin feneri yandı. Şehre in ve kürek çek.", "All seven lights! The Maiden's Tower is burning. Walk the city and row there.") : t(`Bir ışık buldun. ${night().lights.length} / 7`, `You found a light. ${night().lights.length} / 7`)); $("#found").focus({ preventScroll: true }); };
+  SPOTS[id].append(b); return [id, b];
+});
+const TRAIL = [["street", streetView, street], ["workshop", $("#workshop"), workshop], ["roofs", $("#roofs"), roofs], ["cabin", cabinView, cabin]];
+const puss = el("button", { type: "button", className: "puss" });
+function placeCat() {
+  const at = Math.min(night().cat, TRAIL.length - 1), [id, canvas, part] = TRAIL[at];
+  TRAIL.forEach(([, , p], i) => p.setCat(i === at)); refreshScenes();
+  if (puss.parentElement !== SPOTS[id]) SPOTS[id].append(puss);
+  const c = canvas.width && part.catAt(canvas.width, canvas.height); if (!c) return;
+  const px = canvas.clientWidth / canvas.width, size = Math.max(44, c[2] * px, c[3] * px);
+  Object.assign(puss.style, { left: `${canvas.offsetLeft + (c[0] + c[2] / 2) * px}px`, top: `${canvas.offsetTop + (c[1] + c[3] / 2) * px}px`, width: `${size}px`, height: `${size}px` });
+}
+puss.onclick = () => {
+  chime("meow");
+  if (night().cat >= TRAIL.length - 1) { toast(t("Kedi yanına oturdu, artık bir yere kaçmıyor.", "The cat sits down beside you. It is done running.")); return; }
+  moveCat(night().cat + 1); placeCat();
+  toast(t("Kedi kaçtı. Peşinden git!", "The cat ran off. Follow it!"));
+  SPOTS[TRAIL[night().cat][0]].scrollIntoView({ behavior: still ? "instant" : "smooth", block: "center" }); puss.focus({ preventScroll: true });
+};
+TRAIL.forEach(([, canvas]) => canvas.addEventListener("layout", placeCat));
+function lostText() {
+  const n = night().lights.length; $("#found").textContent = t(`${n} / 7 ışık`, `${n} / 7 lights`);
+  lost.forEach(([id, b]) => { b.hidden = hasLight(id); b.setAttribute("aria-label", t("Kayıp ışığı al", "Take the lost light")); });
+  puss.setAttribute("aria-label", t("Turuncu kediyi takip et", "Follow the orange cat")); $("#sound").textContent = sounding ? t("Sesi kapat", "Sound off") : t("Sesi aç", "Sound on");
+  city.setFestival(allLit());
+}
+let sounding = false;
+$("#sound").onclick = () => { sounding = toggleSound(); listen(); lostText(); };
+$("#found").onclick = () => {
+  if (allLit()) { location.href = "/sehir/?yer=kule"; return; }
+  const next = LIGHTS.find((id) => !hasLight(id)), hint = { shore: ["Biri Kız Kulesi'nin yakınında, suda.", "One is on the water, near the Maiden's Tower."], street: ["Biri çarşının gökyüzünde.", "One is in the sky above the street."], workshop: ["Biri atölyenin rafında.", "One is by the workshop shelves."], roofs: ["Biri çatıların üstünde.", "One is above the rooftops."], pier: ["Biri vapur hattında.", "One is on the ferry line."], cluster: ["Biri 42'nin tabelasının yanında.", "One is next to the 42 sign."], cabin: ["Sonuncusu sabah vapurunda.", "The last is on the morning ferry."] }[next];
+  toast(t(`Şehirde yedi kayıp ışık var. ${hint[0]}`, `Seven lights are lost in the city. ${hint[1]}`));
+};
+/** The place nearest to the middle of the screen is the one you hear. */
+function listen() {
+  if (!sounding) return;
+  let best = "", far = Infinity;
+  for (const id of LIGHTS) { const b = SPOTS[id].getBoundingClientRect(), d = Math.max(0, b.top - innerHeight / 2, innerHeight / 2 - b.bottom); if (d < far) { far = d; best = id; } }
+  setPlace(best);
+}
+$("#descend").addEventListener("click", (e) => {
+  if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault(); const to = e.currentTarget.href;
+  stage.animate([{ transform: "scale(1)", filter: "brightness(1)" }, { transform: "scale(3.4)", filter: "brightness(0)" }], { duration: 900, easing: "cubic-bezier(.6,0,.8,.4)", fill: "forwards" }).finished.then(() => { location.href = to; });
+});
+addEventListener("pageshow", (e) => { if (e.persisted) stage.getAnimations().forEach((a) => a.cancel()); });
 
 // The page gets lighter as the night goes on.
 const HOURS = [["street", "#projeler"], ["late", "#islerim"], ["deep", "#yetenekler"], ["early", "#calisma-yaklasimi"], ["first", "#egitimlerim"], ["dawn", "#iletisim"]].map(([name, s]) => [name, $(s)]);
 /** Also runs on scroll and at start, so the header is never see-through over text while frames are paused. */
-function pageState() { root.classList.toggle("past-hero", hero.getBoundingClientRect().bottom < 90); setHour(); }
+function pageState() { root.classList.toggle("past-hero", hero.getBoundingClientRect().bottom < 90); setHour(); listen(); }
 addEventListener("scroll", pageState, { passive: true });
 function setHour() { let now = ""; HOURS.forEach(([name, n]) => { if (n.getBoundingClientRect().top < innerHeight * 0.6) now = name; }); if ((root.dataset.hour || "") !== now) root.dataset.hour = now; }
 
@@ -357,7 +418,7 @@ function setLang(next) {
   $("#cv").href = `/assets/cv-mustafa-onur-cakal-${lang}.pdf`;
   history.replaceState(history.state, "", (lang === "en" ? "/en/" : "/") + location.hash);
   $$("[data-split]").forEach(split);
-  splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); lab.refreshText(); setMotion(!still); setBrief(brief); setTheme(root.dataset.theme);
+  splitStatement(); renderProjects(); renderWorks(); renderGithub(); renderLists(); renderLegend(); lab.refreshText(); lostText(); setMotion(!still); setBrief(brief); setTheme(root.dataset.theme);
 }
 $("#theme").onclick = toggleTheme;
 
@@ -387,7 +448,7 @@ $("#menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(fa
 addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
 
 /* ---------- boot ---------- */
-const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject, horn, celebrate: () => city.celebrate(), rain: () => { city.setWeather(city.weather === "rain" ? realSky === "rain" ? "" : realSky : "rain"); return city.weather === "rain"; } });
+const terminal = createTerminal($("#term"), { lang: () => lang, data: () => data, setLang, toggleTheme, openProject, horn, celebrate: () => city.celebrate(), rain: () => { city.setWeather(city.weather === "rain" ? realSky === "rain" ? "" : realSky : "rain"); return city.weather === "rain"; }, tonight: (what) => { if (what === "sis") city.setWeather(city.weather === "fog" ? realSky : "fog"); else if (what === "dolunay") { city.setFullMoon(true); roofs.setFullMoon(true); roofs.resize(); } else if (what === "42") cluster.setWake(true); else return false; refreshScenes(); return true; } });
 $("#year").textContent = new Date().getFullYear();
 setLang(lang); city.snapTheme(); watch();
 if (still) city.finishLights();
@@ -396,6 +457,7 @@ sizePhoto();
 city.draw(0);
 requestAnimationFrame(frame);
 requestAnimationFrame(() => root.classList.add("ready"));
+onNight(lostText); placeCat();
 pageState();
 // Projects are drawn by script, so a link like /#p-rich has to be followed again once they exist.
 const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

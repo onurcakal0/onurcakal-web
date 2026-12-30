@@ -229,6 +229,28 @@ h1 { font: 600 clamp(4.2rem, 13.2vw, 13rem)/.8 var(--display); letter-spacing: -
 .brief .skills, .brief .works, .brief .edu { padding-block: 60px; }
 .brief .contact { padding-block: 70px 50px; }
 
+/* lost lights, the cat and what the visitor carries */
+.spot { position: relative; flex: none; }
+.lost, .puss { position: absolute; translate: -50% -50%; z-index: 2; }
+.lost { width: 44px; height: 44px; display: grid; place-items: center; }
+.lost[hidden] { display: none; }
+.js .foot { padding-bottom: 84px; }
+.brief .foot { padding-bottom: 26px; }
+.lost i { width: 9px; height: 9px; background: #fff6d0; box-shadow: 0 0 0 4px #ffd27a55, 0 0 0 9px #ffd27a26; animation: flicker 2.6s steps(6) infinite; }
+.lost:hover i, .lost:focus-visible i { background: #ffb547; box-shadow: 0 0 0 5px #ffd27aaa, 0 0 0 11px #ffd27a55; }
+.stage > .lost { opacity: calc(1 - var(--out)); } .is-about > .lost { visibility: hidden; }
+@keyframes flicker { 0%, 100% { opacity: .95; } 50% { opacity: .45; } }
+.lost:focus-visible, .puss:focus-visible { outline-color: var(--amber); outline-offset: -3px; }
+.pocket { position: fixed; z-index: 30; right: 16px; bottom: 16px; display: flex; background: #0a1420; color: #fff; }
+.pocket > * { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; font-size: .95rem; font-weight: 600; text-decoration: none; }
+.pocket > *:hover { color: var(--amber); } .pocket a { background: var(--amber); color: #1a1206; } .pocket a:hover { background: #ffd08a; color: #1a1206; } #found { font-variant-numeric: tabular-nums; }
+.toast { position: fixed; z-index: 75; left: 50%; bottom: 78px; translate: -50% 0; width: max-content; max-width: calc(100% - 32px); padding: 11px 20px; background: #fff; color: #0d1b24; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; }
+.toast.on { animation: toast 4.6s forwards; } .still .toast.on { opacity: 1; }
+@keyframes toast { 0% { opacity: 0; } 6%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.brief :is(.pocket, .spot, .lost) { display: none; }
+@media (max-width: 900px) { .hero__legend { bottom: 78px; } }
+.menu-open .pocket { display: none; }
+
 /* things to try */
 .try { --s: 5px; margin-top: 44px; padding: clamp(22px, 3vw, 36px); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .try h4 { margin: 0; }
@@ -427,7 +449,7 @@ h1 { font: 600 clamp(4.2rem, 13.2vw, 13rem)/.8 var(--display); letter-spacing: -
   .way__steps { padding-block: 0; }
   .way__steps li { padding-block: 18px; opacity: 1; border-top: 1px solid var(--line); }
   .way { gap: 26px; }
-  .hero__about { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 20px; inset: 78px var(--pad) 26px; }
+  .hero__about { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 20px; inset: 78px var(--pad) 74px; }
   .hero__photo { order: -1; justify-self: start; height: 100%; max-height: 46vh; max-height: 46svh; }
   .hero__copy p { margin: 12px 0 14px; font-size: .98rem; line-height: 1.45; }
   .hero__copy dl { gap: 2px; font-size: .95rem; }

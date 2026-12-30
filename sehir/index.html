@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şehre in | Mustafa Onur Çakal</title>
+<meta name="description" content="Onur Çakal'ın piksel İstanbul'unda yürü: dükkânlara gir, yedi kayıp ışığı bul, ilk vapurla sabaha var.">
+<meta name="theme-color" content="#080b18">
+<link rel="canonical" href="https://onurcakal.com/sehir/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onurcakal.com/sehir/">
+<meta property="og:title" content="Şehre in">
+<meta property="og:description" content="Piksel İstanbul'da bir gece: dükkânlar, çatılar, yedi kayıp ışık ve ilk vapur.">
+<meta property="og:image" content="https://onurcakal.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261231">
+<link rel="stylesheet" href="/sehir/town.css?v=20261231">
+<script>
+(function (d) {
+  d.classList.add("js", "in-town");
+  var m = null; try { m = localStorage.getItem("motion"); } catch (e) {}
+  if (m ? m === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("still");
+})(document.documentElement);
+</script>
+<script type="module" src="/js/town.js?v=20261231"></script>
+</head>
+<body>
+<header class="hud">
+  <a id="home" href="/">← Portfolyo</a>
+  <p id="place" role="status"></p>
+  <p id="lights"></p>
+  <nav><button type="button" id="map">Harita</button><button type="button" id="help">Yardım</button><button type="button" id="sound">Sesi aç</button><button type="button" id="motion">Hareketi durdur</button><button type="button" id="lang">EN</button></nav>
+</header>
+<main class="world">
+  <h1 class="hush">Onur'un piksel İstanbul'u</h1>
+  <canvas id="town" role="img" tabindex="0"></canvas>
+  <div class="world__act" aria-live="polite"><button type="button" class="btn btn--main" id="act" hidden></button></div>
+  <p class="world__toast" id="toast" role="status"></p>
+  <div id="cut" aria-hidden="true"></div>
+</main>
+<div class="pad"><span><button type="button" data-pad="left" aria-label="Sola yürü">◀</button><button type="button" data-pad="right" aria-label="Sağa yürü">▶</button></span><button type="button" data-pad="jump" aria-label="Zıpla">▲</button></div>
+<dialog id="talk" aria-labelledby="talk-title"><div class="talk"><header><h2 id="talk-title"></h2><button type="button" id="talk-close" class="btn btn--quiet">Kapat</button></header><div id="talk-body"></div></div></dialog>
+<noscript><p class="world__off">Bu şehir JavaScript ile çalışır. Projeler ve iletişim bilgileri <a href="/">ana sayfada</a>.</p></noscript>
+</body>
+</html>
