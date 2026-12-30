@@ -1,5 +1,5 @@
 // Games that live only in the walkable city: penalties, a story machine and a poster table.
-import { el, button, frame } from "./moments.js?v=20261231";
+import { el, button, frame } from "./moments.js?v=c8a1e541c3";
 
 const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
 const status = () => { const n = el("p", { className: "try__say" }); n.setAttribute("role", "status"); return n; };

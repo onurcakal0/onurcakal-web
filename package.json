@@ -1,0 +1,13 @@
+{
+  "name": "onurcakal-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "start": "python3 -m http.server 4173"
+  }
+}

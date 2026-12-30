@@ -1,6 +1,6 @@
 // The picture a visitor takes home: where they went tonight and which lights they found.
-import { createCabin } from "./rooms.js?v=20261231";
-import { LIGHTS, night } from "./night.js?v=20261231";
+import { createCabin } from "./rooms.js?v=c8a1e541c3";
+import { LIGHTS, night } from "./night.js?v=c8a1e541c3";
 
 const NAMES = { street: ["Çarşı", "the street"], workshop: ["Atölye", "the workshop"], cluster: ["42 salonu", "the 42 cluster"], roofs: ["Çatılar", "the rooftops"], cabin: ["Sabah vapuru", "the morning ferry"], tower: ["Kız Kulesi", "the Maiden's Tower"] };
 export async function saveCard(t, lang) {

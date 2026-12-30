@@ -1,5 +1,5 @@
 // Time travel through the neighbourhood, and one for any GitHub username.
-import { createMap } from "./map.js?v=20261231";
+import { createMap } from "./map.js?v=c8a1e541c3";
 
 const DAY = 86400000, GRAPH = "https://github-contributions-api.jogruber.de/v4/";
 

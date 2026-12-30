@@ -1,5 +1,5 @@
 // The neighbourhood seen from above. Each block is one week and each house one commit; the town grows out from the harbour.
-import { css, mix, hash, layer, clamp } from "./city.js?v=20261231";
+import { css, mix, hash, layer, clamp } from "./city.js?v=c8a1e541c3";
 
 const ROOF = [[186, 84, 62], [205, 110, 70], [150, 66, 60], [172, 96, 58]], FIELD = [24, 46, 54], GROUND = [46, 54, 92], ROAD = [74, 82, 122];
 

@@ -7,6 +7,9 @@ body:
       value: |
         Notun ve GitHub kullanıcı adın onaylanınca onurcakal.com/sehir adresinde herkese görünür.
         Your note and GitHub username will be public at onurcakal.com/sehir once approved.
+
+        Kaldırılmasını istersen bu issue'ya yaz. Not siteden kalkar, ama repo geçmişinde kalır.
+        To have it removed, comment on this issue. It leaves the site but stays in the repository history.
   - type: input
     id: note
     attributes:

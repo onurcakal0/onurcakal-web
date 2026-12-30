@@ -1,16 +1,16 @@
-import { EN } from "./en.js?v=20261231";
-import { createCity, istanbulNow } from "./city.js?v=20261231";
-import { addScene, drawScenes, refreshScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=20261231";
-import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=20261231";
-import { LIGHTS, night, onNight, hasLight, allLit, findLight, moveCat, isFullMoon, isTheHour } from "./night.js?v=20261231";
-import { toggleSound, setPlace, chime } from "./sound.js?v=20261231";
-import { istanbulSky } from "./weather.js?v=20261231";
-import { createLab } from "./lab.js?v=20261231";
-import { moment } from "./moments.js?v=20261231";
-import { PROJECTS } from "./projects.js?v=20261231";
-import { WORKS } from "./works.js?v=20261230";
-import { createTerminal } from "./terminal.js?v=20261231";
-import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=20261231";
+import { EN } from "./en.js?v=c8a1e541c3";
+import { createCity, istanbulNow } from "./city.js?v=c8a1e541c3";
+import { addScene, drawScenes, refreshScenes, createStreet, createRoofs, createFerryLine, playHorn } from "./scenes.js?v=c8a1e541c3";
+import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=c8a1e541c3";
+import { LIGHTS, night, onNight, hasLight, allLit, findLight, moveCat, isFullMoon, isTheHour } from "./night.js?v=c8a1e541c3";
+import { toggleSound, setPlace, chime } from "./sound.js?v=c8a1e541c3";
+import { istanbulSky } from "./weather.js?v=c8a1e541c3";
+import { createLab } from "./lab.js?v=c8a1e541c3";
+import { moment } from "./moments.js?v=c8a1e541c3";
+import { PROJECTS } from "./projects.js?v=c8a1e541c3";
+import { WORKS } from "./works.js?v=c8a1e541c3";
+import { createTerminal } from "./terminal.js?v=c8a1e541c3";
+import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=c8a1e541c3";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -73,7 +73,7 @@ const langBar = (repo) => {
   bar.append(track, el("p", { textContent: list.slice(0, 3).map((l) => `${l.name} ${lang === "tr" ? "%" : ""}${Math.round(l.share * 100)}${lang === "tr" ? "" : "%"}`).join(", ") }));
   return bar;
 };
-const outLink = (label, href, cls = "") => el("a", { textContent: label, href, target: "_blank", rel: "noopener noreferrer", className: cls });
+const outLink = (label, href, cls = "") => el("a", { textContent: label, href, className: cls, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {}) });
 
 const block = (title, items, ordered) => {
   const list = el(ordered ? "ol" : "ul", { className: `cells${ordered ? " cells--steps" : ""}` }, ...items.map(([a, b, code]) => {
@@ -84,13 +84,11 @@ const block = (title, items, ordered) => {
   return el("section", { className: "proj__block" }, el("h4", { textContent: pick(title) }), list);
 };
 function renderProjects() {
-  const counts = data ? Object.fromEntries(perRepo(data)) : {};
   const old = $$(".proj").map((n) => [n.classList.contains("in"), !!$("details", n)?.open]);
   $("#project-list").replaceChildren(...PROJECTS.map((p, i) => {
-    const n = counts[p.repo];
     const side = el("div", { className: "proj__side" },
       el("img", { className: "proj__logo", src: p.logo, alt: `${p.name} logo`, width: 560, height: 560, loading: "lazy", decoding: "async" }),
-      el("div", {}, el("h3", { textContent: p.name, tabIndex: -1 }), el("p", { className: "proj__meta", textContent: pick(p.role) }), el("p", { className: "proj__meta", textContent: [pick(p.state), n ? nCommits(n) : ""].filter(Boolean).join(", ") })),
+      el("div", {}, el("h3", { textContent: p.name, tabIndex: -1 }), el("p", { className: "proj__meta", textContent: pick(p.role) }), el("p", { className: "proj__meta proj__state", textContent: pick(p.state) })),
       p.links ? el("div", { className: "proj__acts" }, ...p.links.map(([a, href], k) => outLink(pick(a), href, k ? "proj__link" : "btn btn--line"))) : "");
     const main = el("div", { className: "proj__main" }, el("p", { className: "proj__lead", textContent: pick(p.lead) }), el("p", { className: "proj__about", textContent: pick(p.about) }));
     if (p.cover) main.append(el("img", { className: "proj__cover", src: p.cover, width: 1600, height: 900, loading: "lazy", decoding: "async", alt: pick(p.coverAlt) }));
@@ -102,11 +100,22 @@ function renderProjects() {
     main.append(facts, moment(p.id, lang), ...(p.ordered ? blocks.reverse() : blocks));
     if (p.shots) main.append(el("div", { className: `shots${{ 1: " shots--one", 3: " shots--three" }[p.shots.length] || ""}${p.tall ? " shots--tall" : ""}` }, ...p.shots.map(([src, alt]) => el("img", { src, loading: "lazy", decoding: "async", alt: pick(alt) }))));
     const spec = el("dl", { className: "spec" }, ...p.spec.map(([a, b]) => el("div", {}, el("dt", { textContent: pick(a) }), el("dd", { textContent: pick(b) }))));
-    const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, p.hideLanguages ? "" : langBar(p.repo));
+    const more = el("details", { className: "proj__spec", open: !!old[i]?.[1] }, el("summary", { textContent: t("Kullanılan teknolojiler", "Tech stack") }), spec, el("div", { className: "proj__langs" }));
     main.append(more);
     return node;
   }));
+  fillProjects();
   watch($("#project-list"));
+}
+/** Puts GitHub numbers into cards that already exist, so new data never interrupts someone using one. */
+function fillProjects() {
+  if (!data) return;
+  const counts = Object.fromEntries(perRepo(data));
+  PROJECTS.forEach((p) => {
+    const card = $(`#p-${p.id}`), n = counts[p.repo], langs = $(".proj__langs", card);
+    $(".proj__state", card).textContent = [pick(p.state), n ? nCommits(n) : ""].filter(Boolean).join(", ");
+    if (langs && !p.hideLanguages) langs.replaceChildren(langBar(p.repo));
+  });
 }
 function openProject(id) {
   const node = $(`#p-${id}`);
@@ -134,9 +143,9 @@ async function enterShop(button, id) {
 /* ---------- works ---------- */
 function renderWorks() {
   $("#work-list").replaceChildren(...WORKS.map((w) => el("article", { className: "work" },
-    el("a", { className: "work__shot", href: w.links[0][1], target: "_blank", rel: "noopener noreferrer", tabIndex: -1, ariaHidden: "true" }, el("img", { src: w.shot, alt: "", width: 1200, height: 750, loading: "lazy", decoding: "async" })),
-    el("h3", { textContent: pick(w.name) }), el("p", { className: "work__price" }, el("strong", { textContent: pick(w.price) }), " ", el("span", { textContent: pick(w.note) })), el("p", { className: "work__text", textContent: pick(w.text) }),
-    el("div", { className: "proj__acts" }, ...w.links.map(([label, href], k) => outLink(pick(label), href, k ? "proj__link" : "btn btn--line"))))));
+    el("a", { className: "work__shot", href: w.shotLink || w.links[0][1], target: "_blank", rel: "noopener noreferrer", tabIndex: -1, ariaHidden: "true" }, el("img", { src: w.shot, alt: "", width: 1200, height: 750, loading: "lazy", decoding: "async" })),
+    el("h3", { textContent: pick(w.name) }), el("p", { className: "work__price" }, el("strong", { textContent: pick(w.price) }), " ", el("span", { textContent: pick(w.note) })), el("p", { className: "work__text", textContent: pick(w.text) }), w.terms ? el("p", { className: "work__terms", textContent: pick(w.terms) }) : "",
+    el("div", { className: "proj__acts" }, ...w.links.map(([label, href], k) => outLink(pick(label), pick(href), k ? "proj__link" : "btn btn--line"))))));
 }
 
 /* ---------- tooltip ---------- */
@@ -186,7 +195,10 @@ function renderGithub() {
   const h = hours(data, repoFilter), max = Math.max(...h, 1), all = h.reduce((a, b) => a + b, 0), night = [22, 23, 0, 1, 2, 3].reduce((s, i) => s + h[i], 0);
   const share = Math.round((night / Math.max(all, 1)) * 100);
   $("#hours-note").textContent = t(`Gece payı %${share} (22:00 ile 04:00 arası).`, `${share}% of commits landed between 22:00 and 04:00.`);
-  $("#hours").replaceChildren(...h.map((n, i) => { const b = el("div", { tabIndex: 0 }); b.setAttribute("role", "img"); b.setAttribute("aria-label", `${String(i).padStart(2, "0")}:00, ${nCommits(n)}`); const bar = el("i"); bar.style.height = `${(n / max) * 100}%`; b.append(bar); if (i % 6 === 0) b.append(el("span", { textContent: `${String(i).padStart(2, "0")}:00` })); return b; }));
+  const peak = h.indexOf(Math.max(...h));
+  $("#hours").setAttribute("role", "img");
+  $("#hours").setAttribute("aria-label", t(`Saatlere göre commit. En yoğun saat ${String(peak).padStart(2, "0")}:00, ${nCommits(h[peak])}.`, `Commits by hour. The busiest is ${String(peak).padStart(2, "0")}:00 with ${nCommits(h[peak])}.`));
+  $("#hours").replaceChildren(...h.map((n, i) => { const b = el("div", { title: `${String(i).padStart(2, "0")}:00, ${nCommits(n)}` }); const bar = el("i"); bar.style.height = `${(n / max) * 100}%`; b.append(bar); if (i % 6 === 0) b.append(el("span", { textContent: `${String(i).padStart(2, "0")}:00` })); return b; }));
 
   $("#log").replaceChildren(...data.commits.filter((c) => c.message && (!repoFilter || c.repo === repoFilter)).slice(0, 6).map((c) => el("li", {}, el("span", { className: "log__msg", textContent: c.message }), el("span", { className: "log__meta", textContent: `${c.repo}, ${dateText(dayKey(c.date))}` }))));
 
@@ -259,12 +271,16 @@ function drawPhoto(open, sharp) {
 }
 
 /* ---------- frame loop: every scroll effect reads one smoothed value ---------- */
+let moved = true; // the page scrolled or changed size since the last frame
+addEventListener("scroll", () => { moved = true; }, { passive: true });
+addEventListener("resize", () => { moved = true; });
 let eased = 0, lastDraw = 0, lastFrame = 0, statementWords = [];
 function splitStatement() { const n = $("#statement"); statementWords = n.textContent.trim().split(/\s+/).map((w) => el("span", { textContent: w })); n.replaceChildren(...statementWords.flatMap((s, i) => (i ? [" ", s] : [s]))); }
 
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) return;
+  if (still && !moved && now - lastFrame < 500) return; // nothing moves, so there is nothing to measure
   const vh = innerHeight, box = hero.getBoundingClientRect(), target = brief ? 0 : clamp(-box.top / Math.max(1, box.height - vh));
   eased += (target - eased) * (still ? 1 : 1 - 0.86 ** (Math.min(100, now - lastFrame) / 16.7));
   lastFrame = now;
@@ -277,7 +293,9 @@ function frame(now) {
     drawPhoto(ease(0.44, 0.72, p) * 1.02, ease(0.56, 0.86, p));
     if (now - lastDraw > (still ? 400 : 40)) { lastDraw = now; city.setProgress(p); city.draw(still ? 4000 : now); }
   }
-  pageState(); drawScenes(now, still);
+  if (moved) pageState();
+  moved = false;
+  drawScenes(now, still);
 
   const sb = $("#statement").getBoundingClientRect(), sp = clamp((vh * 0.88 - sb.top) / (vh * 0.5 + sb.height));
   statementWords.forEach((s, i) => s.classList.toggle("on", still || i / statementWords.length < sp * 1.05));
@@ -364,6 +382,7 @@ puss.onclick = () => {
 TRAIL.forEach(([, canvas]) => canvas.addEventListener("layout", placeCat));
 function lostText() {
   const n = night().lights.length; $("#found").textContent = t(`${n} / 7 ışık`, `${n} / 7 lights`);
+  $("#found").hidden = !n;
   lost.forEach(([id, b]) => { b.hidden = hasLight(id); b.setAttribute("aria-label", t("Kayıp ışığı al", "Take the lost light")); });
   puss.setAttribute("aria-label", t("Turuncu kediyi takip et", "Follow the orange cat")); $("#sound").textContent = sounding ? t("Sesi kapat", "Sound off") : t("Sesi aç", "Sound on");
   city.setFestival(allLit());
@@ -464,7 +483,7 @@ const linked = location.hash.length > 1 && document.getElementById(location.hash
 if (linked) linked.scrollIntoView({ behavior: "instant" });
 
 istanbulSky().then((sky) => { if (!sky) return; realSky = sky; city.setWeather(sky); renderLegend(); });
-function refresh(relight) { const weeks = calendar({ ...data, graph: {} }); city.setWeeks(weeks, relight); lab.setWeeks(weeks); if (still) city.finishLights(); renderProjects(); renderGithub(); renderLegend(); }
+function refresh(relight) { const weeks = calendar({ ...data, graph: {} }); city.setWeeks(weeks, relight); lab.setWeeks(weeks); if (still) city.finishLights(); fillProjects(); renderGithub(); renderLegend(); }
 try {
   data = await loadSnapshot();
   refresh(true);

@@ -1,6 +1,6 @@
 // Indoors: the workshop, the computer cluster at 42, the ferry cabin at sunrise and a room most visitors never see.
-import { css, mix, clamp, smooth, hash, layer, gull } from "./city.js?v=20261231";
-import { board, sky, starsOn, bitmap } from "./scenes.js?v=20261231";
+import { css, mix, clamp, smooth, hash, layer, gull } from "./city.js?v=c8a1e541c3";
+import { board, sky, starsOn, bitmap } from "./scenes.js?v=c8a1e541c3";
 
 const GLYPH = { 0: ["111", "101", "101", "101", "111"], 1: ["010", "110", "010", "010", "111"], 2: ["111", "001", "111", "100", "111"], 3: ["111", "001", "111", "001", "111"], 4: ["101", "101", "111", "001", "001"], 5: ["111", "100", "111", "001", "111"], 6: ["111", "100", "111", "101", "111"], 7: ["111", "001", "010", "010", "010"], 8: ["111", "101", "111", "101", "111"], 9: ["111", "101", "111", "001", "111"], ":": ["0", "1", "0", "1", "0"] };
 function digits(g, text, x, y, size = 1) { for (const ch of text) { GLYPH[ch].forEach((row, j) => [...row].forEach((v, i) => { if (v === "1") g.fillRect(x + i * size, y + j * size, size, size); })); x += (GLYPH[ch][0].length + 1) * size; } }

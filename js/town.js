@@ -1,15 +1,15 @@
 // The walkable city at /sehir/. One street, four rooms, a roof and a secret; everything is drawn in code.
-import { css, mix, clamp, hash, layer, gull, drawFerry, istanbulNow } from "./city.js?v=20261231";
-import { createStreet, createRoofs, sky, starsOn, playHorn } from "./scenes.js?v=20261231";
-import { createWorkshop, createCluster, createCabin, createLantern } from "./rooms.js?v=20261231";
-import { moment, el, button } from "./moments.js?v=20261231";
-import { penalty, story, poster } from "./arcade.js?v=20261231";
-import { LIGHTS, night, onNight, hasLight, allLit, findLight, visit, forget, isFullMoon, isTheHour } from "./night.js?v=20261231";
-import { toggleSound, setPlace, chime } from "./sound.js?v=20261231";
-import { saveCard } from "./card.js?v=20261231";
-import { istanbulSky } from "./weather.js?v=20261231";
-import { PROJECTS } from "./projects.js?v=20261231";
-import { loadSnapshot, calendar, hours, dayKey } from "./github.js?v=20261231";
+import { css, mix, clamp, hash, layer, gull, drawFerry, istanbulNow } from "./city.js?v=c8a1e541c3";
+import { createStreet, createRoofs, sky, starsOn, playHorn } from "./scenes.js?v=c8a1e541c3";
+import { createWorkshop, createCluster, createCabin, createLantern } from "./rooms.js?v=c8a1e541c3";
+import { moment, el, button } from "./moments.js?v=c8a1e541c3";
+import { penalty, story, poster } from "./arcade.js?v=c8a1e541c3";
+import { LIGHTS, night, onNight, hasLight, allLit, findLight, visit, forget, isFullMoon, isTheHour } from "./night.js?v=c8a1e541c3";
+import { toggleSound, setPlace, chime } from "./sound.js?v=c8a1e541c3";
+import { saveCard } from "./card.js?v=c8a1e541c3";
+import { istanbulSky } from "./weather.js?v=c8a1e541c3";
+import { PROJECTS } from "./projects.js?v=c8a1e541c3";
+import { loadSnapshot, calendar, hours, dayKey } from "./github.js?v=c8a1e541c3";
 
 const $ = (s) => document.querySelector(s), root = document.documentElement, query = new URLSearchParams(location.search);
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, keep = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is optional */ } };

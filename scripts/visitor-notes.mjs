@@ -12,13 +12,25 @@ export function noteText(body) {
   return [...answer.replace(/[\p{Cc}\p{Cf}]/gu, " ").replace(/\s+/g, " ").trim()].slice(0, 140).join("");
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
+/**
+ * Approved issues as notes, newest first. `known` are the notes already published and win over the issue's current text.
+ * `event` is the GitHub event that started the run: its copy of the body is the text as it was when the label was added,
+ * so an edit made between approval and this run is ignored.
+ */
+export function toNotes(issues, known, event) {
+  const old = new Map(known.map((n) => [n.id, n]));
+  const approved = event?.action === "labeled" ? event.issue : null;
+  return issues
+    .filter((i) => !i.pull_request)
+    .map((i) => old.get(i.number) || { id: i.number, name: i.user.login, text: noteText(i.number === approved?.number ? approved.body : i.body), date: i.created_at.slice(0, 10) })
+    .filter((n) => n.text);
+}
+
+if (process.argv[1] === new URL(import.meta.url).pathname) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=pencere&state=all&sort=created&direction=desc&per_page=30`, { headers });
   if (!res.ok) throw new Error(`${res.status} issues`);
-  const old = new Map(JSON.parse(await readFile(file, "utf8").catch(() => "[]")).map((n) => [n.id, n]));
-  const notes = (await res.json()).filter((i) => !i.pull_request)
-    .map((i) => old.get(i.number) || { id: i.number, name: i.user.login, text: noteText(i.body), date: i.created_at.slice(0, 10) })
-    .filter((n) => n.text);
+  const event = process.env.GITHUB_EVENT_NAME === "issues" ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8")) : null;
+  const notes = toNotes(await res.json(), JSON.parse(await readFile(file, "utf8").catch(() => "[]")), event);
   await writeFile(file, JSON.stringify(notes));
   console.log(`${notes.length} notes`);
 }
