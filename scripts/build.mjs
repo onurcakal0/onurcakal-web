@@ -38,15 +38,21 @@ export function fill(html, lang) {
 
 /** One version for every script and stylesheet: a hash of what they contain. */
 async function version() {
-  const scripts = (await readdir(new URL("js/", root))).filter((f) => f.endsWith(".js")).sort().map((f) => `js/${f}`);
-  const files = [...scripts, "style.css", "sehir/town.css"], hash = createHash("sha256");
+  const scripts = (await readdir(new URL("js/", root)))
+    .filter((f) => f.endsWith(".js"))
+    .sort()
+    .map((f) => `js/${f}`);
+  const files = [...scripts, "style.css", "sehir/town.css"],
+    hash = createHash("sha256");
   for (const file of files) hash.update(file).update((await read(file)).replace(/\?v=\w+/g, "?v="));
   return { scripts, tag: hash.digest("hex").slice(0, 10) };
 }
 
 export async function build() {
-  const { scripts, tag } = await version(), stamp = (text) => text.replace(/\?v=\w+/g, `?v=${tag}`);
-  for (const file of [...scripts, "sehir/index.html", "yazi/rich-esitleme.html"]) await write(file, stamp(await read(file)));
+  const { scripts, tag } = await version(),
+    stamp = (text) => text.replace(/\?v=\w+/g, `?v=${tag}`);
+  for (const file of [...scripts, "sehir/index.html", "yazi/rich-esitleme.html"])
+    await write(file, stamp(await read(file)));
   const html = stamp(fill(await read("index.html"), "tr"));
   await write("index.html", html);
   await mkdir(new URL("en/", root), { recursive: true });

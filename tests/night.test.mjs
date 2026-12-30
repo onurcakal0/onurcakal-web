@@ -3,7 +3,13 @@ import { test } from "node:test";
 import { isFullMoon, isTheHour } from "../js/night.js";
 import { noteText, toNotes } from "../scripts/visitor-notes.mjs";
 
-const issue = (number, text, extra = {}) => ({ number, user: { login: "ada" }, created_at: "2026-12-30T10:00:00Z", body: `### Not / Note\n\n${text}`, ...extra });
+const issue = (number, text, extra = {}) => ({
+  number,
+  user: { login: "ada" },
+  created_at: "2026-12-30T10:00:00Z",
+  body: `### Not / Note\n\n${text}`,
+  ...extra,
+});
 
 test("full moons fall on known dates", () => {
   assert.ok(isFullMoon(Date.parse("2025-01-13T22:27:00Z")));

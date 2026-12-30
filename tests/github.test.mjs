@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { calendar, dayKey, hours, languages, perRepo } from "../js/github.js";
 
-const day = 86400000, ago = (n) => new Date(Date.now() - n * day).toISOString();
+const day = 86400000,
+  ago = (n) => new Date(Date.now() - n * day).toISOString();
 const data = (commits, graph = {}) => ({ commits, graph, repos: [] });
 const count = (weeks) => weeks.reduce((sum, w) => sum + w.count, 0);
 
@@ -19,7 +20,12 @@ test("the calendar has 53 weeks that start on Monday and end today", () => {
 });
 
 test("a day shows its commits or GitHub's count, whichever is higher, never both", () => {
-  const date = ago(3), key = dayKey(date), commits = [{ date, repo: "a" }, { date, repo: "b" }];
+  const date = ago(3),
+    key = dayKey(date),
+    commits = [
+      { date, repo: "a" },
+      { date, repo: "b" },
+    ];
   assert.equal(count(calendar(data(commits, { [key]: 5 }))), 5);
   assert.equal(count(calendar(data(commits, { [key]: 1 }))), 2);
 });
@@ -34,7 +40,13 @@ test("hours are counted in Istanbul time", () => {
 });
 
 test("repositories are sorted by commits and tiny languages are dropped", () => {
-  assert.deepEqual(perRepo(data([{ repo: "a" }, { repo: "b" }, { repo: "b" }])), [["b", 2], ["a", 1]]);
+  assert.deepEqual(perRepo(data([{ repo: "a" }, { repo: "b" }, { repo: "b" }])), [
+    ["b", 2],
+    ["a", 1],
+  ]);
   const list = languages({ repos: [{ name: "a", languages: { Swift: 990, Shell: 5, CSS: 305 } }] }, "a");
-  assert.deepEqual(list.map((l) => l.name), ["Swift", "CSS"]);
+  assert.deepEqual(
+    list.map((l) => l.name),
+    ["Swift", "CSS"],
+  );
 });
