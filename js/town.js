@@ -27,13 +27,13 @@ workshop.setMe(false); workshop.setCat(false); roofs.setCat(false); cabin.setMe(
 roofs.setFullMoon(isFullMoon());
 let notes = [], stories = null, weather = "", sitting = -1, morning = 0;
 
-const room = (part, w, extra) => ({ w, view: [150, 92], floor: (x, H) => H - 2, still: (H) => part.paint.still(w, H), live: (g, H, time, tick) => part.paint.live(g, w, H, time, tick), buffered: true, ...extra });
+const room = (part, w, extra) => ({ w, view: [280, 104], floor: (x, H) => H - 2, still: (H) => part.paint.still(w, H), live: (g, H, time, tick) => part.paint.live(g, w, H, time, tick), buffered: true, ...extra });
 const SCENES = {
-  street: { w: LAST, view: [230, 150], sound: (x) => (x < SHORE - 20 ? "shore" : x > PIER - 20 ? "pier" : "street"), floor: (x, H) => H - 12, still: paintTown, live: liveTown, start: 120, name: ["Çarşı", "The street"] },
+  street: { w: LAST, view: [350, 215], sound: (x) => (x < SHORE - 20 ? "shore" : x > PIER - 20 ? "pier" : "street"), floor: (x, H) => H - 12, still: paintTown, live: liveTown, start: 120, name: ["Çarşı", "The street"] },
   workshop: room(workshop, 300, { start: 26, name: ["Atölye", "The workshop"] }),
   cluster: room(cluster, 304, { start: 22, name: ["42 salonu", "The 42 cluster"] }),
-  roofs: room(roofs, 430, { view: [190, 112], start: 20, name: ["Çatılar", "The rooftops"], floor: (x, H) => { const r = roofs.roofs().find((q) => x >= q.x && x < q.x + q.w); return r ? r.y - 4 : H - 10; } }),
-  cabin: room(cabin, 300, { view: [170, 112], start: 26, name: ["Sabah vapuru", "The morning ferry"] }),
+  roofs: room(roofs, 430, { view: [300, 180], start: 20, name: ["Çatılar", "The rooftops"], floor: (x, H) => { const r = roofs.roofs().find((q) => x >= q.x && x < q.x + q.w); return r ? r.y - 4 : H - 10; } }),
+  cabin: room(cabin, 300, { view: [280, 120], start: 26, name: ["Sabah vapuru", "The morning ferry"] }),
   tower: room(lantern, 260, { start: 40, name: ["Kız Kulesi", "The Maiden's Tower"] }),
 };
 const LIGHT_AT = { shore: ["street", 34, 34], street: ["street", SHORE + 210, 37], pier: ["street", LAST - 22, 36], workshop: ["workshop", 246, 36], cluster: ["cluster", 286, 36], roofs: ["roofs", 404, 33], cabin: ["cabin", 280, 36] };
@@ -207,7 +207,7 @@ const scene = () => SCENES[here];
 
 function resize() {
   const vw = innerWidth, vh = innerHeight, tall = vw < vh, [w, h] = scene().view;
-  px = Math.max(2, Math.floor(Math.min(vw / (tall ? w * 0.56 : w), (tall ? vh * 0.62 : vh) / (h * 0.9))));
+  px = Math.max(2, Math.floor(Math.min(vw / (tall ? w * 0.46 : w), (tall ? vh * 0.62 : vh) / (h * 0.9))));
   W = Math.ceil(vw / px); H = Math.min(Math.ceil((tall ? vh * 0.62 : vh) / px), Math.round(h * 1.25));
   canvas.width = W; canvas.height = H; canvas.style.width = `${W * px}px`; canvas.style.height = `${H * px}px`;
   back = scene().still(H); buffer = scene().buffered ? layer(scene().w, H) : null;
