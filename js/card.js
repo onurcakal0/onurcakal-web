@@ -1,6 +1,6 @@
 // The picture a visitor takes home: where they went tonight and which lights they found.
-import { createCabin } from "./rooms.js?v=c8d261d891";
-import { LIGHTS, night } from "./night.js?v=c8d261d891";
+import { createCabin } from "./rooms.js?v=302d4ca11e";
+import { LIGHTS, night } from "./night.js?v=302d4ca11e";
 
 const NAMES = {
   street: ["Çarşı", "the street"],

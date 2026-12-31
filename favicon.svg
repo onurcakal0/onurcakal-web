@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Mustafa Onur Çakal</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#352b58"/>
+      <stop offset="1" stop-color="#4b3f78"/>
+    </linearGradient>
+    <linearGradient id="harf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffd0b5"/>
+      <stop offset="1" stop-color="#f7a6b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#zemin)"/>
+  <g transform="translate(0 -1.4)">
+    <path d="M43.51 40.11A16 16 0 1 1 43.51 17.89" fill="none" stroke="url(#harf)" stroke-width="7.4" stroke-linecap="round"/>
+    <circle cx="32" cy="29" r="5.2" fill="#fff6ee"/>
+    <circle cx="32" cy="54" r="3.5" fill="#f8b0b2"/>
+  </g>
+</svg>

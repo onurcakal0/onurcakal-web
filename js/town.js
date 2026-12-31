@@ -1,9 +1,9 @@
 // The walkable city at /sehir/. One street, four rooms, a roof and a secret; everything is drawn in code.
-import { css, mix, clamp, hash, layer, gull, drawFerry, istanbulNow } from "./city.js?v=c8d261d891";
-import { createStreet, createRoofs, sky, starsOn, playHorn } from "./scenes.js?v=c8d261d891";
-import { createWorkshop, createCluster, createCabin, createLantern } from "./rooms.js?v=c8d261d891";
-import { moment, el, button } from "./moments.js?v=c8d261d891";
-import { penalty, story, poster } from "./arcade.js?v=c8d261d891";
+import { css, mix, clamp, hash, layer, gull, drawFerry, istanbulNow } from "./city.js?v=302d4ca11e";
+import { createStreet, createRoofs, sky, starsOn, playHorn } from "./scenes.js?v=302d4ca11e";
+import { createWorkshop, createCluster, createCabin, createLantern } from "./rooms.js?v=302d4ca11e";
+import { moment, el, button } from "./moments.js?v=302d4ca11e";
+import { penalty, story, poster } from "./arcade.js?v=302d4ca11e";
 import {
   LIGHTS,
   night,
@@ -15,12 +15,12 @@ import {
   forget,
   isFullMoon,
   isTheHour,
-} from "./night.js?v=c8d261d891";
-import { toggleSound, setPlace, chime } from "./sound.js?v=c8d261d891";
-import { saveCard } from "./card.js?v=c8d261d891";
-import { istanbulSky } from "./weather.js?v=c8d261d891";
-import { PROJECTS } from "./projects.js?v=c8d261d891";
-import { loadSnapshot, calendar, hours, dayKey } from "./github.js?v=c8d261d891";
+} from "./night.js?v=302d4ca11e";
+import { toggleSound, setPlace, chime } from "./sound.js?v=302d4ca11e";
+import { saveCard } from "./card.js?v=302d4ca11e";
+import { istanbulSky } from "./weather.js?v=302d4ca11e";
+import { PROJECTS } from "./projects.js?v=302d4ca11e";
+import { loadSnapshot, calendar, hours, dayKey } from "./github.js?v=302d4ca11e";
 
 const $ = (s) => document.querySelector(s),
   root = document.documentElement,

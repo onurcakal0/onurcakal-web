@@ -1,6 +1,6 @@
 // Indoors: the workshop, the computer cluster at 42, the ferry cabin at sunrise and a room most visitors never see.
-import { css, mix, clamp, smooth, hash, layer, gull } from "./city.js?v=c8d261d891";
-import { board, sky, starsOn, bitmap } from "./scenes.js?v=c8d261d891";
+import { css, mix, clamp, smooth, hash, layer, gull } from "./city.js?v=302d4ca11e";
+import { board, sky, starsOn, bitmap } from "./scenes.js?v=302d4ca11e";
 
 const GLYPH = {
   0: ["111", "101", "101", "101", "111"],

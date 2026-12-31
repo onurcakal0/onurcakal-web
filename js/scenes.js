@@ -1,5 +1,5 @@
 // The strips of city between the sections: a shopping street, night rooftops and the ferry line.
-import { css, mix, clamp, hash, layer, gull, drawFerry, BAYER } from "./city.js?v=c8d261d891";
+import { css, mix, clamp, hash, layer, gull, drawFerry, BAYER } from "./city.js?v=302d4ca11e";
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 

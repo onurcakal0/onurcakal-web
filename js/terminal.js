@@ -1,5 +1,5 @@
-import { PROJECTS } from "./projects.js?v=c8d261d891";
-import { perRepo, calendar } from "./github.js?v=c8d261d891";
+import { PROJECTS } from "./projects.js?v=302d4ca11e";
+import { perRepo, calendar } from "./github.js?v=302d4ca11e";
 
 // ctx: { lang(), data(), setLang(), toggleTheme(), openProject(), horn(), celebrate(), rain(), tonight(name) }
 export function createTerminal(root, ctx) {

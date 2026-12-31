@@ -36,13 +36,13 @@ export function fill(html, lang) {
   return html;
 }
 
-/** One version for every script and stylesheet: a hash of what they contain. */
+/** One version for every script, stylesheet and the icon: a hash of what they contain. */
 async function version() {
   const scripts = (await readdir(new URL("js/", root)))
     .filter((f) => f.endsWith(".js"))
     .sort()
     .map((f) => `js/${f}`);
-  const files = [...scripts, "style.css", "sehir/town.css"],
+  const files = [...scripts, "style.css", "sehir/town.css", "favicon.svg"],
     hash = createHash("sha256");
   for (const file of files) hash.update(file).update((await read(file)).replace(/\?v=\w+/g, "?v="));
   return { scripts, tag: hash.digest("hex").slice(0, 10) };

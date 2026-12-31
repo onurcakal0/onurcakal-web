@@ -1,5 +1,5 @@
-import { EN } from "./en.js?v=c8d261d891";
-import { createCity, istanbulNow } from "./city.js?v=c8d261d891";
+import { EN } from "./en.js?v=302d4ca11e";
+import { createCity, istanbulNow } from "./city.js?v=302d4ca11e";
 import {
   addScene,
   drawScenes,
@@ -8,8 +8,8 @@ import {
   createRoofs,
   createFerryLine,
   playHorn,
-} from "./scenes.js?v=c8d261d891";
-import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=c8d261d891";
+} from "./scenes.js?v=302d4ca11e";
+import { createWorkshop, createCluster, createCabin } from "./rooms.js?v=302d4ca11e";
 import {
   LIGHTS,
   night,
@@ -20,15 +20,15 @@ import {
   moveCat,
   isFullMoon,
   isTheHour,
-} from "./night.js?v=c8d261d891";
-import { toggleSound, setPlace, chime } from "./sound.js?v=c8d261d891";
-import { istanbulSky } from "./weather.js?v=c8d261d891";
-import { createLab } from "./lab.js?v=c8d261d891";
-import { moment } from "./moments.js?v=c8d261d891";
-import { PROJECTS } from "./projects.js?v=c8d261d891";
-import { WORKS } from "./works.js?v=c8d261d891";
-import { createTerminal } from "./terminal.js?v=c8d261d891";
-import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=c8d261d891";
+} from "./night.js?v=302d4ca11e";
+import { toggleSound, setPlace, chime } from "./sound.js?v=302d4ca11e";
+import { istanbulSky } from "./weather.js?v=302d4ca11e";
+import { createLab } from "./lab.js?v=302d4ca11e";
+import { moment } from "./moments.js?v=302d4ca11e";
+import { PROJECTS } from "./projects.js?v=302d4ca11e";
+import { WORKS } from "./works.js?v=302d4ca11e";
+import { createTerminal } from "./terminal.js?v=302d4ca11e";
+import { loadSnapshot, goLive, calendar, hours, perRepo, languages, dayKey } from "./github.js?v=302d4ca11e";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
